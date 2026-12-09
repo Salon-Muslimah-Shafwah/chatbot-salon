@@ -1,0 +1,9 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.chroma/
+chroma_db/
+data/processed/*
+!data/processed/.gitkeep
