@@ -5,13 +5,17 @@ import sys
 import os
 import asyncio
 import logging
+import math
 import secrets
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
+from typing import Literal
 
 from fastapi import (
     FastAPI,
     HTTPException,
     Depends,
+    Request,
 )
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import (
@@ -20,6 +24,7 @@ from fastapi.security import (
 )
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
+from httpx import AsyncClient
 
 
 # =========================================================
@@ -35,27 +40,53 @@ load_dotenv(ROOT_DIR / ".env")
 
 API_ACCESS_TOKEN = os.getenv("API_ACCESS_TOKEN", "").strip()
 ADMIN_API_TOKEN = os.getenv("ADMIN_API_TOKEN", "").strip()
+CHAT_RESPONSE_TIMEOUT = float(os.getenv("CHAT_RESPONSE_TIMEOUT", "15"))
+if not math.isfinite(CHAT_RESPONSE_TIMEOUT) or CHAT_RESPONSE_TIMEOUT <= 0:
+    raise ValueError("CHAT_RESPONSE_TIMEOUT harus berisi jumlah detik positif.")
 
 
 # =========================================================
 # IMPORT CHAT SERVICE
 # =========================================================
 
-from chat_service import (
-    chat,
-    LLMConfigurationError,
-    LLMAPIError,
-)
+from chat_service import chat, unavailable_response
+from retriever import hybrid_search
 
 
 # =========================================================
 # FASTAPI
 # =========================================================
 
+async def warm_retrieval() -> None:
+    try:
+        await asyncio.to_thread(hybrid_search, "harga smoothing rambut", 1)
+    except Exception:
+        logging.exception("Pemanasan retrieval gagal.")
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with AsyncClient() as client:
+        app.state.llm_client = client
+        warmup = (
+            asyncio.create_task(warm_retrieval())
+            if os.getenv("RAG_WARMUP", "true").lower() == "true"
+            else None
+        )
+        try:
+            yield
+        finally:
+            if warmup is not None:
+                warmup.cancel()
+                with suppress(asyncio.CancelledError):
+                    await warmup
+
+
 app = FastAPI(
     title="Salon Muslimah Shafwah Chatbot API",
     description="REST API chatbot berbasis RAG dengan Authorization.",
     version="1.1.0",
+    lifespan=lifespan,
 )
 
 bearer_scheme = HTTPBearer(
@@ -103,10 +134,26 @@ class ChatRequest(BaseModel):
     )
 
 
+class ReservationFormField(BaseModel):
+    name: Literal["customer_name", "phone", "treatment", "visit_date"]
+    label: str
+    input_type: Literal["text", "tel", "date"]
+    required: bool
+
+
+class ReservationFormAction(BaseModel):
+    type: Literal["reservation_form"]
+    title: str
+    fields: list[ReservationFormField]
+    submit_label: str
+    whatsapp_url: str
+
+
 class ChatResponse(BaseModel):
     answer: str
     sources: list[dict]
     has_context: bool
+    action: ReservationFormAction | None = None
 
 
 # =========================================================
@@ -215,41 +262,28 @@ async def health():
 @app.post(
     "/api/chat",
     response_model=ChatResponse,
+    response_model_exclude_unset=True,
     dependencies=[
         Depends(require_api_token)
     ],
 )
-async def chat_endpoint(request: ChatRequest):
+async def chat_endpoint(request: ChatRequest, http_request: Request):
 
     try:
-        result = await chat(request.message)
+        client = getattr(http_request.app.state, "llm_client", None)
+        return await asyncio.wait_for(
+            chat(request.message, client=client, response_timeout=CHAT_RESPONSE_TIMEOUT),
+            timeout=CHAT_RESPONSE_TIMEOUT,
+        )
 
-        return result
+    except asyncio.TimeoutError:
+        logging.warning("Respons chat melewati batas %.1f detik.", CHAT_RESPONSE_TIMEOUT)
+        return unavailable_response()
 
     except ValueError as exc:
         raise HTTPException(
             status_code=400,
             detail=str(exc),
-        )
-
-    except LLMConfigurationError:
-        logging.exception(
-            "Konfigurasi LLM bermasalah."
-        )
-
-        raise HTTPException(
-            status_code=503,
-            detail="Layanan chatbot sedang tidak tersedia.",
-        )
-
-    except LLMAPIError:
-        logging.exception(
-            "Terjadi kesalahan saat mengakses LLM."
-        )
-
-        raise HTTPException(
-            status_code=502,
-            detail="Maaf, chatbot sedang mengalami gangguan. Silakan coba lagi.",
         )
 
     except Exception:
@@ -259,7 +293,7 @@ async def chat_endpoint(request: ChatRequest):
 
         raise HTTPException(
             status_code=500,
-            detail="Terjadi kesalahan pada server chatbot.",
+            detail="Aku belum bisa menjawab sekarang, Kak. Coba kirim lagi sebentar lagi, ya.",
         )
 
 

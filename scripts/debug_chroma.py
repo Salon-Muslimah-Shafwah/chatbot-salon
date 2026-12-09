@@ -5,6 +5,10 @@ from pathlib import Path
 import chromadb
 from dotenv import load_dotenv
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
 from embedding import embed_query
 
 ROOT_DIR = Path(__file__).resolve().parents[1]

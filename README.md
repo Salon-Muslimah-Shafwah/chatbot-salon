@@ -59,7 +59,17 @@ rag-salon-shafwah/
 ├── src/
 │   ├── chat_service.py
 │   ├── retriever.py
-│   └── llm_client.py
+│   ├── embedding.py
+│   ├── llm_client.py
+│   ├── preprocess.py
+│   └── vector_store.py
+├── scripts/
+│   ├── benchmark_latency.py
+│   ├── check_chat_scenarios.py
+│   ├── check_database.py
+│   ├── check_packages.py
+│   ├── debug_chroma.py
+│   └── legacy_retriever.py
 │
 ├── app.py
 ├── requirements.txt
@@ -76,6 +86,8 @@ Keterangan:
 - `src/chat_service.py`: Mengelola logika percakapan chatbot.
 - `src/retriever.py`: Mengelola proses pencarian informasi dari Knowledge Base.
 - `src/llm_client.py`: Mengelola komunikasi dengan layanan LLM.
+- `src/embedding.py`, `src/preprocess.py`, dan `src/vector_store.py`: Memuat model embedding, memproses data sumber, dan menyinkronkan ChromaDB.
+- `scripts/`: Alat benchmark dan diagnosis. `legacy_retriever.py` menyimpan versi retriever sebelumnya untuk perbandingan manual.
 - `app.py`: Menyediakan endpoint API menggunakan FastAPI.
 - `requirements.txt`: Daftar dependensi Python.
 - `.env.example`: Contoh konfigurasi environment.
@@ -153,6 +165,7 @@ LLM_MODEL=deepseek-v4-flash
 LLM_TEMPERATURE=0.3
 LLM_MAX_TOKENS=800
 LLM_TIMEOUT=60
+CHAT_RESPONSE_TIMEOUT=15
 
 SALON_WHATSAPP=6289618608821
 
@@ -174,6 +187,7 @@ Keterangan:
 | `LLM_TEMPERATURE` | Pengaturan variasi jawaban |
 | `LLM_MAX_TOKENS` | Batas token generasi jawaban |
 | `LLM_TIMEOUT` | Batas waktu request LLM |
+| `CHAT_RESPONSE_TIMEOUT` | Batas tunggu API chat, termasuk retrieval dan LLM |
 | `SALON_WHATSAPP` | Nomor WhatsApp admin salon |
 | `API_ACCESS_TOKEN` | Token akses endpoint chat |
 | `ADMIN_API_TOKEN` | Token akses endpoint pengujian retrieval |
@@ -203,6 +217,12 @@ Jika aplikasi berhasil berjalan, akses:
 Opsi `--reload` digunakan untuk pengembangan lokal.
 
 Untuk deployment, jalankan aplikasi tanpa `--reload` dan gunakan pengelolaan proses server yang sesuai.
+
+Worker API memanaskan retrieval semantik di latar belakang saat startup, sehingga endpoint bisa menerima request saat embedding masih dimuat. Gunakan `RAG_WARMUP=false` untuk melewatinya saat pengembangan. Setelah ChromaDB dan model embedding sudah disiapkan di cache akun yang menjalankan server, set `EMBEDDING_LOCAL_FILES_ONLY=true` dan `HF_HUB_OFFLINE=1` agar pemuatan model tetap lokal. Lakukan pemanasan sekali lagi setelah mengganti model.
+
+FAQ seperti “gimana cara booking”, “bisa datang langsung”, “jam berapa salon buka”, “nomor WA berapa”, dan “bayar pakai apa” dijawab langsung dari dokumen ChromaDB yang aktif dan terverifikasi. Pertanyaan lainnya memakai jalur RAG dengan koneksi HTTP bersama selama worker berjalan.
+
+Pertanyaan operasional tentang booking beberapa orang, keterlambatan, perubahan jadwal, pembayaran sebelum datang, dan konfirmasi ulang juga mendapat jawaban langsung. Jika aturan atau ketersediaan jadwal belum tercantum, chatbot mengarahkan pelanggan ke admin salon.
 
 ## 9. API Endpoint
 
@@ -243,6 +263,27 @@ Keterangan response:
 - `sources`: Daftar referensi Knowledge Base.
 - `has_context`: Indikator ketersediaan konteks retrieval.
 
+#### Form reservasi untuk frontend
+
+Untuk permintaan seperti “mau reservasi” atau “aku mau booking facial”, respons juga memuat `action`:
+
+```json
+{
+  "type": "reservation_form",
+  "title": "Reservasi Salon Shafwah",
+  "fields": [
+    {"name": "customer_name", "label": "Nama", "input_type": "text", "required": true},
+    {"name": "phone", "label": "Nomor WhatsApp", "input_type": "tel", "required": true},
+    {"name": "treatment", "label": "Layanan atau treatment", "input_type": "text", "required": true},
+    {"name": "visit_date", "label": "Tanggal kunjungan", "input_type": "date", "required": true}
+  ],
+  "submit_label": "Lanjut ke WhatsApp",
+  "whatsapp_url": "https://wa.me/6289618608821"
+}
+```
+
+Frontend bisa merender form dari `action.fields` ketika `action.type` bernilai `reservation_form`. Setelah pelanggan menekan tombol, susun isian sebagai pesan dan buka `action.whatsapp_url` dengan parameter `text` yang di-URL-encode. Pelanggan mengirim pesan melalui WhatsApp dan admin mengonfirmasi jadwal. API chat tidak menerima atau menyimpan isian form. Respons chat biasa tidak memuat `action`.
+
 ### 9.2 Authorization
 
 API menggunakan metode Bearer Token.
@@ -269,8 +310,8 @@ Token rahasia tidak boleh ditanam langsung di Frontend atau kode JavaScript yang
 | 400 | Request tidak valid |
 | 401 | Authorization tidak valid |
 | 500 | Kesalahan internal server |
-| 502 | Kesalahan komunikasi dengan LLM |
-| 503 | Layanan LLM atau konfigurasi tidak tersedia |
+
+Jika provider LLM gagal atau batas tunggu chat terlampaui, `/api/chat` mengembalikan HTTP 200 dengan jawaban cadangan dan arah ke admin melalui format respons chat biasa. Penyebab kegagalan dicatat di log server.
 
 ## 10. Deployment
 
@@ -352,6 +393,16 @@ Hasil pengujian awal pengembangan:
 Hasil waktu pengujian dapat berubah sesuai kondisi jaringan, provider LLM, ukuran konteks, dan beban server.
 
 Pengujian ulang tetap diperlukan setelah deployment.
+
+Untuk memeriksa 44 skenario pelanggan lewat API lokal, jalankan `python scripts/check_chat_scenarios.py`. Tes memakai ChromaDB yang dikonfigurasi di proyek. Respons model disimulasikan untuk memeriksa sumber yang dikirim ke LLM. Jawaban FAQ, perhitungan budget, dan penolakan diuji langsung.
+
+Jika katalog berubah, jalankan `python src/preprocess.py`, lalu `python src/vector_store.py` untuk menyinkronkan dokumen dan metadata harga sebelum menjalankan API.
+
+Jalankan benchmark dari direktori proyek untuk membandingkan waktu panggilan LLM langsung, retrieval pertama dan berikutnya, serta panggilan LLM dengan prompt RAG.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\benchmark_latency.py "Berapa harga smoothing rambut?"
+```
 
 ## 14. Pengembangan Selanjutnya
 

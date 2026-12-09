@@ -4,6 +4,8 @@
 import os
 import re
 import sys
+from functools import lru_cache
+from itertools import combinations
 from pathlib import Path
 
 import chromadb
@@ -65,11 +67,36 @@ RESERVATION_IDS = ["KB07-001", "KB07-002"]
 OWNER_ID = "KB09-001"
 
 SERVICE_CATEGORIES = {"rambut", "badan", "facial"}
+CATALOG_SERVICE_ID = re.compile(r"KB0[234]-\d{3}")
+BUDGET_AMOUNT = re.compile(
+    r"\b(?:rp\s*(\d{1,3}(?:\.\d{3})+|\d{4,})|"
+    r"(\d+(?:[.,]\d+)?)\s*(?:ribu|rb|k))\b",
+    re.IGNORECASE,
+)
+LOWEST_SERVICE_PRICE = re.compile(
+    r"\b(?:(?:treatment|layanan|perawatan) (?:yang )?paling murah|"
+    r"paling murah (?:untuk )?(?:treatment|layanan|perawatan))\b"
+)
+HIGHEST_SERVICE_PRICE = re.compile(r"\b(?:treatment|layanan|perawatan) (?:yang )?paling mahal\b")
+CATALOG_LISTS = (
+    (re.compile(r"(?:berapa )?harga facial acne(?: berapa)?"), FACIAL_ACNE_IDS),
+    (re.compile(
+        r"(?:aku mau creambath ada pilihan (?:treatment )?|(?:ada )?pilihan (?:treatment )?creambath )"
+        r"(?:apa saja|apa aja)"
+    ), ["KB02-002", "KB02-003", "KB02-016"]),
+    (re.compile(r"(?:(?:apakah )?ada treatment yang bisa dilakukan|"
+                r"(?:apakah )?(?:tersedia|ada) hair mask) tanpa pijat"),
+     ["KB02-011", "KB02-012"]),
+)
 
 # Panduan konsultasi berdasarkan keluhan pelanggan.
 COMPLAINT_GUIDANCE_IDS = {
     "rambut_kering": ["KB10-001"],
     "rambut_mengembang": ["KB10-003"],
+    "rambut_bercabang": ["KB10-002"],
+    "rambut_rontok": ["KB10-006"],
+    "kulit_kepala_berminyak": ["KB10-004"],
+    "ketombe": ["KB10-005"],
 }
 
 COMPLAINT_TERMS = {
@@ -123,6 +150,7 @@ STOP_WORDS = {
 # KONEKSI CHROMADB
 # =========================================================
 
+@lru_cache(maxsize=1)
 def get_collection():
     client = chromadb.PersistentClient(path=str(DB_PATH))
 
@@ -135,16 +163,9 @@ def get_collection():
     )
 
 
-def get_valid_records():
-    """Mengambil seluruh chunk yang boleh digunakan chatbot."""
-    collection = get_collection()
-
-    if collection.count() == 0:
-        return []
-
-    data = collection.get(
-        include=["documents", "metadatas"]
-    )
+def get_valid_records(ids=None):
+    """Mengambil chunk yang boleh digunakan chatbot, opsional berdasarkan ID."""
+    data = get_collection().get(ids=ids, include=["documents", "metadatas"])
 
     records = []
 
@@ -172,7 +193,9 @@ def get_valid_records():
 
 
 def records_by_ids(ids):
-    records = get_valid_records()
+    if not ids:
+        return []
+    records = get_valid_records(list(ids))
     record_map = {item["id"]: item for item in records}
 
     return [
@@ -186,8 +209,30 @@ def records_by_ids(ids):
 # NORMALISASI
 # =========================================================
 
+CUSTOMER_WORDS = {
+    "brp": "berapa", "berapaan": "berapa", "hrg": "harga", "harganya": "harga",
+    "biayanya": "biaya", "nmr": "nomor", "wa": "whatsapp", "yg": "yang", "utk": "untuk",
+    "dgn": "dengan", "gmn": "gimana", "dateng": "datang", "bgt": "banget",
+    "pgn": "pengen", "gak": "nggak", "ga": "nggak", "gk": "nggak",
+    "ngga": "nggak", "creambat": "creambath", "ngecat": "cat",
+    "bukanya": "buka", "tutupnya": "tutup", "lokasinya": "lokasi",
+    "kalo": "kalau", "dmn": "dimana",
+}
+CUSTOMER_WORD_PATTERN = re.compile(r"\b(?:" + "|".join(CUSTOMER_WORDS) + r")\b", re.IGNORECASE)
+CATALOG_QUESTION_WORDS = frozenset(
+    "aku saya kak mbak min admin salon shafwah muslimah hai halo boleh bisa mau ingin pengen tanya nanya "
+    "dong ya yah nih sih deh aja saja hehe yang itu ini situ sana untuk di ke apa apakah ada punya tersedia "
+    "berapa harga tarif biaya kena info tentang treatment layanan perawatan kalau bayar pakai".split()
+)
+FACTUAL_KB_IDS = {"KB01-002", "KB08-001"}
+
+
+def normalize_customer_query(text: str) -> str:
+    return CUSTOMER_WORD_PATTERN.sub(lambda match: CUSTOMER_WORDS[match[0].lower()], text)
+
+
 def normalize(text):
-    text = str(text).lower()
+    text = normalize_customer_query(str(text)).lower()
     text = text.replace("-", " ")
     text = re.sub(r"[^a-z0-9+ ]", " ", text)
 
@@ -243,6 +288,8 @@ def detect_specific_package(query):
 
 def is_package_comparison(query, mode):
     q = normalize(query)
+    if not re.search(r"\b(?:paket|bundling)\b", q):
+        return False
 
     if mode == "cheapest":
         terms = [
@@ -250,6 +297,9 @@ def is_package_comparison(query, mode):
             "termurah",
             "harga terendah",
             "paket termurah",
+            "paling hemat",
+            "paling irit",
+            "paling ekonomis",
         ]
     else:
         terms = [
@@ -544,6 +594,8 @@ def detect_hair_complaint_guidance(query):
         "hair",
         "helai rambut",
         "batang rambut",
+        "kulit kepala",
+        "ketombe",
     ])
 
     if not hair_context:
@@ -577,6 +629,18 @@ def detect_hair_complaint_guidance(query):
         guidance_ids.extend(
             COMPLAINT_GUIDANCE_IDS["rambut_mengembang"]
         )
+
+    if contains_any(q, ["bercabang", "rusak", "patah", "rapuh", "catokan", "hair dryer"]):
+        guidance_ids.extend(COMPLAINT_GUIDANCE_IDS["rambut_bercabang"])
+
+    if contains_any(q, ["rontok", "kerontokan", "menipis", "rambut aku tipis", "rambut tipis", "kebotakan", "pitak"]):
+        guidance_ids.extend(COMPLAINT_GUIDANCE_IDS["rambut_rontok"])
+
+    if contains_any(q, ["berminyak", "lepek"]):
+        guidance_ids.extend(COMPLAINT_GUIDANCE_IDS["kulit_kepala_berminyak"])
+
+    if contains_any(q, ["ketombe", "kulit kepala gatal"]):
+        guidance_ids.extend(COMPLAINT_GUIDANCE_IDS["ketombe"])
 
     return list(dict.fromkeys(guidance_ids))
 
@@ -621,6 +685,11 @@ def retrieve_hair_complaint(query):
 
     for item in service_records:
         combined[item["id"]] = item
+
+    if "KB10-004" in combined and "KB10-005" not in combined:
+        # The oily-scalp guide mentions these catalogue options for consultation.
+        for item in records_by_ids(["KB02-003", "KB02-004", "KB02-019"]):
+            combined[item["id"]] = item
 
     return list(combined.values())
 
@@ -712,6 +781,45 @@ def retrieve_facial_by_intent(query):
 # KEYWORD SEARCH
 # =========================================================
 
+def record_aliases(record):
+    _, _, aliases = record["text"].rpartition("\nKata kunci:")
+    return [record["metadata"].get("judul", ""), *aliases.split(",")]
+
+
+def lookup_kb_question(query: str) -> tuple[list[dict], list[dict]]:
+    """Find exact factual matches and stronger KB signals for free-form questions."""
+    normalized = normalize(query)
+    normalized = re.sub(r"\bnggak(?: (?:kak|mbak|min|ya|sih))?$", "", normalized)
+    query_terms = set(normalized.split()) - CATALOG_QUESTION_WORDS
+    if not query_terms or query_terms <= {"rambut", "badan", "wajah", "facial", "kulit"}:
+        return [], []
+
+    facts = []
+    related = []
+    query_phrase = f" {normalized.strip()} "
+    for record in get_valid_records():
+        aliases = {normalize(alias) for alias in record_aliases(record)}
+        exact = False
+        relevance = 0
+        for alias in aliases:
+            terms = set(alias.split()) - CATALOG_QUESTION_WORDS
+            if terms == query_terms:
+                exact = True
+            if len(terms) >= 2 and f" {alias} " in query_phrase:
+                relevance = max(relevance, len(terms))
+
+        if exact and (CATALOG_SERVICE_ID.fullmatch(record["id"]) or record["id"] in FACTUAL_KB_IDS):
+            facts.append(record)
+        if exact or relevance:
+            related.append((relevance, record))
+
+    related.sort(key=lambda match: (-match[0], match[1]["id"]))
+    return (
+        sorted(facts, key=lambda record: record["id"]) if len(facts) <= 6 else [],
+        [record for _, record in related[:DEFAULT_TOP_K]],
+    )
+
+
 def keyword_search(query, top_k=DEFAULT_TOP_K):
     """
     Pencarian keyword dengan bobot berdasarkan relevansi.
@@ -731,18 +839,17 @@ def keyword_search(query, top_k=DEFAULT_TOP_K):
 
         title = normalize(metadata.get("judul", ""))
         document = normalize(item["text"])
-        keywords = normalize(
-            metadata.get(
-                "kata_kunci",
-                metadata.get("keywords", "")
-            )
-        )
+        aliases = record_aliases(item)
+        aliases.append(str(metadata.get("kata_kunci", metadata.get("keywords", ""))))
+        keywords = set(normalize(" ".join(aliases)).split())
+        title_terms = set(title.split())
+        document_terms = set(document.split())
 
         score = 0.0
         matched_terms = []
 
         for term in query_terms:
-            if term in title:
+            if term in title_terms:
                 score += 3.0
                 matched_terms.append(term)
 
@@ -750,7 +857,7 @@ def keyword_search(query, top_k=DEFAULT_TOP_K):
                 score += 2.5
                 matched_terms.append(term)
 
-            elif term in document:
+            elif term in document_terms:
                 score += 0.5
                 matched_terms.append(term)
 
@@ -781,14 +888,11 @@ def keyword_search(query, top_k=DEFAULT_TOP_K):
 
 def semantic_search(query, top_k=DEFAULT_TOP_K):
     collection = get_collection()
-
-    if collection.count() == 0:
+    count = collection.count()
+    if count == 0:
         return []
 
-    candidate_count = min(
-        SEMANTIC_CANDIDATE_K,
-        collection.count()
-    )
+    candidate_count = min(SEMANTIC_CANDIDATE_K, count)
 
     results = collection.query(
         query_embeddings=[embed_query(query)],
@@ -946,11 +1050,6 @@ def hybrid_search(query, top_k=DEFAULT_TOP_K):
 # =========================================================
 
 def retrieve_service_records(query, top_k=DEFAULT_TOP_K):
-    records = [
-        item for item in get_valid_records()
-        if item["metadata"].get("kategori") in SERVICE_CATEGORIES
-    ]
-
     q = normalize(query)
     group = detect_service_group(q)
 
@@ -961,8 +1060,9 @@ def retrieve_service_records(query, top_k=DEFAULT_TOP_K):
     # Pencarian khusus creambath.
     if "creambath" in q or "cream bath" in q:
         matches = [
-            item for item in records
-            if "creambath" in normalize(
+            item for item in get_valid_records()
+            if item["metadata"].get("kategori") in SERVICE_CATEGORIES
+            and "creambath" in normalize(
                 item["metadata"].get("judul", "")
             )
         ]
@@ -990,6 +1090,177 @@ def retrieve_service_records(query, top_k=DEFAULT_TOP_K):
     ]
 
 
+COMBINED_PRICE_SIGNAL = re.compile(r"\b(?:harga|biaya|tarif|berapa|total|habis|budget|bujet|anggaran)\b")
+COMBINED_PRICE_WORDS = CATALOG_QUESTION_WORDS | frozenset(
+    "kira kisaran sekitar sekaligus sekalian sekaligusnya total habis semuanya jadi budget bujet anggaran cukup nggak uang duit dana buat".split()
+)
+
+
+def combined_catalog_services(query: str) -> list[tuple[str, list[dict]]] | None:
+    """Resolve each named item in an additive price question independently."""
+    query = normalize_customer_query(query)
+    normalized = normalize(query)
+    if not COMBINED_PRICE_SIGNAL.search(normalized) or re.search(
+        r"\b(?:atau|beda|bandingkan|aman|cocok|durasi|efek|manfaat|tanpa|nggak mau|jangan|bukan|qris|booking|reservasi)\b",
+        normalized,
+    ):
+        return None
+
+    query = BUDGET_AMOUNT.sub("", query)
+    parts = re.split(r"\b(?:dan|sama|plus|bareng|dengan)\b|[+&]|(?<!\d),|,(?!\d)", query, flags=re.IGNORECASE)
+    mentions = [
+        " ".join(word for word in normalize(part).split() if word not in COMBINED_PRICE_WORDS)
+        for part in parts
+    ]
+    mentions = [part for part in mentions if part]
+    if not 2 <= len(mentions) <= 4:
+        return None
+
+    catalogue = [record for record in get_valid_records() if CATALOG_SERVICE_ID.fullmatch(record["id"])]
+    connectors = {"dan", "sama", "plus", "bareng", "dengan", "+"}
+    requested_terms = set(" ".join(mentions).split())
+    for record in catalogue:
+        for alias in record_aliases(record):
+            words = set(normalize(alias.replace("+", " + ")).split())
+            if words & connectors and words - connectors - COMBINED_PRICE_WORDS == requested_terms:
+                return [(record["metadata"]["judul"], [record])]
+
+    services = []
+    for mention in mentions:
+        terms = set(mention.split())
+        if terms <= {"rambut", "badan", "tubuh", "wajah", "kulit"}:
+            services.append((mention, []))
+            continue
+        matches = [
+            record for record in catalogue
+            if any(set(normalize(alias).split()) - CATALOG_QUESTION_WORDS == terms for alias in record_aliases(record))
+        ]
+        if mention == "facial acne":
+            matches = [record for record in catalogue if record["id"] in FACIAL_ACNE_IDS and record["id"] != "KB04-037"]
+        elif not matches or mention in {"facial", "creambath", "cream bath", "hair spa", "hair mask"}:
+            title_prefix = "creambath" if mention == "cream bath" else mention
+            matches = [
+                record for record in catalogue
+                if f"{normalize(record['metadata']['judul'])} ".startswith(f"{title_prefix} ")
+                and ("anak" in terms or "anak" not in normalize(record["metadata"]["judul"]).split())
+            ] or matches
+        services.append((mention, matches))
+    return services if any(records for _, records in services) else None
+
+
+def catalog_budget(query: str) -> int | None:
+    if not re.search(r"\b(?:budget|bujet|anggaran|duit|dana|uang|di ?bawah|maks(?:imal)?)\b", query, re.IGNORECASE):
+        return None
+    amounts = list(BUDGET_AMOUNT.finditer(query))
+    if len(amounts) != 1:
+        return None
+    rupiah, thousands = amounts[0].groups()
+    return int(rupiah.replace(".", "")) if rupiah else int(float(thousands.replace(",", ".")) * 1000)
+
+
+def priced_catalog_services(query: str) -> list[dict]:
+    group = detect_service_group(query)
+    records = [
+        record for record in get_valid_records()
+        if CATALOG_SERVICE_ID.fullmatch(record["id"])
+        and (group is None or record["metadata"].get("kategori") == group)
+        and isinstance(record["metadata"].get("harga_min"), (int, float))
+        and not normalize(record["metadata"].get("judul", "")).startswith(("makeup", "menyewakan"))
+    ]
+    return sorted(records, key=lambda record: (record["metadata"]["harga_min"], record["id"]))
+
+
+def catalog_price_options(query: str) -> list[tuple[dict, ...]] | None:
+    """Find verifiable catalogue prices for generic price and budget questions."""
+    normalized = normalize(query)
+    if "paket" in normalized or is_customer_complaint_query(query):
+        return None
+
+    for pattern, ids in CATALOG_LISTS:
+        if pattern.fullmatch(normalized):
+            records = records_by_ids(ids)
+            if records and all(isinstance(record["metadata"].get("harga_min"), (int, float)) for record in records):
+                return [(record,) for record in records]
+            return None
+
+    lowest = LOWEST_SERVICE_PRICE.search(normalized)
+    highest = HIGHEST_SERVICE_PRICE.search(normalized)
+    budget = catalog_budget(query)
+    if not (lowest or highest) and (
+        budget is None
+        or not re.search(r"\b(?:treatment|layanan|perawatan)\b", normalized)
+        or re.search(r"\b(?:hair spa|hair mask|creambath|facial acne|smoothing|pijat|lulur)\b", normalized)
+    ):
+        return None
+
+    records = priced_catalog_services(query)
+    if lowest:
+        if not records:
+            return []
+        minimum = records[0]["metadata"]["harga_min"]
+        return [(item,) for item in records if item["metadata"]["harga_min"] == minimum]
+
+    if highest:
+        priced = [item for item in records if isinstance(item["metadata"].get("harga_max"), (int, float))]
+        if not priced:
+            return []
+        maximum = max(item["metadata"]["harga_max"] for item in priced)
+        return [(item,) for item in priced if item["metadata"]["harga_max"] == maximum]
+
+    if "di bawah" in normalized:
+        budget -= 1
+
+    quantity = 2 if re.search(r"\b(?:2|dua) (?:treatment|layanan|perawatan)\b", normalized) else 1
+    totals = []
+    for option in combinations(records, quantity):
+        upper_prices = [record["metadata"].get("harga_max") for record in option]
+        if all(isinstance(price, (int, float)) for price in upper_prices):
+            total = sum(upper_prices)
+            if total <= budget:
+                totals.append((total, option))
+    totals.sort(key=lambda item: item[0], reverse=True)
+    return [option for _, option in totals[:5]]
+
+
+SERVICE_KNOWLEDGE_ROUTES = [
+    (r"\b(?:promo|diskon)\b(?: (?:ulang tahun|apa|yang|tersedia|hari ini|sekarang|ada)|$)",
+     ["KB06-001", "KB06-002"]),
+    (r"\b(?:semua biaya|biaya tambahan|harga sudah termasuk)\b", ["KB13-009", "KB13-014"]),
+    (r"\bpaket\b.*\b(?:hemat|menghemat|satu per satu)\b", ["KB13-010", "KB05-001", "KB03-022", "KB03-021"]),
+    (r"\b(?:menikah|pernikahan|pengantin|wisuda|acara penting)\b", ["KB12-001", "KB12-002"]),
+    (r"\bfacial\b.*\bcreambath\b.*\b(?:sekaligus|berapa)\b",
+     ["KB04-034", "KB04-039", "KB02-002", "KB02-003", "KB13-009"]),
+    (r"\b(?:harga|biaya)\b.*\bpanjang rambut\b",
+     ["KB02-003", "KB02-009", "KB13-009"]),
+    (r"\b(?:perbedaan|beda)\b.*\bfacial biasa\b.*\bfacial acne\b",
+     ["KB13-005", "KB13-006", "KB13-014"]),
+    (r"\b(?:wajah|wajahku|muka)\b.*\bberminyak\b.*\bkering\b",
+     ["KB11-003", "KB11-004", "KB12-001"]),
+    (r"\b(?:kulit|wajah)\b.*\bsensitif\b", ["KB11-002", "KB12-002"]),
+    (r"\b(?:facial|wajah)\b.*\b(?:berjerawat|jerawat|komedo)\b",
+     ["KB11-001", "KB11-004", *FACIAL_ACNE_IDS]),
+    (r"\b(?:muka|wajah)\b.*\b(?:kusam|glowing)\b",
+     ["KB11-005", "KB04-039", "KB04-038", "KB04-040"]),
+    (r"\bkulit kusam\b", ["KB12-001", "KB11-005"]),
+    (r"\b(?:belum pernah facial|facial\b.*\b(?:pertama kali|belum pernah|mulai dari mana))\b",
+     ["KB12-001", "KB13-005"]),
+    (r"\brambut\b.*\b(?:dan|sama) wajah\b.*\b(?:sekaligus|bareng)\b",
+     ["KB02-C1", "KB04-C3", "KB04-C4"]),
+    (r"\b(?:pertama kali (?:ke|datang ke) salon|belum tahu masalah kulit|konsultasi (?:dulu|terlebih dahulu)|"
+     r"berdasarkan keluhan(?:ku)?|worth it)\b",
+     ["KB12-001", "KB12-002"]),
+    (r"\b(?:tanpa|non) pijat\b", ["KB02-011", "KB02-012"]),
+    (r"\b(?:relaksasi|relaxasi)\b", ["KB03-022", "KB03-031", "KB02-010"]),
+    (r"\b(?:perawatan|layanan|treatment) (?:badan|tubuh)\b", ["KB03-C2", "KB13-008"]),
+    (r"\brambut berhijab\b", ["KB13-001", "KB13-013"]),
+    (r"\bmerawat rambut\b.*\blebih sehat\b", ["KB13-001", "KB12-001"]),
+    (r"\b(?:treatment|layanan) yang tersedia untuk wajah\b", SUMMARY_IDS["facial"]),
+    (r"\b(?:perbedaan|beda|bandingkan)\b.*(?:\bhair spa\b.*\bhair mask\b|\bhair mask\b.*\bhair spa\b)",
+     ["KB02-004", "KB02-010", "KB02-011", "KB02-012", "KB13-014"]),
+    (r"\bhair mask\b.*\bhalus\b", ["KB02-011", "KB02-012", "KB13-014"]),
+]
+
+
 # =========================================================
 # FUNGSI RETRIEVAL UTAMA
 # =========================================================
@@ -1004,6 +1275,20 @@ def retrieve(
 
     q = query.strip()
     normalized = normalize(q)
+
+    price_options = catalog_price_options(q)
+    if price_options is not None:
+        return list({record["id"]: record for option in price_options for record in option}.values())
+
+    if is_walk_in_query(q) or re.search(r"\blangsung dateng\b", normalized):
+        if contains_any(normalized, ["potong rambut", "gunting rambut"]):
+            return records_by_ids([*RESERVATION_IDS, "KB02-006"])
+
+    if "creambath" in normalized or "cream bath" in normalized:
+        if detect_service_group(q) == "rambut" and not contains_any(normalized, ["paket", "hair spa", "hair mask"]):
+            results = retrieve_service_records(q, top_k)
+            if results:
+                return results
 
     # 1. Paket spesifik.
     package_id = detect_specific_package(q)
@@ -1044,6 +1329,12 @@ def retrieve(
     # 7. Reservasi dan walk-in.
     if is_reservation_query(q) or is_walk_in_query(q):
         return records_by_ids(RESERVATION_IDS)
+
+    for pattern, ids in SERVICE_KNOWLEDGE_ROUTES:
+        if re.search(pattern, normalized):
+            records = records_by_ids(ids)
+            if records:
+                return records
 
     # 8. Daftar semua layanan.
     if is_general_service_list_query(q):

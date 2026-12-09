@@ -2,6 +2,7 @@
 """Client untuk komunikasi dengan LLM API CosmosIn."""
 
 import os
+from contextlib import nullcontext
 from pathlib import Path
 
 import httpx
@@ -119,7 +120,11 @@ def get_chat_completions_url(base_url: str) -> str:
 # MENGIRIM REQUEST KE LLM
 # =========================================================
 
-async def generate_response(messages: list[dict]) -> str:
+async def generate_response(
+    messages: list[dict],
+    *,
+    client: httpx.AsyncClient | None = None,
+) -> str:
     """
     Mengirim percakapan ke LLM CosmosIn.
 
@@ -152,14 +157,14 @@ async def generate_response(messages: list[dict]) -> str:
     }
 
     try:
-        async with httpx.AsyncClient(
-            timeout=config["timeout"]
-        ) as client:
+        client_context = httpx.AsyncClient() if client is None else nullcontext(client)
+        async with client_context as active_client:
 
-            response = await client.post(
+            response = await active_client.post(
                 url,
                 headers=headers,
                 json=payload,
+                timeout=config["timeout"],
             )
 
             response.raise_for_status()

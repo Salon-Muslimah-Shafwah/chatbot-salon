@@ -94,7 +94,15 @@ def save_records(collection, records: list[dict]) -> None:
 
         ids = [item["id"] for item in batch]
         documents = [item["text"] for item in batch]
-        metadatas = [item["metadata"] for item in batch]
+        existing = collection.get(ids=ids, include=["metadatas"])
+        previous_metadata = dict(zip(existing["ids"], existing["metadatas"]))
+        metadatas = []
+        for item in batch:
+            metadata = item["metadata"]
+            old_keys = (previous_metadata.get(item["id"]) or {}).keys()
+            # Chroma merges metadata on upsert. Clear fields absent in the new KB.
+            removed = dict.fromkeys(old_keys - metadata.keys())
+            metadatas.append({**metadata, **removed})
 
         embeddings = embed_texts(documents)
 
@@ -125,11 +133,9 @@ def main() -> None:
         },
     )
 
-    # Sinkronkan ID lama sebelum menyimpan data terbaru.
-    sync_collection(collection, records)
-
-    # Simpan embedding terbaru.
+    # Simpan data baru sebelum menghapus dokumen lama.
     save_records(collection, records)
+    sync_collection(collection, records)
 
     print("\n=== HASIL PENYIMPANAN CHROMADB ===")
     print(f"Collection : {COLLECTION_NAME}")
