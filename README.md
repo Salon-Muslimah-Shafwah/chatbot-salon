@@ -36,12 +36,10 @@ Alur kerja sistem:
 
 1. Pengguna mengirim pertanyaan melalui antarmuka chatbot.
 2. Backend meneruskan pertanyaan ke API RAG.
-3. Sistem melakukan validasi pertanyaan.
-4. Hybrid Retrieval mencari informasi yang relevan dari Knowledge Base.
-5. Hasil retrieval digunakan sebagai konteks untuk LLM.
-6. DeepSeek menyusun jawaban berdasarkan konteks tersebut.
-7. API mengembalikan jawaban kepada Backend.
-8. Frontend menampilkan jawaban kepada pengguna.
+3. Sistem memvalidasi pertanyaan dan mengenali FAQ, permintaan reservasi, serta pertanyaan harga yang bisa dijawab langsung dari dokumen terverifikasi.
+4. Untuk pertanyaan lain, retriever memilih panduan atau data layanan yang relevan. Pencarian hybrid menggabungkan hasil semantik dan kata kunci, lalu mengurutkannya berdasarkan relevansi.
+5. DeepSeek menyusun jawaban dari konteks yang ditemukan bila diperlukan.
+6. API mengembalikan jawaban dan referensi sumber ke backend untuk ditampilkan di frontend.
 
 ## 4. Struktur Project
 
@@ -200,7 +198,14 @@ Keterangan:
 
 ## 8. Menjalankan Aplikasi
 
-Setelah konfigurasi selesai, jalankan aplikasi menggunakan Uvicorn:
+Setelah konfigurasi selesai, siapkan indeks ChromaDB dari knowledge base:
+
+```bash
+python src/preprocess.py
+python src/vector_store.py
+```
+
+Jalankan aplikasi menggunakan Uvicorn:
 
 ```bash
 python -m uvicorn app:app --reload
@@ -220,9 +225,13 @@ Untuk deployment, jalankan aplikasi tanpa `--reload` dan gunakan pengelolaan pro
 
 Worker API memanaskan retrieval semantik di latar belakang saat startup, sehingga endpoint bisa menerima request saat embedding masih dimuat. Gunakan `RAG_WARMUP=false` untuk melewatinya saat pengembangan. Setelah ChromaDB dan model embedding sudah disiapkan di cache akun yang menjalankan server, set `EMBEDDING_LOCAL_FILES_ONLY=true` dan `HF_HUB_OFFLINE=1` agar pemuatan model tetap lokal. Lakukan pemanasan sekali lagi setelah mengganti model.
 
-FAQ seperti “gimana cara booking”, “bisa datang langsung”, “jam berapa salon buka”, “nomor WA berapa”, dan “bayar pakai apa” dijawab langsung dari dokumen ChromaDB yang aktif dan terverifikasi. Pertanyaan lainnya memakai jalur RAG dengan koneksi HTTP bersama selama worker berjalan.
+FAQ menggunakan dokumen ChromaDB yang aktif, berstatus `VERIFIED`, dan layak ditampilkan kepada pelanggan. Contohnya meliputi jam buka, kontak, metode pembayaran, dan cara reservasi.
 
-Pertanyaan operasional tentang booking beberapa orang, keterlambatan, perubahan jadwal, pembayaran sebelum datang, dan konfirmasi ulang juga mendapat jawaban langsung. Jika aturan atau ketersediaan jadwal belum tercantum, chatbot mengarahkan pelanggan ke admin salon.
+Untuk variasi pertanyaan kedatangan seperti “bisa langsung datang atau harus reservasi dulu?” dan “kalau belum booking boleh mampir?”, chatbot menjelaskan bahwa knowledge base mengizinkan walk-in dan reservasi bersifat opsional. Jika pelanggan menanyakan slot tertentu, chatbot mengarahkan pelanggan ke WhatsApp agar admin mengonfirmasi ketersediaannya. Permintaan booking yang dikenali oleh API dapat menampilkan formulir.
+
+Konsultasi rambut bergelombang, tebal, atau tipis memakai panduan konsultasi yang relevan. Untuk rambut tipis, chatbot dapat menanyakan apakah rambut sudah tipis sejak dulu atau baru menipis. Jika model gagal atau menolak dan panduan yang diperlukan tersedia, chatbot dapat memberikan pertanyaan klarifikasi yang sesuai. Pencarian hybrid tetap menggunakan hasil kata kunci jika pencarian semantik mengalami error.
+
+`/api/health` melaporkan bahwa proses API merespons. Status indeks, pemuatan model embedding, dan koneksi ke provider LLM perlu dicek terpisah.
 
 ## 9. API Endpoint
 
@@ -311,7 +320,7 @@ Token rahasia tidak boleh ditanam langsung di Frontend atau kode JavaScript yang
 | 401 | Authorization tidak valid |
 | 500 | Kesalahan internal server |
 
-Jika provider LLM gagal atau batas tunggu chat terlampaui, `/api/chat` mengembalikan HTTP 200 dengan jawaban cadangan dan arah ke admin melalui format respons chat biasa. Penyebab kegagalan dicatat di log server.
+Jika panggilan LLM gagal atau timeout, `/api/chat` mengembalikan HTTP 200 dengan jawaban cadangan. Bila konteks yang dibutuhkan tersedia, chatbot dapat memberi fakta terverifikasi atau melanjutkan konsultasi dengan pertanyaan klarifikasi. Saat batas waktu keseluruhan request terlampaui, API mengarahkan pelanggan ke admin. Penyebab kegagalan dicatat di log server.
 
 ## 10. Deployment
 
@@ -394,7 +403,9 @@ Hasil waktu pengujian dapat berubah sesuai kondisi jaringan, provider LLM, ukura
 
 Pengujian ulang tetap diperlukan setelah deployment.
 
-Untuk memeriksa 44 skenario pelanggan lewat API lokal, jalankan `python scripts/check_chat_scenarios.py`. Tes memakai ChromaDB yang dikonfigurasi di proyek. Respons model disimulasikan untuk memeriksa sumber yang dikirim ke LLM. Jawaban FAQ, perhitungan budget, dan penolakan diuji langsung.
+Untuk memeriksa 55 skenario pelanggan lewat API lokal, jalankan `python scripts/check_chat_scenarios.py`. Tes memakai ChromaDB yang dikonfigurasi di proyek dan menyimulasikan respons DeepSeek. Cakupannya meliputi FAQ, perhitungan budget, pembatasan topik, konsultasi tipe rambut dan fallback-nya, variasi pertanyaan walk-in dan slot, serta aksi formulir booking.
+
+Variasi kalimat di luar skenario tersebut masih bisa terlewat, terutama permintaan ubah jadwal, booking dengan tanggal atau layanan tertentu, dan pesan yang menggabungkan beberapa pertanyaan. Data publik juga masih perlu diselaraskan untuk rentang harga smoothing, sementara sumber kebijakan walk-in dan saluran reservasi mencantumkan kebutuhan konfirmasi dari pihak salon.
 
 Jika katalog berubah, jalankan `python src/preprocess.py`, lalu `python src/vector_store.py` untuk menyinkronkan dokumen dan metadata harga sebelum menjalankan API.
 
