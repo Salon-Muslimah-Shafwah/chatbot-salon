@@ -23,11 +23,14 @@ from retriever import (
     FACTUAL_KB_IDS,
     HIGHEST_SERVICE_PRICE,
     LOWEST_SERVICE_PRICE,
+    RESERVATION_FAQ_ID,
     RESERVATION_IDS,
     catalog_budget,
     catalog_price_options,
     combined_catalog_services,
+    detect_hair_types,
     detect_service_group,
+    detect_visit_intent,
     get_valid_records,
     is_package_comparison,
     lookup_kb_question,
@@ -76,6 +79,7 @@ Tolak seluruh permintaan jika memuat topik di luar salon, pemrograman (termasuk 
 Gunakan hanya fakta KB yang relevan. Jangan merekomendasikan sesuatu hanya karena tercantum. Jangan mengarang layanan, prosedur, bahan, durasi, manfaat, hasil, harga, promo, slot, atau status booking. Pertahankan harga katalog dan rentangnya, lalu arahkan ke admin jika harga akhir atau informasi lain belum jelas. Jangan membuat tautan WhatsApp. Sistem menambahkannya sendiri.
 
 Untuk konsultasi, tanggapi dengan empati. Ajukan satu atau dua pertanyaan relevan jika informasi belum cukup. Jangan mendiagnosis, menyimpulkan penyebab, menjanjikan kecocokan, keamanan, penyembuhan, atau hasil. Bedakan rambut rontok, menipis, pitak, patah, bercabang, kering, dan kerusakan karena proses kimia. Jangan menawarkan perawatan rambut kering untuk kebotakan tanpa dukungan KB. Pada kerontokan berat, kebotakan mendadak, atau kondisi kulit kepala tidak biasa, sarankan tenaga medis.
+Untuk rambut bergelombang, tebal, atau tipis, tanggapi tipe rambut yang disebut dan tanyakan hasil yang diinginkan atau keluhan yang menyertai. Ketebalan dan bentuk rambut saja belum menentukan treatment. Jika rambut disebut tipis, tanyakan apakah memang sudah tipis sejak dulu atau baru menipis bila perbedaannya relevan.
 
 Bedakan wajah dan kulit tubuh. Jangan menafsirkan gradakan, chicken skin, bekas koreng, atau bekas luka sebagai diagnosis. Jangan menjanjikan bekas hilang, dan jangan menawarkan treatment, pengelupasan, pijat, scrub, atau produk untuk area dengan luka terbuka, koreng aktif, nanah, bengkak, nyeri, iritasi berat, ruam menyebar, atau dugaan infeksi. Sarankan tenaga medis untuk kondisi tersebut. Untuk kulit sensitif atau kecocokan yang belum jelas, tanyakan kondisi aktual dan arahkan ke staf.
 
@@ -770,13 +774,8 @@ FAQ_CONTACT = re.compile(
 FAQ_RESERVATION = re.compile(
     rf"(?:(?:(?:bagaimana|gimana) (?:cara(?:nya)? )?|cara )(?:booking|reservasi|buat janji)"
     rf"(?: treatment)?(?: (?:di )?{SALON_NAME})?|"
-    rf"(?:apakah )?(?:aku |saya )?(?:bisa |boleh )?(?:langsung datang|datang langsung|walk[ -]?in)"
-    rf"(?: tanpa (?:booking|reservasi))?|"
-    rf"(?:(?:aku|saya) (?:mau|ingin) datang (?:hari ini|besok),? )?"
-    rf"(?:apakah )?(?:harus|perlu|wajib) (?:booking|reservasi)(?: dulu)?|"
     rf"(?:apakah )?(?:bisa|boleh) (?:booking|reservasi)(?: treatment)? (?:melalui|lewat|via) (?:whatsapp|wa)|"
-    rf"(?:bagaimana|gimana) cara memilih jadwal (?:treatment|reservasi)|"
-    rf"(?:apakah )?{SALON_NAME} menerima pelanggan tanpa reservasi)"
+    rf"(?:bagaimana|gimana) cara memilih jadwal (?:treatment|reservasi))"
 )
 RESERVATION_REQUEST = re.compile(
     rf"(?:(?:aku|saya) )?(?:(?:mau|ingin|pengen) )?"
@@ -912,11 +911,16 @@ def faq_record_ids(question: str) -> list[str]:
     for pattern, ids, _ in DIRECT_GUIDANCE:
         if pattern.fullmatch(normalized):
             return list(ids)
+    visit_intent = detect_visit_intent(normalized)
+    if visit_intent == "availability":
+        return [RESERVATION_FAQ_ID]
+    if visit_intent == "policy":
+        return RESERVATION_IDS
     return []
 
 
 async def answer_faq(question: str) -> dict | None:
-    """Jawab FAQ yang cocok sepenuhnya dengan data publik terverifikasi."""
+    """Jawab FAQ dari data publik terverifikasi."""
     ids = faq_record_ids(question)
     if not ids:
         return None
@@ -947,6 +951,10 @@ async def answer_faq(question: str) -> dict | None:
         if pattern.fullmatch(normalized):
             return {"answer": append_whatsapp_link(answer), "sources": build_sources(records), "has_context": True}
 
+    visit_answer = answer_visit_question(normalized, records)
+    if visit_answer is not None:
+        return visit_answer
+
     paragraphs = []
     for record in records:
         _, marker, text = record["text"].partition("\nInformasi:")
@@ -966,6 +974,27 @@ async def answer_faq(question: str) -> dict | None:
     else:
         answer = f"Aku bantu cek pilihan pembayarannya, ya Kak.\n\n{answer}"
     return {"answer": answer, "sources": build_sources(records), "has_context": True}
+
+
+def answer_visit_question(question: str, records: list[dict]) -> dict | None:
+    intent = detect_visit_intent(question)
+    ids = {record["id"] for record in records}
+    if intent == "availability" and RESERVATION_FAQ_ID in ids:
+        answer = (
+            "Admin perlu cek slotnya dulu, Kak. Kirim layanan dan waktu yang Kakak inginkan lewat WhatsApp "
+            "supaya admin bisa konfirmasi ketersediaannya."
+        )
+        source_id = RESERVATION_FAQ_ID
+    elif intent == "policy" and RESERVATION_IDS[0] in ids:
+        answer = (
+            "Bisa datang langsung (walk-in), Kak. Reservasi bersifat opsional. "
+            "Kalau Kakak ingin datang di jam tertentu, chat admin lewat WhatsApp dulu untuk cek slotnya."
+        )
+        source_id = RESERVATION_IDS[0]
+    else:
+        return None
+    sources = build_sources([record for record in records if record["id"] == source_id])
+    return {"answer": append_whatsapp_link(answer), "sources": sources, "has_context": True}
 
 
 def format_catalog_price(minimum: float, maximum: float | None) -> str:
@@ -1239,6 +1268,14 @@ def unavailable_response() -> dict:
 
 
 def grounded_fallback(question: str, records: list[dict], matched_sources: list[dict]) -> dict:
+    visit_answer = answer_visit_question(question, records)
+    if visit_answer is not None:
+        return visit_answer
+
+    hair_answer = hair_type_fallback(question, records)
+    if hair_answer is not None:
+        return hair_answer
+
     if re.search(r"\b(?:cocok|aman|luka|iritasi|sensitif|keluhan|hamil)\b", normalize(question)):
         return unavailable_response()
 
@@ -1256,6 +1293,29 @@ def grounded_fallback(question: str, records: list[dict], matched_sources: list[
         result["answer"] = append_whatsapp_link(result["answer"])
         return result
     return unavailable_response()
+
+
+def hair_type_fallback(question: str, records: list[dict]) -> dict | None:
+    types = detect_hair_types(question)
+    if not types or not any(record["id"] == "KB12-001" for record in records):
+        return None
+    if re.search(
+        r"\b(?:harga|biaya|tarif|budget|aman|luka|iritasi|hamil|rontok|kerontokan|menipis|pitak|kebotakan)\b",
+        normalize(question),
+    ):
+        return None
+
+    sources = [record for record in records if record["id"] == "KB12-001"]
+    if "tipis" in types:
+        follow_up = "Rambutnya memang tipis dari dulu atau belakangan terasa makin menipis?"
+    elif "bergelombang" in types:
+        follow_up = "Kakak ingin mempertahankan gelombangnya, atau fokus supaya rambut lebih mudah ditata?"
+        sources += [record for record in records if record["id"] == "KB10-003"]
+    else:
+        follow_up = "Kakak ingin rambut lebih mudah ditata, atau ada keluhan seperti kering atau gampang kusut?"
+
+    answer = f"Bisa kita konsultasikan, Kak. Untuk rambut {' dan '.join(types)}, pilihan perawatannya tergantung kondisi rambut dan hasil yang Kakak inginkan. {follow_up}"
+    return {"answer": answer, "sources": build_sources(sources), "has_context": True}
 
 
 CONSULT_CONCERNS = (
@@ -1480,7 +1540,10 @@ async def chat(
     # 4. OUTPUT GUARD
     # -----------------------------------------------------
 
-    if is_invalid_answer(answer):
+    if is_invalid_answer(answer) or answer.strip() == REFUSAL_MESSAGE:
+        hair_answer = hair_type_fallback(search_question, records)
+        if hair_answer is not None:
+            return hair_answer
         return {
             "answer": REFUSAL_MESSAGE,
             "sources": [],

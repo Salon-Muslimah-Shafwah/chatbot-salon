@@ -118,10 +118,26 @@ DIRECT_ANSWERS = {
     28: "walk-in",
     29: "hubungi admin",
     30: "mengembang",
+    32: "walk-in",
     34: "Rp30.000",
 }
 BUDGET_LIMITS = {10: 50_000, 13: 100_000, 34: 30_000}
 MODEL_ANSWER = "Tes jalur penyusunan jawaban salon."
+HAIR_TYPE_QUESTIONS = (
+    ("Kak, perawatan apa yang cocok buat rambutku bergelombang?", "KB10-003", "gelombangnya"),
+    ("Rambut gue tebal banget, enaknya treatment apa?", "KB12-001", "mudah ditata"),
+    ("Kalau rambut tipis cocoknya perawatan apa ya?", "KB12-001", "dari dulu"),
+    ("Rambut aku bergelombang dan tebal, bisa konsultasi dulu?", "KB10-003", "gelombangnya"),
+)
+VISIT_QUESTIONS = (
+    ("Bisa langsung datang atau harus reservasi dulu?", "KB07-001", "Reservasi bersifat opsional", None),
+    ("Kak, kalo belum booking boleh mampir ke salon ga?", "KB07-001", "walk-in", None),
+    ("Untuk creambath mesti bikin janji dulu atau bisa walkin?", "KB07-001", "walk-in", None),
+    ("Mau facial, boleh dateng aja tanpa buat janji?", "KB07-001", "walk-in", None),
+    ("Besok sore masih ada slot buat hair spa nggak?", "KB13-011", "konfirmasi ketersediaannya", None),
+    ("Kak aku bisa datang besok jam 3?", "KB13-011", "konfirmasi ketersediaannya", None),
+    ("Aku mau booking facial", "KB07-001", "Isi form ini", "reservation_form"),
+)
 
 
 def main() -> None:
@@ -143,9 +159,47 @@ def main() -> None:
             else:
                 mode = "ditolak" if index >= 36 else "jawaban langsung" if index in DIRECT_ANSWERS else "sumber RAG"
                 print(f"{index:02d} OK ({mode})")
+        for question, source_id, fallback_text in HAIR_TYPE_QUESTIONS:
+            check_hair_type(client, model, question, source_id, fallback_text)
+            print(f"OK (konsultasi rambut) {question}")
+        for question, source_id, answer_text, action in VISIT_QUESTIONS:
+            model.reset_mock(side_effect=True)
+            response = client.post(
+                "/api/chat",
+                headers={"Authorization": "Bearer scenario-test"},
+                json={"message": question},
+            )
+            assert response.status_code == 200, response.text
+            result = response.json()
+            assert result["has_context"] and source_id in {source["id"] for source in result["sources"]}, result
+            assert answer_text in result["answer"], result
+            assert result.get("action", {}).get("type") == action, result
+            model.assert_not_awaited()
+            print(f"OK (kedatangan dan booking) {question}")
     if failures:
         raise SystemExit(f"Skenario gagal: {failures}")
-    print(f"{len(QUESTIONS)} skenario lolos. Jalur RAG diuji dengan respons model simulasi.")
+    total = len(QUESTIONS) + len(HAIR_TYPE_QUESTIONS) + len(VISIT_QUESTIONS)
+    print(f"{total} skenario lolos. Jalur RAG diuji dengan respons model simulasi.")
+
+
+def check_hair_type(client, model, question, source_id, fallback_text):
+    for model_answer in (MODEL_ANSWER, REFUSAL_MESSAGE, None):
+        model.reset_mock()
+        model.return_value = model_answer
+        model.side_effect = TimeoutError if model_answer is None else None
+        response = client.post(
+            "/api/chat",
+            headers={"Authorization": "Bearer scenario-test"},
+            json={"message": question},
+        )
+        assert response.status_code == 200, response.text
+        result = response.json()
+        sources = {source["id"] for source in result["sources"]}
+        assert result["has_context"] and source_id in sources, result
+        assert "KB10-006" not in sources, result
+        model.assert_awaited_once()
+        assert source_id in model.await_args.args[0][-1]["content"]
+        assert (MODEL_ANSWER if model_answer == MODEL_ANSWER else fallback_text) in result["answer"], result
 
 
 def check_scenario(client: TestClient, model: AsyncMock, index: int, question: str) -> None:

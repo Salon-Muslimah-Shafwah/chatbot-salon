@@ -1,6 +1,7 @@
 
 """Hybrid Retrieval Knowledge Base Salon Muslimah Shafwah."""
 
+import logging
 import os
 import re
 import sys
@@ -64,6 +65,7 @@ FACIAL_BRIGHTENING_IDS = [
 CONTACT_ID = "KB01-002"
 PROFILE_ID = "KB01-001"
 RESERVATION_IDS = ["KB07-001", "KB07-002"]
+RESERVATION_FAQ_ID = "KB13-011"
 OWNER_ID = "KB09-001"
 
 SERVICE_CATEGORIES = {"rambut", "badan", "facial"}
@@ -109,7 +111,6 @@ COMPLAINT_TERMS = {
     "patah",
     "kusam",
     "gatal",
-    "tipis",
     "mengembang",
     "ngembang",
     "rusak",
@@ -446,18 +447,11 @@ def is_general_service_list_query(query):
 def is_general_hair_list_query(query):
     q = normalize(query)
 
-    return (
-        "rambut" in q
-        and contains_any(q, [
-            "perbedaan",
-            "apa saja",
-            "layanan",
-            "perawatan",
-            "jenis",
-            "daftar",
-        ])
-        and not contains_any(q, ["harga"])
-    )
+    return bool(re.search(
+        r"\b(?:jenis|daftar) (?:layanan |perawatan |treatment )?rambut\b|"
+        r"\b(?:layanan|perawatan|treatment) rambut (?:apa saja|apa aja|yang tersedia)\b",
+        q,
+    ))
 
 
 def is_general_facial_query(query):
@@ -514,6 +508,32 @@ def is_location_query(query):
     ])
 
 
+BOOKING_TERMS = r"(?:reservasi|booking|book|(?:buat|bikin) janji(?: temu)?|janji temu|janjian|pesan (?:tempat|jadwal))"
+VISIT_POLICY = re.compile(
+    rf"\b(?:walk ?in|(?:langsung|tinggal) (?:datang|mampir|ke salon)|(?:datang|mampir) (?:langsung|aja|saja)|"
+    rf"(?:tanpa|belum|nggak(?: usah| perlu)?|tidak(?: usah| perlu)?) {BOOKING_TERMS}|"
+    rf"(?:wajib|mesti|harus|perlu) (?:ada |pakai )?{BOOKING_TERMS}|"
+    rf"{BOOKING_TERMS} (?:dulu|terlebih dahulu|wajib|harus|perlu))\b"
+)
+VISIT_SLOT = re.compile(
+    r"\b(?:slot|jadwal)\b.*\b(?:kosong|tersedia|hari ini|besok|lusa|jam|booking|reservasi)\b|"
+    r"\b(?:ada|cek|masih|ketersediaan) (?:sisa )?slot\b|"
+    r"\b(?:bisa|boleh) (?:\w+ ){0,4}(?:datang|mampir|booking|reservasi) (?:hari ini|besok|lusa|jam|nanti|malam ini)\b"
+)
+
+
+def detect_visit_intent(query):
+    q = normalize(query)
+    if re.search(r"\b(?:harga|biaya|tarif|promo|diskon|bayar|pembayaran|dp|alamat|lokasi|"
+                 r"buka|tutup|batal\w*|terlambat|telat|reschedule|ubah jadwal|ganti jadwal|konfirmasi ulang)\b", q):
+        return None
+    if VISIT_SLOT.search(q):
+        return "availability"
+    if VISIT_POLICY.search(q):
+        return "policy"
+    return None
+
+
 def is_reservation_query(query):
     q = normalize(query)
 
@@ -535,18 +555,7 @@ def is_reservation_query(query):
 
 
 def is_walk_in_query(query):
-    q = normalize(query)
-
-    return contains_any(q, [
-        "walk in",
-        "walkin",
-        "datang langsung",
-        "langsung datang",
-        "tanpa booking",
-        "tanpa reservasi",
-        "pelanggan baru",
-        "bisa langsung datang",
-    ])
+    return detect_visit_intent(query) == "policy"
 
 
 def is_customer_complaint_query(query):
@@ -560,6 +569,8 @@ def is_general_category_query(query):
 
     if not group:
         return False
+    if group == "rambut":
+        return is_general_hair_list_query(q)
 
     return contains_any(q, [
         "apa saja",
@@ -576,6 +587,31 @@ def is_general_category_query(query):
 # =========================================================
 # DETEKSI PANDUAN KONSULTASI KELUHAN RAMBUT
 # =========================================================
+
+HAIR_TYPE_TERMS = {
+    "bergelombang": r"bergelombang|gelombang|wavy|keriting|ikal|kribo|curly",
+    "tebal": r"teb(?:a|e)l|lebat",
+    "tipis": r"tipis",
+}
+
+
+def detect_hair_types(query):
+    q = normalize(query)
+    # Keep the description tied to "rambut" so "budget tipis" cannot match.
+    hair = r"rambut(?:ku|nya)?(?: (?:aku|saya|gue|gua|gw|kakak|yang|itu|tipe))?"
+    types = "|".join(HAIR_TYPE_TERMS.values())
+    description = re.search(
+        rf"\b{hair} (?:(?:yang|itu|agak|sangat|cukup|memang|secara alami) )*((?:{types})\b"
+        rf"(?:(?: banget| alami)? (?:dan |tapi |atau )?(?:{types})\b)*)",
+        q,
+    )
+    if not description:
+        return []
+    return [
+        label for label, terms in HAIR_TYPE_TERMS.items()
+        if re.search(rf"\b(?:{terms})\b", description[1])
+    ]
+
 
 def detect_hair_complaint_guidance(query):
     """
@@ -633,7 +669,7 @@ def detect_hair_complaint_guidance(query):
     if contains_any(q, ["bercabang", "rusak", "patah", "rapuh", "catokan", "hair dryer"]):
         guidance_ids.extend(COMPLAINT_GUIDANCE_IDS["rambut_bercabang"])
 
-    if contains_any(q, ["rontok", "kerontokan", "menipis", "rambut aku tipis", "rambut tipis", "kebotakan", "pitak"]):
+    if contains_any(q, ["rontok", "kerontokan", "menipis", "penipisan", "makin tipis", "semakin tipis", "kebotakan", "pitak"]):
         guidance_ids.extend(COMPLAINT_GUIDANCE_IDS["rambut_rontok"])
 
     if contains_any(q, ["berminyak", "lepek"]):
@@ -942,16 +978,17 @@ def semantic_search(query, top_k=DEFAULT_TOP_K):
 # HYBRID SEARCH DAN RERANKING
 # =========================================================
 
-def hybrid_search(query, top_k=DEFAULT_TOP_K):
+def hybrid_search(query, top_k=DEFAULT_TOP_K, *, service_group=None):
     """
     Menggabungkan semantic dan keyword search dengan
     normalisasi skor serta prioritas relevansi kategori.
     """
 
-    semantic_results = semantic_search(
-        query,
-        top_k=SEMANTIC_CANDIDATE_K
-    )
+    try:
+        semantic_results = semantic_search(query, top_k=SEMANTIC_CANDIDATE_K)
+    except Exception:
+        logging.warning("Pencarian semantik gagal, memakai pencarian kata kunci.", exc_info=True)
+        semantic_results = []
 
     keyword_results = keyword_search(
         query,
@@ -1000,6 +1037,8 @@ def hybrid_search(query, top_k=DEFAULT_TOP_K):
 
         title = normalize(metadata.get("judul", ""))
         category = normalize(metadata.get("kategori", ""))
+        if service_group and category != service_group:
+            continue
 
         max_keyword_score = 3.0 * query_length
 
@@ -1070,24 +1109,12 @@ def retrieve_service_records(query, top_k=DEFAULT_TOP_K):
         if matches:
             return matches
 
-    # Daftar layanan rambut.
-    if group == "rambut" and is_general_hair_list_query(q):
-        return records_by_ids(SUMMARY_IDS["rambut"])
-
-    # Daftar layanan kategori lainnya.
+    # Daftar layanan kategori.
     if group and is_general_category_query(q):
         return records_by_ids(SUMMARY_IDS[group])
 
-    results = hybrid_search(q, top_k=top_k)
-
-    return [
-        item for item in results
-        if item["metadata"].get("kategori") in SERVICE_CATEGORIES
-        and (
-            group is None
-            or item["metadata"].get("kategori") == group
-        )
-    ]
+    results = hybrid_search(q, top_k=top_k, service_group=group)
+    return [item for item in results if item["metadata"].get("kategori") in SERVICE_CATEGORIES]
 
 
 COMBINED_PRICE_SIGNAL = re.compile(r"\b(?:harga|biaya|tarif|berapa|total|habis|budget|bujet|anggaran)\b")
@@ -1284,12 +1311,6 @@ def retrieve(
         if contains_any(normalized, ["potong rambut", "gunting rambut"]):
             return records_by_ids([*RESERVATION_IDS, "KB02-006"])
 
-    if "creambath" in normalized or "cream bath" in normalized:
-        if detect_service_group(q) == "rambut" and not contains_any(normalized, ["paket", "hair spa", "hair mask"]):
-            results = retrieve_service_records(q, top_k)
-            if results:
-                return results
-
     # 1. Paket spesifik.
     package_id = detect_specific_package(q)
 
@@ -1327,8 +1348,28 @@ def retrieve(
         return records_by_ids([CONTACT_ID])
 
     # 7. Reservasi dan walk-in.
-    if is_reservation_query(q) or is_walk_in_query(q):
-        return records_by_ids(RESERVATION_IDS)
+    visit_intent = detect_visit_intent(q)
+    if visit_intent or is_reservation_query(q):
+        return records_by_ids([*RESERVATION_IDS, RESERVATION_FAQ_ID])
+
+    hair_types = detect_hair_types(q)
+    if hair_types and detect_service_group(q) == "rambut":
+        guidance = retrieve_hair_complaint(q)
+        if "bergelombang" in hair_types:
+            guidance += records_by_ids(["KB10-003"])
+        guidance += records_by_ids(["KB12-001"])
+        if re.search(r"\bsmoothing\b", normalized):
+            guidance += records_by_ids(["KB13-004"])
+        elif re.search(r"\b(?:cream ?bath|hair spa|hair mask|potong rambut|gunting rambut|blow|catok|bleaching|cat rambut)\b", normalized):
+            guidance += retrieve_service_records(q, top_k)
+        if guidance:
+            return list({record["id"]: record for record in guidance}.values())
+
+    if "creambath" in normalized or "cream bath" in normalized:
+        if detect_service_group(q) == "rambut" and not contains_any(normalized, ["paket", "hair spa", "hair mask"]):
+            results = retrieve_service_records(q, top_k)
+            if results:
+                return results
 
     for pattern, ids in SERVICE_KNOWLEDGE_ROUTES:
         if re.search(pattern, normalized):
@@ -1364,11 +1405,7 @@ def retrieve(
         if results:
             return results
 
-    # 13. Keluhan pelanggan yang tidak terdeteksi kategori.
-    if is_customer_complaint_query(q):
-        return hybrid_search(q, top_k)
-
-    # 14. Fallback hybrid search.
+    # 13. Fallback hybrid search.
     return hybrid_search(q, top_k)
 
 
