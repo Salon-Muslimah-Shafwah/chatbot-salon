@@ -1,7 +1,7 @@
 {
-  "versi": "1.5",
-  "dibuat": "2026-12-08",
-  "catatan": "Versi 1.5 memperbarui harga layanan rambut, badan, dan facial berdasarkan foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08. Isi dan harga Paket Hemat Shafwah 1–6 kini dilengkapi sesuai foto. Ditambahkan catatan semua facial free HF + free PDT Light serta minuman free Ice Tea/Hot Tea pada bagian paket. Detail yang tidak dijelaskan foto (misalnya kriteria harga bertingkat, arti HF/PDT Light, ketentuan paket, dan rincian prosedur) tetap perlu dikonfirmasi dan tidak boleh ditebak.",
+  "versi": "1.6",
+  "dibuat": "2026-12-14",
+  "catatan": "Versi 1.6 menyamakan promo ulang tahun dengan aplikasi kasir sesuai konfirmasi Owner: khusus member aktif, 30 hari mulai hari ulang tahun, smoothing tidak termasuk. Versi 1.5 memperbarui harga layanan rambut, badan, dan facial berdasarkan foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08. Isi dan harga Paket Hemat Shafwah 1–6 kini dilengkapi sesuai foto. Ditambahkan catatan semua facial free HF + free PDT Light serta minuman free Ice Tea/Hot Tea pada bagian paket. Detail yang tidak dijelaskan foto (misalnya kriteria harga bertingkat, arti HF/PDT Light, ketentuan paket, dan rincian prosedur) tetap perlu dikonfirmasi dan tidak boleh ditebak.",
   "jumlah_chunk": 101,
   "chunks": [
     {
@@ -1148,8 +1148,8 @@
     {
       "chunk_id": "KB06-001",
       "topik": "KB-06",
-      "judul": "Promo diskon ulang tahun pelanggan",
-      "isi": "Salon Muslimah Shafwah memberikan promo ulang tahun berupa potongan harga 20% untuk semua treatment, kecuali smoothing. Promo berlaku selama satu bulan penuh pada bulan ulang tahun pelanggan dan hanya dapat digunakan satu kali. Contoh: pelanggan yang berulang tahun pada bulan Mei dapat menggunakan promo satu kali pada tanggal berapa pun selama bulan Mei. Treatment smoothing tidak termasuk dalam promo dan tidak mendapatkan potongan 20%. Informasi mengenai apakah promo dapat digabungkan dengan promo lain belum dikonfirmasi; jangan menjanjikan bahwa promo bisa digabung atau tidak bisa digabung. Jika pelanggan menanyakan ketentuan tambahan yang belum tercantum, arahkan untuk konfirmasi kepada staf salon.",
+      "judul": "Promo diskon ulang tahun member",
+      "isi": "Khusus member Salon Muslimah Shafwah yang keanggotaannya masih aktif, ada diskon ulang tahun 20% untuk semua treatment, kecuali smoothing. Diskon berlaku selama 30 hari mulai hari ulang tahun dan hanya bisa dipakai satu kali. Contoh: member yang berulang tahun pada 10 Mei dapat memakai diskon satu kali dari 10 Mei sampai 8 Juni. Jika pelanggan belum menjadi member, sampaikan bahwa diskon ini belum bisa dipakai. Jika pelanggan mengambil smoothing bersama treatment lain, hanya treatment lain yang mendapat potongan 20%. Informasi mengenai apakah promo dapat digabungkan dengan promo lain belum dikonfirmasi; jangan menjanjikan bahwa promo bisa digabung atau tidak bisa digabung. Jika pelanggan menanyakan ketentuan tambahan yang belum tercantum, arahkan untuk konfirmasi kepada staf salon.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1161,15 +1161,17 @@
         "promo birthday",
         "birthday discount",
         "ulang tahun",
-        "bulan ulang tahun",
         "promo treatment",
-        "diskon smoothing"
+        "diskon smoothing",
+        "diskon member",
+        "promo member",
+        "diskon khusus member"
       ],
-      "sumber": "Konfirmasi langsung dari pengguna pada 2026-12-08",
+      "sumber": "Konfirmasi Owner melalui ketua tim pada 2026-12-14; disamakan dengan voucher ulang tahun di aplikasi kasir",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-14",
       "aktif": true,
-      "catatan_status": "Ketentuan promo 20%, masa berlaku satu bulan penuh pada bulan ulang tahun, satu kali pemakaian, dan pengecualian smoothing telah dikonfirmasi pengguna. Ketentuan penggabungan promo belum diketahui."
+      "catatan_status": "Diskon 20%, khusus member aktif, 30 hari mulai hari ulang tahun, satu kali pemakaian, dan pengecualian smoothing sesuai konfirmasi Owner. Ketentuan penggabungan promo belum diketahui."
     },
     {
       "chunk_id": "KB07-001",
@@ -1643,25 +1645,27 @@
       "chunk_id": "KB06-002",
       "topik": "KB-06",
       "judul": "FAQ penggunaan promo ulang tahun",
-      "isi": "Pelanggan dapat menggunakan promo ulang tahun satu kali selama bulan ulang tahunnya. Potongan sebesar 20% berlaku untuk treatment yang termasuk promo; smoothing dikecualikan. Jika pelanggan bertanya apakah promo berlaku hanya pada tanggal lahir, jawab bahwa promo berlaku sepanjang bulan ulang tahun, bukan hanya pada tanggal lahir. Jika pelanggan bertanya apakah promo bisa digunakan berkali-kali, jawab bahwa promo hanya berlaku satu kali. Jika pelanggan bertanya apakah smoothing mendapat diskon, jawab bahwa smoothing tidak termasuk promo. Jika pelanggan bertanya apakah diskon dapat digabung dengan promo lain, sampaikan bahwa ketentuan tersebut belum tersedia dan perlu dikonfirmasi kepada staf salon. Jangan menambahkan syarat seperti wajib menunjukkan KTP, wajib menjadi member, minimal transaksi, atau ketentuan lainnya karena belum ada informasi yang mengonfirmasi syarat tersebut.",
+      "isi": "Diskon ulang tahun 20% khusus untuk member yang keanggotaannya masih aktif, berlaku satu kali selama 30 hari mulai hari ulang tahun, dan smoothing dikecualikan. Jika pelanggan bertanya apakah promo berlaku hanya pada tanggal lahir, jawab bahwa promo berlaku 30 hari mulai hari ulang tahun, bukan hanya pada tanggal lahir. Jika pelanggan bertanya apakah promo bisa dipakai sebelum hari ulang tahun, jawab belum bisa. Jika pelanggan bertanya apakah promo bisa digunakan berkali-kali, jawab bahwa promo hanya berlaku satu kali. Jika pelanggan bertanya apakah yang bukan member bisa mendapat diskon ulang tahun, jawab bahwa diskon ini khusus member. Jika pelanggan bertanya apakah smoothing mendapat diskon, jawab bahwa smoothing tidak termasuk promo. Jika pelanggan bertanya apakah diskon dapat digabung dengan promo lain, sampaikan bahwa ketentuan tersebut belum tersedia dan perlu dikonfirmasi kepada staf salon. Syarat dan biaya menjadi member belum tersedia; jangan menebak dan arahkan ke admin salon. Jangan menambahkan syarat seperti wajib menunjukkan KTP, minimal transaksi, atau ketentuan lainnya karena belum ada informasi yang mengonfirmasi syarat tersebut.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
         "promo berlaku kapan",
-        "promo sebulan",
+        "promo 30 hari",
         "tanggal lahir",
         "sekali pakai",
         "berapa kali promo ulang tahun",
         "promo bisa digabung",
         "gabung diskon",
         "smoothing diskon",
-        "syarat promo ulang tahun"
+        "syarat promo ulang tahun",
+        "bukan member",
+        "harus jadi member"
       ],
-      "sumber": "Konfirmasi promo dari pengguna dan aturan kehati-hatian informasi yang belum dikonfirmasi",
+      "sumber": "Konfirmasi Owner melalui ketua tim pada 2026-12-14; disamakan dengan voucher ulang tahun di aplikasi kasir",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-14",
       "aktif": true,
-      "catatan_status": "Ketentuan inti promo telah dikonfirmasi pengguna. Jawaban tentang penggabungan promo tetap harus menyatakan belum diketahui."
+      "catatan_status": "Ketentuan inti promo sudah dikonfirmasi Owner. Penggabungan promo serta syarat dan biaya member belum diketahui."
     },
     {
       "chunk_id": "KB13-001",
@@ -1727,7 +1731,7 @@
       "chunk_id": "KB13-004",
       "topik": "KB-13",
       "judul": "Pertanyaan layanan Smoothing",
-      "isi": "Salon Shafwah menyediakan layanan Smoothing. Harga pada katalog tercantum dalam rentang Rp295.000–Rp395.000 dan nama layanan mencantumkan keterangan Offer Tebal, Panjang +100. Jika pelanggan bertanya harga pastinya, jelaskan bahwa harga akhir perlu dikonfirmasi berdasarkan kondisi atau panjang dan ketebalan rambut serta rincian penawaran yang berlaku. Jangan menjanjikan rambut pasti lurus, hasil tahan dalam jangka waktu tertentu, atau keamanan proses untuk semua jenis rambut. Promo ulang tahun 20% tidak berlaku untuk Smoothing.",
+      "isi": "Salon Shafwah menyediakan layanan Smoothing. Harga pada katalog tercantum dalam rentang Rp295.000–Rp395.000 dan nama layanan mencantumkan keterangan Offer Tebal, Panjang +100. Jika pelanggan bertanya harga pastinya, jelaskan bahwa harga akhir perlu dikonfirmasi berdasarkan kondisi atau panjang dan ketebalan rambut serta rincian penawaran yang berlaku. Jangan menjanjikan rambut pasti lurus, hasil tahan dalam jangka waktu tertentu, atau keamanan proses untuk semua jenis rambut. Diskon ulang tahun member 20% tidak berlaku untuk Smoothing.",
       "harga_min": 295000,
       "harga_max": 395000,
       "kata_kunci": [
@@ -1739,7 +1743,7 @@
       ],
       "sumber": "Katalog layanan dan ketentuan promo Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-14",
       "aktif": true,
       "catatan_status": "Rentang harga dan pengecualian promo berasal dari katalog; rincian tambahan biaya perlu dikonfirmasi."
     },
