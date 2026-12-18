@@ -1394,6 +1394,11 @@ CONSULT_CONCERNS = tuple((re.compile(pattern), ids, text) for pattern, ids, text
 
 
 async def answer_consultation(question: str) -> dict | None:
+    """Menjawab konsultasi berdasarkan seluruh keluhan yang terdeteksi.
+
+    Keluhan berisiko ditangani lebih dahulu. Untuk keluhan biasa, semua pola
+    yang cocok dikumpulkan agar satu keluhan tidak menutupi keluhan lainnya.
+    """
     normalized = normalize(question)
     if re.search(r"\b(?:harga|biaya|tarif|budget|booking|reservasi|beda|perbedaan|kandungan|durasi)\b", normalized):
         return None
@@ -1404,12 +1409,228 @@ async def answer_consultation(question: str) -> dict | None:
     ) and len(normalized.split()) > 4:
         return None
 
-    for pattern, ids, answer in CONSULT_CONCERNS:
-        if pattern.search(normalized):
-            records = await asyncio.to_thread(records_by_ids, ids)
-            if len(records) == len(ids):
-                return {"answer": append_whatsapp_link(answer), "sources": build_sources(records), "has_context": True}
+    matched = [item for item in CONSULT_CONCERNS if item[0].search(normalized)]
+    if not matched:
+        return None
+
+    # Kondisi yang perlu ditunda dan diperiksa tenaga kesehatan mengungguli
+    # rekomendasi salon, meskipun pelanggan menyebut keluhan lain sekaligus.
+    safety_pattern, safety_ids, safety_answer = CONSULT_CONCERNS[0]
+    if safety_pattern.search(normalized):
+        records = await asyncio.to_thread(records_by_ids, safety_ids)
+        if records:
+            return {
+                "answer": append_whatsapp_link(safety_answer),
+                "sources": build_sources(records),
+                "has_context": True,
+            }
+
+    all_ids = list(dict.fromkeys(
+        record_id
+        for _pattern, ids, _answer in matched
+        for record_id in ids
+    ))
+    records = await asyncio.to_thread(records_by_ids, all_ids)
+    if not records:
+        return None
+
+    matched_ids = {record["id"] for record in records}
+    available_matches = [
+        (ids, answer)
+        for _pattern, ids, answer in matched
+        if any(record_id in matched_ids for record_id in ids)
+    ]
+
+    # Untuk beberapa keluhan rambut sekaligus, bedakan manfaat perawatan
+    # kosmetik dari penanganan kerontokan agar tidak memberi janji yang keliru.
+    hair_concern_ids = {"KB10-001", "KB10-002", "KB10-003", "KB10-006", "KB02-011", "KB02-012"}
+    if len(available_matches) > 1 and any(record_id in matched_ids for record_id in hair_concern_ids):
+        parts = []
+        if re.search(r"\b(?:rontok|kerontokan|menipis|pitak|kebotakan)\b", normalized):
+            parts.append(
+                "Untuk rambut rontok atau menipis, katalog belum mencantumkan treatment khusus untuk menghentikannya. "
+                "Perlu dibedakan apakah helai rambut lepas dari akar atau patah di tengah."
+            )
+        if re.search(r"\b(?:patah|bercabang|rapuh|rusak)\b", normalized):
+            parts.append(
+                "Jika masalahnya rambut patah atau bercabang, Hair Mask Natural dan Hair Mask Keratin/Matrix "
+                "tercantum sebagai pilihan yang bisa ditanyakan ke staf."
+            )
+        if re.search(r"\b(?:kering|kasar|kusut|ngembang|mengembang|megar)\b", normalized):
+            parts.append(
+                "Untuk rambut kering atau mengembang, staf perlu melihat kondisi rambut terlebih dahulu "
+                "agar bisa membantu memilih perawatan yang sesuai."
+            )
+        parts.append("Rambut Kakak belakangan pernah diwarnai, bleaching, atau sering dicatok?")
+        answer = "Aku paham, Kak. " + " ".join(parts)
+    else:
+        # Satu jawaban untuk tiap keluhan yang cocok, tanpa menggandakan sumber.
+        answers = list(dict.fromkeys(answer for _ids, answer in available_matches))
+        if len(answers) == 1:
+            answer = answers[0]
+        else:
+            answer = "Aku bantu cek satu per satu, ya Kak. " + " ".join(answers)
+
+    return {
+        "answer": append_whatsapp_link(answer),
+        "sources": build_sources(records),
+        "has_context": True,
+    }
+
+
+# =========================================================
+# KONTEXT PERCAKAPAN / FOLLOW-UP
+# =========================================================
+
+FOLLOW_UP_REFERENCE = re.compile(
+    r"\b(?:itu|tadi|yang tadi|yang itu|pilihan tadi|treatment tadi|"
+    r"harganya|biayanya|tarifnya|berapa|boleh tahu|boleh tau|"
+    r"kalau begitu|terus|lalu)\b",
+    re.IGNORECASE,
+)
+
+FOLLOW_UP_PRICE = re.compile(
+    r"\b(?:berapa\s*(?:sih\s*)?(?:harga|harganya|biaya|biayanya|tarif|tarifnya)|"
+    r"(?:harga|harganya|biaya|biayanya|tarif|tarifnya)\s*(?:berapa|berapa ya|berapa sih)|"
+    r"berapa\s*(?:ya\s*)?(?:untuk\s*)?(?:itu|tadi)|"
+    r"(?:itu|tadi)\s*(?:berapa|harganya|biayanya)|"
+    r"berapa\s*(?:kalau|untuk)\s*(?:yang\s*)?(?:itu|tadi))\b",
+    re.IGNORECASE,
+)
+
+
+def _history_message(history: list[dict], role: str) -> dict | None:
+    """Mengambil pesan terakhir berdasarkan role dari riwayat sesi."""
+    for item in reversed(history):
+        if isinstance(item, dict) and item.get("role") == role:
+            return item
     return None
+
+
+async def resolve_follow_up_question(
+    question: str,
+    conversation_history: list[dict] | None,
+) -> str:
+    """Melengkapi pertanyaan lanjutan memakai konteks sesi dan judul KB terverifikasi.
+
+    Riwayat hanya dipakai untuk menemukan referen/treatment. Fakta dan harga
+    tetap harus diambil dari Knowledge Base melalui handler atau retrieval.
+    """
+    if not conversation_history:
+        return question
+
+    normalized_question = normalize(question)
+    has_reference = bool(FOLLOW_UP_REFERENCE.search(normalized_question))
+    is_price_follow_up = bool(FOLLOW_UP_PRICE.search(normalized_question))
+
+    # Jangan mengubah pertanyaan yang sudah menyebut layanan/keluhan secara jelas.
+    if not (has_reference or is_price_follow_up):
+        return question
+
+    previous_assistant = _history_message(conversation_history, "assistant")
+    previous_user = _history_message(conversation_history, "user")
+    if previous_assistant is None:
+        return question
+
+    assistant_text = str(previous_assistant.get("content", ""))
+    if not assistant_text:
+        return question
+
+    # Jawaban singkat seperti "sering patah di tengah" merupakan klarifikasi
+    # atas pertanyaan chatbot tentang rambut rontok, bukan topik baru.
+    previous_user_text = ""
+    if previous_user and isinstance(previous_user.get("content"), str):
+        previous_user_text = previous_user["content"].strip()
+    assistant_normalized_for_clarification = normalize(assistant_text)
+    elliptical_hair_reply = bool(re.search(
+        r"\b(?:sering\s+)?(?:patah|putus)\s+(?:di|pada)\s+tengah\b|"
+        r"\b(?:lepas|rontok)\s+dari\s+akar\b",
+        normalized_question,
+    ))
+    assistant_asked_hair_fall_clarification = (
+        "lepas dari akar" in assistant_normalized_for_clarification
+        or "patah di tengah" in assistant_normalized_for_clarification
+    )
+    if elliptical_hair_reply and assistant_asked_hair_fall_clarification and previous_user_text:
+        return (
+            f"Konteks keluhan sebelumnya: {previous_user_text}. "
+            f"Klarifikasi pelanggan: {question}."
+        )
+
+    # Prioritaskan ID sumber dari jawaban sebelumnya jika API menyimpannya.
+    source_ids = []
+    for source in previous_assistant.get("sources", []) or []:
+        if isinstance(source, dict) and source.get("id"):
+            source_ids.append(str(source["id"]))
+
+    source_records = []
+    if source_ids:
+        try:
+            source_records = await asyncio.to_thread(
+                records_by_ids,
+                list(dict.fromkeys(source_ids)),
+            )
+        except Exception:
+            logging.exception("Gagal mengambil sumber percakapan sebelumnya.")
+
+    # Cari nama layanan katalog yang benar-benar disebut pada jawaban sebelumnya.
+    # Ini membantu saat jawaban konsultasi menyebut nama treatment, tetapi sumber
+    # yang dilampirkan berupa panduan konsultasi, bukan item katalog itu sendiri.
+    try:
+        valid_records = await asyncio.to_thread(get_valid_records)
+    except Exception:
+        logging.exception("Gagal membaca KB untuk resolusi follow-up.")
+        valid_records = []
+
+    assistant_normalized = normalize(assistant_text)
+    matched_catalog_records = []
+
+    for record in valid_records:
+        record_id = str(record.get("id", ""))
+        metadata = record.get("metadata", {})
+        title = str(metadata.get("judul", "")).strip()
+
+        if not title or not CATALOG_SERVICE_ID.fullmatch(record_id):
+            continue
+
+        normalized_title = normalize(title)
+        if len(normalized_title) >= 5 and normalized_title in assistant_normalized:
+            matched_catalog_records.append(record)
+
+    # Jika judul layanan ditemukan dalam teks jawaban, gunakan judul KB tersebut.
+    # Bila tidak, gunakan sumber sebelumnya yang memang merupakan item katalog.
+    if matched_catalog_records:
+        selected_records = matched_catalog_records
+    else:
+        selected_records = [
+            record for record in source_records
+            if CATALOG_SERVICE_ID.fullmatch(str(record.get("id", "")))
+        ]
+
+    titles = list(dict.fromkeys(
+        str(record.get("metadata", {}).get("judul", "")).strip()
+        for record in selected_records
+        if record.get("metadata", {}).get("judul")
+    ))
+
+    if is_price_follow_up and titles:
+        if len(titles) == 1:
+            return f"Berapa harga {titles[0]} di Salon Muslimah Shafwah?"
+        return (
+            "Berapa harga layanan berikut di Salon Muslimah Shafwah: "
+            + "; ".join(titles)
+            + "?"
+        )
+
+    # Untuk follow-up nonharga, tambahkan konteks sebelumnya agar guard dan
+    # retrieval tetap mengenali topik salon yang sedang dibahas.
+    if titles:
+        return f"{question} Terkait layanan {', '.join(titles)} di Salon Muslimah Shafwah."
+
+    if previous_user_text and has_reference:
+        return f"Konteks pertanyaan sebelumnya: {previous_user_text}. Pertanyaan lanjutan: {question}"
+
+    return question
 
 
 # =========================================================
@@ -1421,6 +1642,7 @@ async def chat(
     *,
     client: AsyncClient | None = None,
     response_timeout: float | None = None,
+    conversation_history: list[dict] | None = None,
 ) -> dict:
     """Menjalankan proses RAG dan menghasilkan jawaban chatbot."""
 
@@ -1429,7 +1651,14 @@ async def chat(
 
     question = message.strip()
     deadline = monotonic() + response_timeout if response_timeout is not None else None
-    search_question = normalize_customer_query(question)
+
+    # Pertanyaan asli tetap dipakai untuk pemeriksaan keamanan.
+    # Pertanyaan hasil resolusi konteks dipakai untuk FAQ, handler, dan retrieval.
+    contextual_question = await resolve_follow_up_question(
+        question,
+        conversation_history,
+    )
+    search_question = normalize_customer_query(contextual_question)
 
     # -----------------------------------------------------
     # 1. INPUT GUARD
@@ -1507,7 +1736,7 @@ async def chat(
         },
         {
             "role": "user",
-            "content": build_user_prompt(question, context),
+            "content": build_user_prompt(search_question, context),
         },
     ]
 
