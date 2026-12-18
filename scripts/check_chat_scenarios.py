@@ -5,6 +5,7 @@ import re
 import sys
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
+from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
@@ -167,7 +168,7 @@ def main() -> None:
             response = client.post(
                 "/api/chat",
                 headers={"Authorization": "Bearer scenario-test"},
-                json={"message": question},
+                json={"message": question, "session_id": uuid4().hex},
             )
             assert response.status_code == 200, response.text
             result = response.json()
@@ -190,7 +191,7 @@ def check_hair_type(client, model, question, source_id, fallback_text):
         response = client.post(
             "/api/chat",
             headers={"Authorization": "Bearer scenario-test"},
-            json={"message": question},
+            json={"message": question, "session_id": uuid4().hex},
         )
         assert response.status_code == 200, response.text
         result = response.json()
@@ -206,7 +207,7 @@ def check_scenario(client: TestClient, model: AsyncMock, index: int, question: s
     response = client.post(
         "/api/chat",
         headers={"Authorization": "Bearer scenario-test"},
-        json={"message": question},
+        json={"message": question, "session_id": uuid4().hex},
     )
     assert response.status_code == 200, response.text
     result = response.json()

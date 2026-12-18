@@ -1736,7 +1736,7 @@ async def chat(
         },
         {
             "role": "user",
-            "content": build_user_prompt(search_question, context),
+            "content": build_user_prompt(contextual_question, context),
         },
     ]
 
