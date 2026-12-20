@@ -72,8 +72,8 @@ EXPECTED_SOURCES = [
     "KB02-011",
     "KB02-017",
     None,
-    "KB04-034",
-    "KB05-001",
+    "KB04-035",
+    "KB05-003",
     None,
     "KB13-009",
     "KB06-001",
@@ -103,9 +103,9 @@ DIRECT_ANSWERS = {
     3: "kerontokan",
     8: "Non Pijat",
     9: "Rp15.000",
-    10: "Rp50.000",
-    11: "Rp95.000",
-    12: "hemat Rp20.000",
+    10: "Rp45.000",
+    11: "Rp130.000",
+    12: "hemat Rp15.000",
     13: "Rp100.000",
     15: "20%",
     17: "bercabang",
@@ -129,6 +129,17 @@ HAIR_TYPE_QUESTIONS = (
     ("Rambut gue tebal banget, enaknya treatment apa?", "KB12-001", "mudah ditata"),
     ("Kalau rambut tipis cocoknya perawatan apa ya?", "KB12-001", "dari dulu"),
     ("Rambut aku bergelombang dan tebal, bisa konsultasi dulu?", "KB10-003", "gelombangnya"),
+)
+# (pertanyaan, paket yang harus ada, paket yang tidak boleh ada, potongan jawaban)
+PACKAGE_QUESTIONS = (
+    ("Paket rileks 2 isinya apa?", "KB05-004", "KB05-002", "Rp200.000"),
+    ("Berapa harga paket melati 1 dan 3?", "KB05-010", "KB05-009", "Rp255.000"),
+    ("Ada paket pra nikah ga kak?", "KB05-008", "KB05-003", "Paket Melati 2"),
+    ("Paket 1 isinya apa aja?", "KB05-001", "KB05-004", "Paket Melati 1"),
+    ("Isi Paket Shafwah 1 apa?", "KB05-003", None, "tidak ada di daftar harga terbaru"),
+    ("Ada paket apa saja?", "KB05-010", None, "Paket Facial Shafwah"),
+    ("Paket di bawah 100 ribu ada?", "KB05-002", "KB05-001", "Rp80.000"),
+    ("Paket yang ada creambath apa?", "KB05-004", "KB05-003", "Creambath B"),
 )
 VISIT_QUESTIONS = (
     ("Bisa langsung datang atau harus reservasi dulu?", "KB07-001", "Reservasi bersifat opsional", None),
@@ -177,9 +188,23 @@ def main() -> None:
             assert result.get("action", {}).get("type") == action, result
             model.assert_not_awaited()
             print(f"OK (kedatangan dan booking) {question}")
+        for question, source_id, other_id, answer_text in PACKAGE_QUESTIONS:
+            model.reset_mock(side_effect=True)
+            response = client.post(
+                "/api/chat",
+                headers={"Authorization": "Bearer scenario-test"},
+                json={"message": question, "session_id": uuid4().hex},
+            )
+            assert response.status_code == 200, response.text
+            result = response.json()
+            sources = {source["id"] for source in result["sources"]}
+            assert source_id in sources and other_id not in sources, result
+            assert answer_text in result["answer"], result
+            model.assert_not_awaited()
+            print(f"OK (paket) {question}")
     if failures:
         raise SystemExit(f"Skenario gagal: {failures}")
-    total = len(QUESTIONS) + len(HAIR_TYPE_QUESTIONS) + len(VISIT_QUESTIONS)
+    total = len(QUESTIONS) + len(HAIR_TYPE_QUESTIONS) + len(VISIT_QUESTIONS) + len(PACKAGE_QUESTIONS)
     print(f"{total} skenario lolos. Jalur RAG diuji dengan respons model simulasi.")
 
 

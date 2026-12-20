@@ -31,6 +31,7 @@ from retriever import (
     detect_hair_types,
     detect_service_group,
     detect_visit_intent,
+    find_packages,
     get_valid_records,
     is_package_comparison,
     lookup_kb_question,
@@ -712,8 +713,8 @@ DIRECT_GUIDANCE = tuple((re.compile(pattern), ids, answer) for pattern, ids, ans
      "Di katalog belum ada treatment khusus yang diberi label rambut berhijab, Kak. Ada pilihan Creambath, Hair Spa, dan Hair Mask. Kakak lagi ingin merawat rambut yang lepek, kering, atau ada keluhan lain?"),
     (r"(?:(?:aku|saya) )?(?:berhijab dan )?rambut(?: aku|ku)? (?:sering |cepat )?lepek"
      r"(?:,? (?:treatment apa yang tersedia|ada perawatan yang sesuai))?",
-     ("KB10-004", "KB02-003", "KB02-004", "KB02-019"),
-     "Untuk rambut yang sering lepek, Kakak bisa tanya staf soal pilihan Creambath B, Hair Spa B, atau cuci rambut. "
+     ("KB10-004", "KB02-003", "KB02-004", "KB02-001"),
+     "Untuk rambut yang sering lepek, Kakak bisa tanya staf soal pilihan Creambath B, Hair Spa B, atau Cuci Blow Dry. "
      "Katalog belum mencantumkan treatment khusus untuk mengatasi kulit kepala berminyak. "
      "Biasanya rambut Kakak mulai terasa lepek berapa lama setelah keramas? Ada gatal atau ketombe juga?"),
     (r"(?:kulit )?(?:wajahku|wajah aku|wajah) (?:gampang|mudah|sering) merah dan sensitif"
@@ -815,12 +816,6 @@ PROMO_FINE_PRINT = re.compile(
 UNRELATED_PACKAGE_TOPIC = re.compile(
     r"\b(?:paket (?:data|internet|kuota|ekspedisi|pengiriman)|resi (?:paket|pengiriman)|cek resi)\b"
 )
-PACKAGE_NUMBER = re.compile(
-    r"\bpaket(?: hemat)?(?: shafwah)?(?: nomor| no| ke)? "
-    r"(\d{1,3}|satu|dua|tiga|empat|lima|enam)(?!\d|\s*(?:ribu|rb|k)\b)\b"
-    r"(?: (?:dan|sama|vs|atau) (\d{1,3}|satu|dua|tiga|empat|lima|enam)\b)?"
-)
-PACKAGE_NUMBER_WORDS = {word: number for number, word in enumerate(("satu", "dua", "tiga", "empat", "lima", "enam"), 1)}
 
 
 def is_package_question(question: str) -> bool:
@@ -1114,21 +1109,20 @@ async def answer_package_question(question: str) -> dict | None:
         answer = "Aku belum menemukan daftar paket terverifikasi saat ini, Kak. Admin bisa bantu cek paket yang tersedia."
         return {"answer": append_whatsapp_link(answer), "sources": [], "has_context": False}
 
-    numbers = list(dict.fromkeys(
-        int(part) if part.isdecimal() else PACKAGE_NUMBER_WORDS[part]
-        for match in PACKAGE_NUMBER.finditer(normalized)
-        for part in match.groups() if part
-    ))
-    heading = "Ini pilihan Paket Hemat Shafwah yang ada di katalog, Kak 😊"
+    heading = "Ini pilihan paket Shafwah yang ada di katalog, Kak 😊"
     extra = []
     sources = []
-    if numbers:
-        ids = {f"KB05-{number:03d}" for number in numbers}
-        packages = [record for record in packages if record["id"] in ids]
-        missing = [str(number) for number in numbers if f"KB05-{number:03d}" not in {r["id"] for r in packages}]
+    matches, missing, mentioned = find_packages(question, packages)
+    specific = mentioned and (bool(missing) or len(matches) < len(packages))
+    if specific:
         if missing:
-            extra.append(f"Paket nomor {', '.join(missing)} belum kutemukan di katalog, Kak.")
-        heading = "Aku bantu cek isi dan harganya, ya Kak."
+            extra.append(f"{', '.join(missing)} tidak ada di daftar harga terbaru, Kak.")
+        # Paket lama ("Paket Shafwah 1") sudah diganti, jadi tunjukkan pilihan yang berlaku sekarang.
+        if matches:
+            packages = [record for record in packages if record in matches]
+            heading = "Aku bantu cek isi dan harganya, ya Kak."
+        else:
+            heading = "Ini pilihan paket yang berlaku sekarang, Kak 😊"
 
     if budget is not None:
         strict = bool(re.search(r"\bdi ?bawah\b", normalized))
@@ -1142,11 +1136,11 @@ async def answer_package_question(question: str) -> dict | None:
         if not packages:
             extra.append(f"Aku belum menemukan paket dengan harga katalog {'di bawah' if strict else 'hingga'} {format_catalog_price(budget, budget)}, Kak.")
 
-    if not numbers and re.search(r"\b(?:isi|isinya|ada|pakai|termasuk|dengan|tanpa|buat|untuk)\b", normalized):
+    if not specific and re.search(r"\b(?:isi|isinya|ada|pakai|termasuk|dengan|tanpa|buat|untuk)\b", normalized):
         treatments = {
             "facial": ("facial",), "creambath": ("creambath",), "hair spa": ("hair spa",),
             "lulur": ("lulur",), "pijat": ("massage", "pijat"), "ratus": ("ratus",),
-            "massage": ("massage",), "totok aura": ("totok aura",),
+            "massage": ("massage",), "totok": ("totok",),
             "acne": ("acne",), "jerawat": ("acne",), "hair mask": ("hair mask",),
             "smoothing": ("smoothing",), "dermapen": ("dermapen",),
             "manicure": ("manicure",), "pedicure": ("pedicure",), "sauna": ("sauna", "body steam"),
@@ -1179,13 +1173,13 @@ async def answer_package_question(question: str) -> dict | None:
     if re.search(r"\b(?:minuman|ice tea|hot tea|es teh|teh hangat)\b", normalized):
         drink = next((record for record in all_records if record["id"] == "KB14-002"), None)
         if drink:
-            extra.append("Daftar harga mencantumkan Ice Tea atau Hot Tea gratis untuk Paket Hemat Shafwah. Admin bisa cek pilihan dan ketentuannya.")
+            extra.append("Daftar harga mencantumkan Ice Tea atau Hot Tea gratis untuk paket. Admin bisa cek pilihan dan ketentuannya.")
             sources.append(drink)
 
     if re.search(r"\b(?:ganti|ubah|tukar|substitusi|syarat|gabung|refund|dp|berlaku|slot|durasi|berapa lama)\b", normalized):
         extra.append("Untuk ketentuan tambahan dan ketersediaan paket, admin bisa bantu konfirmasi ya, Kak.")
 
-    example = next((record for record in packages if record["id"] == "KB05-001"), None)
+    example = next((record for record in packages if record["id"] == "KB05-003"), None)
     if example and re.search(r"\b(?:satu per satu|terpisah|satuan)\b", normalized):
         separate = await asyncio.to_thread(records_by_ids, ["KB03-022", "KB03-021"])
         names = {normalize(record["metadata"]["judul"].split(" (")[0]) for record in separate}
@@ -1200,7 +1194,7 @@ async def answer_package_question(question: str) -> dict | None:
             if savings > 0:
                 extra.append(
                     f"Contohnya, Full Body Massage dan Lulur kalau diambil terpisah totalnya "
-                    f"{format_catalog_price(total, total)}. Dengan Paket Shafwah 1, Kakak hemat "
+                    f"{format_catalog_price(total, total)}. Dengan {example['metadata']['judul']}, Kakak hemat "
                     f"{format_catalog_price(savings, savings)}."
                 )
                 sources.extend(separate)

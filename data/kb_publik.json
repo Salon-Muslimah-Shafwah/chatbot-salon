@@ -1,8 +1,8 @@
 {
-  "versi": "1.6",
-  "dibuat": "2026-12-14",
-  "catatan": "Versi 1.6 menyamakan promo ulang tahun dengan aplikasi kasir sesuai konfirmasi Owner: khusus member aktif, 30 hari mulai hari ulang tahun, smoothing tidak termasuk. Versi 1.5 memperbarui harga layanan rambut, badan, dan facial berdasarkan foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08. Isi dan harga Paket Hemat Shafwah 1–6 kini dilengkapi sesuai foto. Ditambahkan catatan semua facial free HF + free PDT Light serta minuman free Ice Tea/Hot Tea pada bagian paket. Detail yang tidak dijelaskan foto (misalnya kriteria harga bertingkat, arti HF/PDT Light, ketentuan paket, dan rincian prosedur) tetap perlu dikonfirmasi dan tidak boleh ditebak.",
-  "jumlah_chunk": 101,
+  "versi": "2.0",
+  "dibuat": "2026-12-21",
+  "catatan": "Versi 2.0: seluruh harga, menu, dan paket mengikuti pricelist Desember 2026 - Desember 2027. Bagian layanan ditulis oleh scripts/perbarui_kb_pricelist.py, jadi ubah harga di data/pricelist-2027.json.",
+  "jumlah_chunk": 100,
   "chunks": [
     {
       "chunk_id": "KB01-001",
@@ -51,73 +51,25 @@
       "chunk_id": "KB02-C1",
       "topik": "KB-02",
       "judul": "Ringkasan Perawatan Rambut",
-      "isi": "Perawatan Rambut di Salon Shafwah meliputi Gunting rambut (Rp20.000), Gunting Blow Dry (Rp25.000), Gunting Cuci Blow Dry (Rp35.000), Poni (Rp15.000), Cuci Blow Dry (Rp25.000), Curly/Blow Tarik (Rp50.000–Rp75.000), Catok + Vitamin (Rp40.000/Rp55.000/Rp75.000), Creambath Anak 2–7 tahun (Rp40.000/Rp50.000), Creambath A Plus Pijat Bahu Dada (Rp60.000/Rp65.000/Rp70.000), Creambath B (Rp50.000/Rp55.000), Hair Spa A Plus Pijat Bahu Dada (Rp70.000/Rp75.000/Rp80.000), Hair Spa B (Rp65.000/Rp70.000), Hair Mask Natural Non Pijat (Rp60.000/Rp65.000/Rp75.000), Hair Mask Keratin/Matrix Non Pijat (Rp100.000/Rp110.000/Rp125.000), Cat Rambut (Rp90.000–Rp300.000), Bleaching Rambut (Rp150.000–Rp350.000), Smoothing (Rp250.000–Rp500.000), dan Therapy Oxygen Rambut (Rp150.000–Rp200.000). Harga Cuci dan Blow terpisah tidak tampak pada foto daftar harga terbaru; konfirmasi kepada salon.",
+      "isi": "Perawatan Rambut di Salon Shafwah meliputi Gunting rambut (Rp25.000), Gunting Blow Dry (Rp30.000), Gunting Cuci Blow Dry (Rp45.000), Cuci Blow Dry (Rp30.000), Poni (Rp15.000), Creambath Anak (2-7 tahun) (Rp40.000 (S), Rp45.000 (M), Rp50.000 (L), Rp55.000 (XL)), Creambath B (Rp50.000 (S), Rp55.000 (M), Rp60.000 (L), Rp70.000 (XL)), Creambath A Plus Pijat Bahu Dada (Rp65.000 (S), Rp70.000 (M), Rp75.000 (L), Rp80.000 (XL)), Hair Spa B (Rp60.000 (S), Rp65.000 (M), Rp70.000 (L), Rp75.000 (XL)), Hair Spa A, Plus Pijat Bahu Dada (Rp75.000 (S), Rp80.000 (M), Rp85.000 (L), Rp90.000 (XL)), Hair Mask Natural Non Pijat (Rp65.000 (S), Rp70.000 (M), Rp75.000 (L), Rp85.000 (XL)), Hair Mask Keratin/Matrix Non Pijat (Rp100.000 (S), Rp110.000 (M), Rp120.000 (L), Rp130.000 (XL)), Smoothing (Rp300.000–Rp600.000), Bleaching Rambut (Rp180.000–Rp350.000), Coloring / Cat Rambut Warna (Rp180.000–Rp300.000), Cat Rambut Tutup Uban (Rp100.000 (S), Rp125.000 (M), Rp150.000 (L), Rp200.000 (XL)), dan Catok + Vitamin (Rp40.000 (S), Rp55.000 (M), Rp65.000 (L), Rp80.000 (XL)). Ukuran rambut: S sampai bahu, M lewat bahu, L sepunggung, XL sepinggang.",
       "harga_min": 15000,
-      "harga_max": 500000,
+      "harga_max": 600000,
       "kata_kunci": [
         "perawatan rambut"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Ringkasan harga ditranskripsikan dari foto. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; konfirmasi harga akhir kepada salon."
-    },
-    {
-      "chunk_id": "KB03-C2",
-      "topik": "KB-03",
-      "judul": "Ringkasan Perawatan Badan",
-      "isi": "Perawatan Badan di Salon Shafwah meliputi Pijat Tangan (Rp15.000), Ratus V (Rp40.000), Kerik Badan (Rp30.000), Lulur/Body Scrub (Rp85.000), Masker Badan (Rp80.000), Full Body Massage (Rp85.000), Bleaching Badan (Rp100.000), Pedicure + Spa Kaki + Vitamin Kuku (Rp80.000), Manicure + Massage Jari + Vitamin Kuku (Rp60.000), Paket Manicure + Pedicure + Vit (Rp130.000), Body Steam/Sauna (Rp35.000; tambahan rempah tercantum Rp10.000), Makeup Simple/Wisuda (mulai Rp200.000), dan sewa Baju Kartinian (mulai Rp80.000).",
-      "harga_min": 15000,
-      "harga_max": 200000,
-      "kata_kunci": [
-        "perawatan badan"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Status diubah menjadi VERIFIED atas permintaan pengguna; konfirmasi faktual dari pihak salon tetap perlu dilakukan sebelum digunakan sebagai informasi resmi."
-    },
-    {
-      "chunk_id": "KB04-C3",
-      "topik": "KB-04",
-      "judul": "Ringkasan Perawatan Facial Acne",
-      "isi": "Perawatan Facial Acne di Salon Shafwah meliputi Only Mask Acne (Rp45.000), Facial Acne Tea Tree Oil (Rp95.000), Facial Oxy Acne (Rp125.000), dan Facial Laser IPL Acne (Rp150.000). Catatan pada daftar harga: semua facial free HF + free PDT Light.",
-      "harga_min": 45000,
-      "harga_max": 150000,
-      "kata_kunci": [
-        "perawatan facial acne"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Status diubah menjadi VERIFIED atas permintaan pengguna; konfirmasi faktual dari pihak salon tetap perlu dilakukan sebelum digunakan sebagai informasi resmi."
-    },
-    {
-      "chunk_id": "KB04-C4",
-      "topik": "KB-04",
-      "judul": "Ringkasan Perawatan Facial Brightening & Anti Aging",
-      "isi": "Perawatan Facial Brightening & Anti Aging di Salon Shafwah meliputi Totok Aura Wajah (Rp50.000), Paket Masker + Totok Aura Wajah (Rp65.000), Facial Whitening (Rp95.000), Facial Detox Glow (Rp125.000), Facial Oxy Glow (Rp125.000), Facial Microdermabrasi (Rp125.000), Facial IPL Rejuve (Rp150.000), Facial RF/Lifting (Rp150.000), Facial Dermapen + Soft Peel (Rp185.000), dan Facial CC Glow (Rp240.000). Catatan pada daftar harga: semua facial free HF + free PDT Light.",
-      "harga_min": 50000,
-      "harga_max": 240000,
-      "kata_kunci": [
-        "perawatan facial brightening & anti aging"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Status diubah menjadi VERIFIED atas permintaan pengguna; konfirmasi faktual dari pihak salon tetap perlu dilakukan sebelum digunakan sebagai informasi resmi."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-001",
       "topik": "KB-02",
       "judul": "Cuci Blow Dry",
-      "isi": "Cuci Blow Dry adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp25.000.",
-      "harga_min": 25000,
-      "harga_max": 25000,
+      "isi": "Cuci Blow Dry adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp30.000.",
+      "harga_min": 30000,
+      "harga_max": 30000,
       "kata_kunci": [
         "cuci blow dry",
         "perawatan rambut",
@@ -127,19 +79,19 @@
         "sampo",
         "blow setelah keramas"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-002",
       "topik": "KB-02",
       "judul": "Creambath A Plus Pijat Bahu Dada",
-      "isi": "Creambath A Plus Pijat Bahu Dada adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp60.000, Rp65.000, atau Rp70.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 60000,
-      "harga_max": 70000,
+      "isi": "Creambath A Plus Pijat Bahu Dada adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp65.000 (S), Rp70.000 (M), Rp75.000 (L), Rp80.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
+      "harga_min": 65000,
+      "harga_max": 80000,
       "kata_kunci": [
         "creambath a plus pijat bahu dada",
         "perawatan rambut",
@@ -148,76 +100,77 @@
         "creambath plus pijat",
         "perawatan rambut plus pijat bahu"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-003",
       "topik": "KB-02",
       "judul": "Creambath B",
-      "isi": "Creambath B adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp50.000 atau Rp55.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
+      "isi": "Creambath B adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp50.000 (S), Rp55.000 (M), Rp60.000 (L), Rp70.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
       "harga_min": 50000,
-      "harga_max": 55000,
+      "harga_max": 70000,
       "kata_kunci": [
         "creambath b",
         "perawatan rambut",
         "creambath biasa"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-004",
       "topik": "KB-02",
       "judul": "Hair Spa B",
-      "isi": "Hair Spa B adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp65.000 atau Rp70.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 65000,
-      "harga_max": 70000,
+      "isi": "Hair Spa B adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp60.000 (S), Rp65.000 (M), Rp70.000 (L), Rp75.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
+      "harga_min": 60000,
+      "harga_max": 75000,
       "kata_kunci": [
         "hair spa b",
         "perawatan rambut",
         "spa rambut b",
         "perawatan hair spa"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-005",
       "topik": "KB-02",
-      "judul": "Cat Rambut",
-      "isi": "Cat Rambut adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp90.000–Rp300.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 90000,
-      "harga_max": 300000,
+      "judul": "Cat Rambut Tutup Uban",
+      "isi": "Cat Rambut Tutup Uban adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp100.000 (S), Rp125.000 (M), Rp150.000 (L), Rp200.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
+      "harga_min": 100000,
+      "harga_max": 200000,
       "kata_kunci": [
+        "cat rambut tutup uban",
         "cat rambut",
-        "perawatan rambut",
-        "pewarnaan rambut",
-        "warna rambut",
-        "semir rambut"
+        "cat uban",
+        "tutup uban",
+        "semir uban",
+        "perawatan rambut"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-006",
       "topik": "KB-02",
       "judul": "Gunting rambut",
-      "isi": "Gunting rambut adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp20.000.",
-      "harga_min": 20000,
-      "harga_max": 20000,
+      "isi": "Gunting rambut adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp25.000.",
+      "harga_min": 25000,
+      "harga_max": 25000,
       "kata_kunci": [
         "gunting rambut",
         "perawatan rambut",
@@ -225,19 +178,19 @@
         "pangkas rambut",
         "haircut"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-007",
       "topik": "KB-02",
       "judul": "Gunting Cuci Blow Dry",
-      "isi": "Gunting Cuci Blow Dry adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp35.000.",
-      "harga_min": 35000,
-      "harga_max": 35000,
+      "isi": "Gunting Cuci Blow Dry adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp45.000.",
+      "harga_min": 45000,
+      "harga_max": 45000,
       "kata_kunci": [
         "gunting cuci blow dry",
         "perawatan rambut",
@@ -245,60 +198,38 @@
         "gunting rambut plus keramas",
         "haircut wash blow"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
-    },
-    {
-      "chunk_id": "KB02-008",
-      "topik": "KB-02",
-      "judul": "Therapy Oxygen Rambut",
-      "isi": "Therapy Oxygen Rambut adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp150.000–Rp200.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 150000,
-      "harga_max": 200000,
-      "kata_kunci": [
-        "therapy oxygen rambut",
-        "perawatan rambut",
-        "oxygen rambut",
-        "terapi oxygen rambut",
-        "therapy oxygen"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-009",
       "topik": "KB-02",
-      "judul": "Smoothing (Offer Tebal, Panjang + 100)",
-      "isi": "Smoothing (Offer Tebal, Panjang + 100) adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp250.000–Rp500.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 250000,
-      "harga_max": 500000,
+      "judul": "Smoothing",
+      "isi": "Smoothing adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp300.000–Rp600.000. Harga akhir tergantung panjang dan kondisi rambut, jadi konsultasikan dulu dengan stylist.",
+      "harga_min": 300000,
+      "harga_max": 600000,
       "kata_kunci": [
-        "smoothing (offer tebal, panjang + 100)",
-        "perawatan rambut",
-        "meluruskan rambut",
+        "smoothing",
+        "smooting",
         "pelurusan rambut",
-        "rambut lurus",
-        "smoothing rambut"
+        "perawatan rambut"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-010",
       "topik": "KB-02",
       "judul": "Hair Spa A, Plus Pijat Bahu Dada",
-      "isi": "Hair Spa A, Plus Pijat Bahu Dada adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp70.000, Rp75.000, atau Rp80.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 70000,
-      "harga_max": 80000,
+      "isi": "Hair Spa A, Plus Pijat Bahu Dada adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp75.000 (S), Rp80.000 (M), Rp85.000 (L), Rp90.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
+      "harga_min": 75000,
+      "harga_max": 90000,
       "kata_kunci": [
         "hair spa a, plus pijat bahu dada",
         "perawatan rambut",
@@ -306,19 +237,19 @@
         "hair spa plus pijat",
         "spa rambut plus pijat bahu dada"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-011",
       "topik": "KB-02",
       "judul": "Hair Mask Keratin/Matrix Non Pijat",
-      "isi": "Hair Mask Keratin/Matrix Non Pijat adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp100.000, Rp110.000, atau Rp125.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
+      "isi": "Hair Mask Keratin/Matrix Non Pijat adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp100.000 (S), Rp110.000 (M), Rp120.000 (L), Rp130.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
       "harga_min": 100000,
-      "harga_max": 125000,
+      "harga_max": 130000,
       "kata_kunci": [
         "hair mask keratin/matrix non pijat",
         "perawatan rambut",
@@ -327,38 +258,38 @@
         "masker rambut keratin",
         "masker rambut matrix"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-012",
       "topik": "KB-02",
       "judul": "Hair Mask Natural Non Pijat",
-      "isi": "Hair Mask Natural Non Pijat adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp60.000, Rp65.000, atau Rp75.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 60000,
-      "harga_max": 75000,
+      "isi": "Hair Mask Natural Non Pijat adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp65.000 (S), Rp70.000 (M), Rp75.000 (L), Rp85.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
+      "harga_min": 65000,
+      "harga_max": 85000,
       "kata_kunci": [
         "hair mask natural non pijat",
         "perawatan rambut",
         "hair mask natural",
         "masker rambut natural"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-013",
       "topik": "KB-02",
       "judul": "Catok + Vitamin",
-      "isi": "Catok + Vitamin adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp40.000, Rp55.000, atau Rp75.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
+      "isi": "Catok + Vitamin adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp40.000 (S), Rp55.000 (M), Rp65.000 (L), Rp80.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
       "harga_min": 40000,
-      "harga_max": 75000,
+      "harga_max": 80000,
       "kata_kunci": [
         "catok + vitamin",
         "perawatan rambut",
@@ -366,19 +297,19 @@
         "pelurusan sementara",
         "catok plus vitamin"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-014",
       "topik": "KB-02",
       "judul": "Gunting Blow Dry",
-      "isi": "Gunting Blow Dry adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp25.000.",
-      "harga_min": 25000,
-      "harga_max": 25000,
+      "isi": "Gunting Blow Dry adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp30.000.",
+      "harga_min": 30000,
+      "harga_max": 30000,
       "kata_kunci": [
         "gunting blow dry",
         "perawatan rambut",
@@ -386,57 +317,36 @@
         "gunting blow",
         "haircut blow"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
-    },
-    {
-      "chunk_id": "KB02-015",
-      "topik": "KB-02",
-      "judul": "Curly / Blow Tarik",
-      "isi": "Curly / Blow Tarik adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp50.000–Rp75.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 50000,
-      "harga_max": 75000,
-      "kata_kunci": [
-        "curly / blow tarik",
-        "perawatan rambut",
-        "curly rambut",
-        "blow tarik",
-        "styling rambut",
-        "keriting rambut"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-016",
       "topik": "KB-02",
       "judul": "Creambath Anak (2-7 tahun)",
-      "isi": "Creambath Anak (2-7 tahun) adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp40.000 atau Rp50.000.",
+      "isi": "Creambath Anak (2-7 tahun) adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp40.000 (S), Rp45.000 (M), Rp50.000 (L), Rp55.000 (XL). Harga mengikuti ukuran rambut: S (sampai bahu), M (lewat bahu), L (sepunggung), XL (sepinggang).",
       "harga_min": 40000,
-      "harga_max": 50000,
+      "harga_max": 55000,
       "kata_kunci": [
         "creambath anak (2-7 tahun)",
         "perawatan rambut",
         "creambath anak",
         "perawatan rambut anak"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-017",
       "topik": "KB-02",
       "judul": "Poni",
-      "isi": "Poni adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp15.000.",
+      "isi": "Poni adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp15.000.",
       "harga_min": 15000,
       "harga_max": 15000,
       "kata_kunci": [
@@ -445,18 +355,18 @@
         "potong poni",
         "rapikan poni"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB02-018",
       "topik": "KB-02",
       "judul": "Bleaching Rambut",
-      "isi": "Bleaching Rambut adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga pada foto New Price List: Rp150.000–Rp350.000. Harga disesuaikan dengan panjang dan kondisi rambut pelanggan. Untuk memastikan harga yang sesuai, pelanggan dapat berkonsultasi terlebih dahulu dengan admin salon.",
-      "harga_min": 150000,
+      "isi": "Bleaching Rambut adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp180.000–Rp350.000. Harga akhir tergantung panjang dan kondisi rambut, jadi konsultasikan dulu dengan stylist.",
+      "harga_min": 180000,
       "harga_max": 350000,
       "kata_kunci": [
         "bleaching rambut",
@@ -465,58 +375,57 @@
         "pemutihan warna rambut",
         "bleaching"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Harga bertingkat/rentang tidak menjelaskan kriteria penentu; pelanggan perlu mengonfirmasi harga akhir kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
-      "chunk_id": "KB02-019",
+      "chunk_id": "KB02-021",
       "topik": "KB-02",
-      "judul": "Cuci",
-      "isi": "Cuci tercantum sebagai layanan kategori Perawatan Rambut di Salon Shafwah. Daftar harga terbaru pada foto yang dibagikan tidak menampilkan harga terpisah untuk layanan Cuci; harga perlu dikonfirmasi kepada staf salon.",
-      "harga_min": null,
-      "harga_max": null,
+      "judul": "Coloring / Cat Rambut Warna",
+      "isi": "Coloring / Cat Rambut Warna adalah layanan kategori Perawatan Rambut di Salon Shafwah. Harga: Rp180.000–Rp300.000. Harga akhir tergantung panjang dan kondisi rambut, jadi konsultasikan dulu dengan stylist.",
+      "harga_min": 180000,
+      "harga_max": 300000,
       "kata_kunci": [
-        "cuci",
-        "perawatan rambut",
-        "cuci rambut",
-        "keramas"
+        "coloring / cat rambut warna",
+        "coloring",
+        "cat rambut warna",
+        "cat rambut",
+        "warna rambut",
+        "semir",
+        "perawatan rambut"
       ],
-      "sumber": "data transaksi sintetis / katalog layanan",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-11-28",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga pada data sebelumnya tidak tampak sebagai harga terpisah pada foto New Price List yang dibagikan; jangan gunakan harga lama sebagai harga terbaru tanpa konfirmasi."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
-      "chunk_id": "KB02-020",
-      "topik": "KB-02",
-      "judul": "Blow",
-      "isi": "Blow tercantum sebagai layanan kategori Perawatan Rambut di Salon Shafwah. Daftar harga terbaru pada foto yang dibagikan tidak menampilkan harga terpisah untuk layanan Blow; harga perlu dikonfirmasi kepada staf salon.",
-      "harga_min": null,
-      "harga_max": null,
+      "chunk_id": "KB03-C2",
+      "topik": "KB-03",
+      "judul": "Ringkasan Perawatan Badan",
+      "isi": "Perawatan Badan di Salon Shafwah meliputi Kerik Badan (Rp30.000), Ratus V (Rp40.000), Body Steam/Sauna (+ Rempah 10k) (Rp35.000), Massage Kaki (Rp45.000), Massage Punggung (Rp40.000), Pijat Tangan (Rp15.000), Full Body Massage (Rp90.000), Lashlift Tint (Rp105.000), Lulur (Body Scrub) (Rp80.000), Bleaching Tangan & Kaki (Rp80.000), Bleaching Full Body (Rp120.000), Manicure + Massage Jari + Vitamin Kuku (Rp65.000), Pedicure + Spa Kaki + Vitamin Kuku (Rp80.000), Makeup Simple/Wisuda (mulai dari Rp200.000), dan Menyewakan Baju Kartinian (mulai dari Rp70.000).",
+      "harga_min": 15000,
+      "harga_max": 200000,
       "kata_kunci": [
-        "blow",
-        "perawatan rambut",
-        "blow rambut",
-        "blow dry",
-        "mengeringkan dan menata rambut"
+        "perawatan badan"
       ],
-      "sumber": "data transaksi sintetis / katalog layanan",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-11-28",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga pada data sebelumnya tidak tampak sebagai harga terpisah pada foto New Price List yang dibagikan; jangan gunakan harga lama sebagai harga terbaru tanpa konfirmasi."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-021",
       "topik": "KB-03",
       "judul": "Lulur (Body Scrub)",
-      "isi": "Lulur (Body Scrub) adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp85.000.",
-      "harga_min": 85000,
-      "harga_max": 85000,
+      "isi": "Lulur (Body Scrub) adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp80.000.",
+      "harga_min": 80000,
+      "harga_max": 80000,
       "kata_kunci": [
         "lulur (body scrub)",
         "perawatan badan",
@@ -524,19 +433,19 @@
         "lulur badan",
         "scrub tubuh"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-022",
       "topik": "KB-03",
       "judul": "Full Body Massage",
-      "isi": "Full Body Massage adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp85.000.",
-      "harga_min": 85000,
-      "harga_max": 85000,
+      "isi": "Full Body Massage adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp90.000.",
+      "harga_min": 90000,
+      "harga_max": 90000,
       "kata_kunci": [
         "full body massage",
         "perawatan badan",
@@ -544,58 +453,19 @@
         "massage seluruh tubuh",
         "body massage"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
-    },
-    {
-      "chunk_id": "KB03-023",
-      "topik": "KB-03",
-      "judul": "Paket Manicure + Pedicure + Vit",
-      "isi": "Paket Manicure + Pedicure + Vit adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp130.000.",
-      "harga_min": 130000,
-      "harga_max": 130000,
-      "kata_kunci": [
-        "paket manicure + pedicure + vit",
-        "perawatan badan",
-        "manicure pedicure",
-        "manikur pedikur",
-        "paket kuku tangan kaki"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
-    },
-    {
-      "chunk_id": "KB03-024",
-      "topik": "KB-03",
-      "judul": "Masker Badan",
-      "isi": "Masker Badan adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp80.000.",
-      "harga_min": 80000,
-      "harga_max": 80000,
-      "kata_kunci": [
-        "masker badan",
-        "perawatan badan",
-        "masker tubuh",
-        "body mask"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-025",
       "topik": "KB-03",
       "judul": "Manicure + Massage Jari + Vitamin Kuku",
-      "isi": "Manicure + Massage Jari + Vitamin Kuku adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp60.000.",
-      "harga_min": 60000,
-      "harga_max": 60000,
+      "isi": "Manicure + Massage Jari + Vitamin Kuku adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp65.000.",
+      "harga_min": 65000,
+      "harga_max": 65000,
       "kata_kunci": [
         "manicure + massage jari + vitamin kuku",
         "perawatan badan",
@@ -603,17 +473,17 @@
         "manikur",
         "perawatan kuku tangan"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-026",
       "topik": "KB-03",
       "judul": "Pedicure + Spa Kaki + Vitamin Kuku",
-      "isi": "Pedicure + Spa Kaki + Vitamin Kuku adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp80.000.",
+      "isi": "Pedicure + Spa Kaki + Vitamin Kuku adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp80.000.",
       "harga_min": 80000,
       "harga_max": 80000,
       "kata_kunci": [
@@ -624,17 +494,17 @@
         "perawatan kuku kaki",
         "spa kaki"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-027",
       "topik": "KB-03",
       "judul": "Ratus V",
-      "isi": "Ratus V adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp40.000.",
+      "isi": "Ratus V adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp40.000.",
       "harga_min": 40000,
       "harga_max": 40000,
       "kata_kunci": [
@@ -643,17 +513,17 @@
         "ratus",
         "ratus wanita"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-028",
       "topik": "KB-03",
       "judul": "Makeup Simple/Wisuda",
-      "isi": "Makeup Simple/Wisuda adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: mulai dari Rp200.000.",
+      "isi": "Makeup Simple/Wisuda adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: mulai dari Rp200.000.",
       "harga_min": 200000,
       "harga_max": null,
       "kata_kunci": [
@@ -664,17 +534,17 @@
         "rias wisuda",
         "rias simple"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-029",
       "topik": "KB-03",
       "judul": "Kerik Badan",
-      "isi": "Kerik Badan adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp30.000.",
+      "isi": "Kerik Badan adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp30.000.",
       "harga_min": 30000,
       "harga_max": 30000,
       "kata_kunci": [
@@ -683,53 +553,54 @@
         "kerik",
         "kerokan badan"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-030",
       "topik": "KB-03",
-      "judul": "Bleaching Badan",
-      "isi": "Bleaching Badan adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp100.000.",
-      "harga_min": 100000,
-      "harga_max": 100000,
+      "judul": "Bleaching Full Body",
+      "isi": "Bleaching Full Body adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp120.000.",
+      "harga_min": 120000,
+      "harga_max": 120000,
       "kata_kunci": [
+        "bleaching full body",
         "bleaching badan",
-        "perawatan badan",
-        "mencerahkan bulu badan"
+        "bleaching seluruh badan",
+        "perawatan badan"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-031",
       "topik": "KB-03",
       "judul": "Pijat Tangan",
-      "isi": "Pijat Tangan adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp15.000.",
+      "isi": "Pijat Tangan adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp15.000. Pijat Tangan adalah tambahan untuk Hair Spa A atau Creambath A.",
       "harga_min": 15000,
       "harga_max": 15000,
       "kata_kunci": [
         "pijat tangan",
-        "perawatan badan",
-        "massage tangan"
+        "massage tangan",
+        "perawatan badan"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-032",
       "topik": "KB-03",
       "judul": "Body Steam/Sauna (+ Rempah 10k)",
-      "isi": "Body Steam/Sauna (+ Rempah 10k) adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: Rp35.000; tambahan rempah tercantum Rp10.000.",
+      "isi": "Body Steam/Sauna (+ Rempah 10k) adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp35.000. Tambahan rempah Rp10.000.",
       "harga_min": 35000,
       "harga_max": 35000,
       "kata_kunci": [
@@ -739,18 +610,18 @@
         "body steam",
         "mandi uap"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB03-033",
       "topik": "KB-03",
       "judul": "Menyewakan Baju Kartinian",
-      "isi": "Menyewakan Baju Kartinian adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga pada foto New Price List: mulai dari Rp80.000.",
-      "harga_min": 80000,
+      "isi": "Menyewakan Baju Kartinian adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: mulai dari Rp70.000.",
+      "harga_min": 70000,
       "harga_max": null,
       "kata_kunci": [
         "menyewakan baju kartinian",
@@ -759,151 +630,200 @@
         "rental baju kartinian",
         "pakaian kartini"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Nama layanan dan harga ditranskripsikan dari foto daftar harga yang dibagikan pengguna. Ketentuan detail layanan atau biaya tambahan perlu dikonfirmasi kepada salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
-      "chunk_id": "KB04-034",
-      "topik": "KB-04",
-      "judul": "Facial Acne, Tea Tree Oil",
-      "isi": "Facial Acne. Tea Tree Oil adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp95.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 95000,
-      "harga_max": 95000,
+      "chunk_id": "KB03-034",
+      "topik": "KB-03",
+      "judul": "Massage Kaki",
+      "isi": "Massage Kaki adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp45.000.",
+      "harga_min": 45000,
+      "harga_max": 45000,
       "kata_kunci": [
-        "facial acne, tea tree oil",
-        "perawatan facial acne",
-        "facial acne tea tree",
-        "facial jerawat tea tree oil",
-        "facial untuk jerawat"
+        "massage kaki",
+        "pijat kaki",
+        "perawatan badan"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB03-035",
+      "topik": "KB-03",
+      "judul": "Massage Punggung",
+      "isi": "Massage Punggung adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp40.000.",
+      "harga_min": 40000,
+      "harga_max": 40000,
+      "kata_kunci": [
+        "massage punggung",
+        "pijat punggung",
+        "perawatan badan"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB03-036",
+      "topik": "KB-03",
+      "judul": "Lashlift Tint",
+      "isi": "Lashlift Tint adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp105.000.",
+      "harga_min": 105000,
+      "harga_max": 105000,
+      "kata_kunci": [
+        "lashlift tint",
+        "lashlift",
+        "lash lift",
+        "bulu mata",
+        "perawatan badan"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB03-037",
+      "topik": "KB-03",
+      "judul": "Bleaching Tangan & Kaki",
+      "isi": "Bleaching Tangan & Kaki adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp80.000.",
+      "harga_min": 80000,
+      "harga_max": 80000,
+      "kata_kunci": [
+        "bleaching tangan & kaki",
+        "bleaching tangan",
+        "bleaching kaki",
+        "bleaching tangan dan kaki",
+        "perawatan badan"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB04-C3",
+      "topik": "KB-04",
+      "judul": "Ringkasan Perawatan Facial Acne",
+      "isi": "Perawatan Facial Acne di Salon Shafwah meliputi Facial Oxy Acne (Rp130.000) dan Facial IPL Acne (Rp150.000).",
+      "harga_min": 130000,
+      "harga_max": 150000,
+      "kata_kunci": [
+        "perawatan facial acne"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB04-C4",
+      "topik": "KB-04",
+      "judul": "Ringkasan Perawatan Facial Brightening & Anti Aging",
+      "isi": "Perawatan Facial Brightening & Anti Aging di Salon Shafwah meliputi Facial Standart/HF (Rp100.000), Facial Oxy Glow (Rp130.000), Facial Detox Glow (Rp130.000), Facial Microdermabrasi (Rp130.000), Facial IPL Rejuve (Rp150.000), Facial RF/Lifting (Rp150.000), Totok Wajah + Masker Wajah (Rp70.000), Facial Dermapen + Soft Peel (Rp100.000), dan Facial CC Glow (Rp240.000).",
+      "harga_min": 70000,
+      "harga_max": 240000,
+      "kata_kunci": [
+        "perawatan facial brightening & anti aging"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-035",
       "topik": "KB-04",
       "judul": "Facial Oxy Acne",
-      "isi": "Facial Oxy Acne adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp125.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 125000,
-      "harga_max": 125000,
+      "isi": "Facial Oxy Acne adalah layanan kategori Perawatan Facial Acne di Salon Shafwah. Harga: Rp130.000. Terdiri dari 13 langkah. Menurut daftar harga, membantu membersihkan wajah dari kotoran, minyak, dan sel kulit mati, menenangkan kulit, dan menjaga kelembapan.",
+      "harga_min": 130000,
+      "harga_max": 130000,
       "kata_kunci": [
         "facial oxy acne",
         "perawatan facial acne",
         "facial oxy untuk jerawat"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-036",
       "topik": "KB-04",
-      "judul": "Facial Laser IPL Acne",
-      "isi": "Facial Laser IPL Acne adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp150.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
+      "judul": "Facial IPL Acne",
+      "isi": "Facial IPL Acne adalah layanan kategori Perawatan Facial Acne di Salon Shafwah. Harga: Rp150.000. Terdiri dari 13 langkah. Menurut daftar harga, membantu mencerahkan kulit, mengatasi kemerahan, dan membantu masalah jerawat.",
       "harga_min": 150000,
       "harga_max": 150000,
       "kata_kunci": [
-        "facial laser ipl acne",
-        "perawatan facial acne",
         "facial ipl acne",
-        "ipl jerawat",
-        "facial laser acne"
+        "facial laser ipl acne",
+        "laser acne",
+        "perawatan facial acne"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
-    },
-    {
-      "chunk_id": "KB04-037",
-      "topik": "KB-04",
-      "judul": "Only Mask Acne",
-      "isi": "Only Mask Acne adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp45.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 45000,
-      "harga_max": 45000,
-      "kata_kunci": [
-        "only mask acne",
-        "perawatan facial acne",
-        "masker acne",
-        "masker wajah jerawat",
-        "only mask"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-038",
       "topik": "KB-04",
       "judul": "Facial Detox Glow",
-      "isi": "Facial Detox Glow adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp125.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 125000,
-      "harga_max": 125000,
+      "isi": "Facial Detox Glow adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp130.000. Terdiri dari 13 langkah. Menurut daftar harga, membantu membersihkan pori-pori, mengurangi kusam, dan mengontrol minyak berlebih.",
+      "harga_min": 130000,
+      "harga_max": 130000,
       "kata_kunci": [
         "facial detox glow",
         "perawatan facial brightening & anti aging",
         "facial detox"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
-    },
-    {
-      "chunk_id": "KB04-039",
-      "topik": "KB-04",
-      "judul": "Facial Whitening",
-      "isi": "Facial Whitening adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp95.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 95000,
-      "harga_max": 95000,
-      "kata_kunci": [
-        "facial whitening",
-        "perawatan facial brightening & anti aging",
-        "facial pemutih"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-040",
       "topik": "KB-04",
       "judul": "Facial Oxy Glow",
-      "isi": "Facial Oxy Glow adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp125.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 125000,
-      "harga_max": 125000,
+      "isi": "Facial Oxy Glow adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp130.000. Terdiri dari 13 langkah. Menurut daftar harga, cocok untuk semua jenis kulit serta membantu membersihkan wajah dari kotoran, minyak, dan sel kulit mati, menenangkan kulit, dan menjaga kelembapan.",
+      "harga_min": 130000,
+      "harga_max": 130000,
       "kata_kunci": [
         "facial oxy glow",
         "perawatan facial brightening & anti aging",
         "oxy glow"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-041",
       "topik": "KB-04",
       "judul": "Facial Microdermabrasi",
-      "isi": "Facial Microdermabrasi adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp125.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 125000,
-      "harga_max": 125000,
+      "isi": "Facial Microdermabrasi adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp130.000. Terdiri dari 13 langkah. Menurut daftar harga, membantu mengangkat sel kulit mati di lapisan terluar supaya wajah tampak lebih cerah, halus, dan merata.",
+      "harga_min": 130000,
+      "harga_max": 130000,
       "kata_kunci": [
         "facial microdermabrasi",
         "perawatan facial brightening & anti aging",
@@ -911,17 +831,17 @@
         "microdermabrasion",
         "facial mikrodermabrasi"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-042",
       "topik": "KB-04",
       "judul": "Facial IPL Rejuve",
-      "isi": "Facial IPL Rejuve adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp150.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
+      "isi": "Facial IPL Rejuve adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp150.000. Terdiri dari 13 langkah. Menurut daftar harga, membantu mencerahkan dan meremajakan kulit serta mengatasi kemerahan.",
       "harga_min": 150000,
       "harga_max": 150000,
       "kata_kunci": [
@@ -929,17 +849,17 @@
         "perawatan facial brightening & anti aging",
         "ipl rejuve"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-043",
       "topik": "KB-04",
       "judul": "Facial CC Glow",
-      "isi": "Facial CC Glow adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp240.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
+      "isi": "Facial CC Glow adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp240.000. Menurut daftar harga, membantu meratakan warna kulit secara instan dan menyamarkan noda atau bekas jerawat. Sebaiknya tidak mencuci muka minimal 4 jam setelah treatment.",
       "harga_min": 240000,
       "harga_max": 240000,
       "kata_kunci": [
@@ -947,17 +867,17 @@
         "perawatan facial brightening & anti aging",
         "cc glow"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-044",
       "topik": "KB-04",
       "judul": "Facial RF/Lifting",
-      "isi": "Facial RF/Lifting adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp150.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
+      "isi": "Facial RF/Lifting adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp150.000. Terdiri dari 13 langkah. Menurut daftar harga, membantu mengencangkan wajah, merangsang kolagen, serta menyamarkan kerutan dan garis halus.",
       "harga_min": 150000,
       "harga_max": 150000,
       "kata_kunci": [
@@ -967,38 +887,40 @@
         "facial rf",
         "radio frequency wajah"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-045",
       "topik": "KB-04",
-      "judul": "Paket Masker + Totok Aura Wajah",
-      "isi": "Paket Masker + Totok Aura Wajah adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp65.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 65000,
-      "harga_max": 65000,
+      "judul": "Totok Wajah + Masker Wajah",
+      "isi": "Totok Wajah + Masker Wajah adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp70.000. Totok wajah sudah termasuk masker wajah gratis. Menurut daftar harga, membantu melancarkan sirkulasi darah dan membuat wajah lebih rileks.",
+      "harga_min": 70000,
+      "harga_max": 70000,
       "kata_kunci": [
-        "paket masker + totok aura wajah",
-        "perawatan facial brightening & anti aging",
-        "paket masker totok",
-        "masker plus totok wajah"
+        "totok wajah + masker wajah",
+        "totok wajah",
+        "totok aura",
+        "masker wajah",
+        "totok masker",
+        "perawatan facial brightening & anti aging"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB04-046",
       "topik": "KB-04",
       "judul": "Facial Dermapen + Soft Peel",
-      "isi": "Facial Dermapen + Soft Peel adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp185.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 185000,
-      "harga_max": 185000,
+      "isi": "Facial Dermapen + Soft Peel adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp100.000. Memakai DNA Salmon / Steam Rejuve All. Menurut daftar harga, membantu penyerapan serum, mencerahkan wajah, dan meningkatkan kelembapan.",
+      "harga_min": 100000,
+      "harga_max": 100000,
       "kata_kunci": [
         "facial dermapen + soft peel",
         "perawatan facial brightening & anti aging",
@@ -1006,144 +928,245 @@
         "soft peel",
         "facial dermapen"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
-      "chunk_id": "KB04-047",
+      "chunk_id": "KB04-048",
       "topik": "KB-04",
-      "judul": "Totok Aura Wajah",
-      "isi": "Totok Aura Wajah adalah layanan dalam kategori perawatan facial Salon Shafwah. Harga pada foto New Price List: Rp50.000. Catatan pada daftar harga menyebutkan: semua facial free HF + free PDT Light.",
-      "harga_min": 50000,
-      "harga_max": 50000,
+      "judul": "Facial Standart/HF",
+      "isi": "Facial Standart/HF adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp100.000. Terdiri dari 10 langkah: cleansing, massage wajah, facial wash, scrub, steam, uap wajah, ekstraksi komedo, HF (High Frequency), masker, Omega Light, dan sunscreen.",
+      "harga_min": 100000,
+      "harga_max": 100000,
       "kata_kunci": [
-        "totok aura wajah",
-        "perawatan facial brightening & anti aging",
-        "totok wajah",
-        "totok aura"
+        "facial standart/hf",
+        "facial standart",
+        "facial standar",
+        "facial biasa",
+        "facial hf",
+        "perawatan facial brightening & anti aging"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Harga dan catatan fasilitas facial ditranskripsikan dari foto daftar harga. Arti/cakupan teknis HF dan PDT Light belum dijelaskan; jangan menambahkan penjelasan teknis tanpa konfirmasi salon."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB04-049",
+      "topik": "KB-04",
+      "judul": "Soft Couter",
+      "isi": "Soft Couter adalah layanan di Salon Shafwah untuk skin tag atau pertitik. Harganya belum tercantum di daftar harga, jadi perlu ditanyakan ke staf salon.",
+      "harga_min": null,
+      "harga_max": null,
+      "kata_kunci": [
+        "soft couter",
+        "cauter",
+        "kauter",
+        "skin tag",
+        "tahi lalat",
+        "kutil"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB05-001",
       "topik": "KB-05",
-      "judul": "Paket Shafwah 1",
-      "isi": "Paket Shafwah 1 adalah paket hemat Salon Shafwah seharga Rp150.000. Isi paket: Full Body Massage + Lulur. Daftar harga juga mencantumkan keterangan '(Free Ice Tea/Hot Tea)' untuk bagian Paket Hemat Shafwah.",
-      "harga_min": 150000,
-      "harga_max": 150000,
+      "judul": "Paket Hair 1",
+      "isi": "Paket Hair 1 adalah paket Salon Shafwah seharga Rp100.000. Isi paket: Cuci + Gunting + Hair Tonic + Hair Serum + Blow Dry + Catok (M/L). Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 100000,
+      "harga_max": 100000,
       "kata_kunci": [
-        "paket shafwah 1",
-        "paket 1",
+        "paket hair 1",
         "paket",
         "bundling"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Isi dan harga paket ditranskripsikan dari foto daftar harga. Pilihan Whitening/Acne ditulis sesuai teks pada foto; pastikan pilihan dan ketentuannya saat booking."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB05-002",
       "topik": "KB-05",
-      "judul": "Paket Shafwah 2",
-      "isi": "Paket Shafwah 2 adalah paket hemat Salon Shafwah seharga Rp185.000. Isi paket: Creambath B + Totok Aura Wajah + Facial Whitening/Acne. Daftar harga juga mencantumkan keterangan '(Free Ice Tea/Hot Tea)' untuk bagian Paket Hemat Shafwah.",
-      "harga_min": 185000,
-      "harga_max": 185000,
+      "judul": "Paket Hair 2",
+      "isi": "Paket Hair 2 adalah paket Salon Shafwah seharga Rp80.000. Isi paket: Cuci + Hair Tonic + Hair Serum + Blow Dry + Catok (M/L). Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 80000,
+      "harga_max": 80000,
       "kata_kunci": [
-        "paket shafwah 2",
-        "paket 2",
+        "paket hair 2",
         "paket",
         "bundling"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Isi dan harga paket ditranskripsikan dari foto daftar harga. Pilihan Whitening/Acne ditulis sesuai teks pada foto; pastikan pilihan dan ketentuannya saat booking."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB05-003",
       "topik": "KB-05",
-      "judul": "Paket Shafwah 3",
-      "isi": "Paket Shafwah 3 adalah paket hemat Salon Shafwah seharga Rp190.000. Isi paket: Full Body Massage + Lulur + Creambath B. Daftar harga juga mencantumkan keterangan '(Free Ice Tea/Hot Tea)' untuk bagian Paket Hemat Shafwah.",
-      "harga_min": 190000,
-      "harga_max": 190000,
+      "judul": "Paket Rileks 1",
+      "isi": "Paket Rileks 1 adalah paket Salon Shafwah seharga Rp155.000. Isi paket: Full Body Massage + Lulur.",
+      "harga_min": 155000,
+      "harga_max": 155000,
       "kata_kunci": [
-        "paket shafwah 3",
-        "paket 3",
+        "paket rileks 1",
         "paket",
         "bundling"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Isi dan harga paket ditranskripsikan dari foto daftar harga. Pilihan Whitening/Acne ditulis sesuai teks pada foto; pastikan pilihan dan ketentuannya saat booking."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB05-004",
       "topik": "KB-05",
-      "judul": "Paket Shafwah 4",
-      "isi": "Paket Shafwah 4 adalah paket hemat Salon Shafwah seharga Rp195.000. Isi paket: Ratus V + Hair Spa B + Facial Whitening/Acne. Daftar harga juga mencantumkan keterangan '(Free Ice Tea/Hot Tea)' untuk bagian Paket Hemat Shafwah.",
-      "harga_min": 195000,
-      "harga_max": 195000,
+      "judul": "Paket Rileks 2",
+      "isi": "Paket Rileks 2 adalah paket Salon Shafwah seharga Rp200.000. Isi paket: Full Body Massage + Lulur + Creambath B (S/M). Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 200000,
+      "harga_max": 200000,
       "kata_kunci": [
-        "paket shafwah 4",
-        "paket 4",
+        "paket rileks 2",
         "paket",
         "bundling"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Isi dan harga paket ditranskripsikan dari foto daftar harga. Pilihan Whitening/Acne ditulis sesuai teks pada foto; pastikan pilihan dan ketentuannya saat booking."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB05-005",
       "topik": "KB-05",
-      "judul": "Paket Shafwah 5",
-      "isi": "Paket Shafwah 5 adalah paket hemat Salon Shafwah seharga Rp195.000. Isi paket: Totok Aura Wajah + Facial Detox Glow + Oxy Glow. Daftar harga juga mencantumkan keterangan '(Free Ice Tea/Hot Tea)' untuk bagian Paket Hemat Shafwah.",
+      "judul": "Paket Rileks 3",
+      "isi": "Paket Rileks 3 adalah paket Salon Shafwah seharga Rp195.000. Isi paket: Sauna Rempah + Hair Mask Natural (S/M) + Gunting Rambut + Totok Wajah + Masker Wajah. Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
       "harga_min": 195000,
       "harga_max": 195000,
       "kata_kunci": [
-        "paket shafwah 5",
-        "paket 5",
+        "paket rileks 3",
         "paket",
         "bundling"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Isi dan harga paket ditranskripsikan dari foto daftar harga. Pilihan Whitening/Acne ditulis sesuai teks pada foto; pastikan pilihan dan ketentuannya saat booking."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB05-006",
       "topik": "KB-05",
-      "judul": "Paket Shafwah 6",
-      "isi": "Paket Shafwah 6 adalah paket hemat Salon Shafwah seharga Rp250.000. Isi paket: Facial Whitening/Acne + Creambath B + Lulur + Ratus V. Daftar harga juga mencantumkan keterangan '(Free Ice Tea/Hot Tea)' untuk bagian Paket Hemat Shafwah.",
-      "harga_min": 250000,
-      "harga_max": 250000,
+      "judul": "Paket Rileks 4",
+      "isi": "Paket Rileks 4 adalah paket Salon Shafwah seharga Rp295.000. Isi paket: Hair Spa B (S/M) + Full Body Massage + Ratus V + Totok Wajah + Masker Wajah + Catok + Vitamin (M/L). Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 295000,
+      "harga_max": 295000,
       "kata_kunci": [
-        "paket shafwah 6",
-        "paket 6",
+        "paket rileks 4",
         "paket",
         "bundling"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Isi dan harga paket ditranskripsikan dari foto daftar harga. Pilihan Whitening/Acne ditulis sesuai teks pada foto; pastikan pilihan dan ketentuannya saat booking."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB05-007",
+      "topik": "KB-05",
+      "judul": "Paket Facial Shafwah",
+      "isi": "Paket Facial Shafwah adalah paket Salon Shafwah seharga Rp235.000. Isi paket: Facial Oxy Glow + Facial Detox Glow + Totok Wajah + Masker Wajah.",
+      "harga_min": 235000,
+      "harga_max": 235000,
+      "kata_kunci": [
+        "paket facial shafwah",
+        "paket",
+        "bundling"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB05-008",
+      "topik": "KB-05",
+      "judul": "Paket Melati 1",
+      "isi": "Paket Melati 1 adalah paket Salon Shafwah seharga Rp255.000. Isi paket: Full Body Massage + Lulur + Totok Wajah + Masker Wajah + Creambath B (S/M). Daftar harga mencantumkan durasi sekitar 3,5 jam. Paket ini termasuk Paket Pra Nikah. Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 255000,
+      "harga_max": 255000,
+      "kata_kunci": [
+        "paket melati 1",
+        "paket",
+        "bundling",
+        "paket pra nikah",
+        "paket pranikah",
+        "paket pengantin",
+        "calon pengantin"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB05-009",
+      "topik": "KB-05",
+      "judul": "Paket Melati 2",
+      "isi": "Paket Melati 2 adalah paket Salon Shafwah seharga Rp375.000. Isi paket: Full Body Massage + Lulur + Sauna Rempah + Totok Wajah + Masker Wajah + Hair Mask Natural (S/M) + Manicure. Daftar harga mencantumkan durasi sekitar 4,5 jam. Paket ini termasuk Paket Pra Nikah. Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 375000,
+      "harga_max": 375000,
+      "kata_kunci": [
+        "paket melati 2",
+        "paket",
+        "bundling",
+        "paket pra nikah",
+        "paket pranikah",
+        "paket pengantin",
+        "calon pengantin"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
+    },
+    {
+      "chunk_id": "KB05-010",
+      "topik": "KB-05",
+      "judul": "Paket Melati 3",
+      "isi": "Paket Melati 3 adalah paket Salon Shafwah seharga Rp375.000. Isi paket: Full Body Massage + Lulur + Ratus V + Hair Spa B (S/M) + Facial + Manicure. Daftar harga mencantumkan durasi sekitar 4,5 jam. Paket ini termasuk Paket Pra Nikah. Daftar harga juga mencantumkan: Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut.",
+      "harga_min": 375000,
+      "harga_max": 375000,
+      "kata_kunci": [
+        "paket melati 3",
+        "paket",
+        "bundling",
+        "paket pra nikah",
+        "paket pranikah",
+        "paket pengantin",
+        "calon pengantin"
+      ],
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-21",
+      "aktif": true,
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB06-001",
@@ -1172,6 +1195,32 @@
       "diperbarui": "2026-12-14",
       "aktif": true,
       "catatan_status": "Diskon 20%, khusus member aktif, 30 hari mulai hari ulang tahun, satu kali pemakaian, dan pengecualian smoothing sesuai konfirmasi Owner. Ketentuan penggabungan promo belum diketahui."
+    },
+    {
+      "chunk_id": "KB06-002",
+      "topik": "KB-06",
+      "judul": "FAQ penggunaan promo ulang tahun",
+      "isi": "Diskon ulang tahun 20% khusus untuk member yang keanggotaannya masih aktif, berlaku satu kali selama 30 hari mulai hari ulang tahun, dan smoothing dikecualikan. Jika pelanggan bertanya apakah promo berlaku hanya pada tanggal lahir, jawab bahwa promo berlaku 30 hari mulai hari ulang tahun, bukan hanya pada tanggal lahir. Jika pelanggan bertanya apakah promo bisa dipakai sebelum hari ulang tahun, jawab belum bisa. Jika pelanggan bertanya apakah promo bisa digunakan berkali-kali, jawab bahwa promo hanya berlaku satu kali. Jika pelanggan bertanya apakah yang bukan member bisa mendapat diskon ulang tahun, jawab bahwa diskon ini khusus member. Jika pelanggan bertanya apakah smoothing mendapat diskon, jawab bahwa smoothing tidak termasuk promo. Jika pelanggan bertanya apakah diskon dapat digabung dengan promo lain, sampaikan bahwa ketentuan tersebut belum tersedia dan perlu dikonfirmasi kepada staf salon. Syarat dan biaya menjadi member belum tersedia; jangan menebak dan arahkan ke admin salon. Jangan menambahkan syarat seperti wajib menunjukkan KTP, minimal transaksi, atau ketentuan lainnya karena belum ada informasi yang mengonfirmasi syarat tersebut.",
+      "harga_min": null,
+      "harga_max": null,
+      "kata_kunci": [
+        "promo berlaku kapan",
+        "promo 30 hari",
+        "tanggal lahir",
+        "sekali pakai",
+        "berapa kali promo ulang tahun",
+        "promo bisa digabung",
+        "gabung diskon",
+        "smoothing diskon",
+        "syarat promo ulang tahun",
+        "bukan member",
+        "harus jadi member"
+      ],
+      "sumber": "Konfirmasi Owner melalui ketua tim pada 2026-12-14; disamakan dengan voucher ulang tahun di aplikasi kasir",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-14",
+      "aktif": true,
+      "catatan_status": "Ketentuan inti promo sudah dikonfirmasi Owner. Penggabungan promo serta syarat dan biaya member belum diketahui."
     },
     {
       "chunk_id": "KB07-001",
@@ -1310,7 +1359,7 @@
       "chunk_id": "KB10-003",
       "topik": "KB-10",
       "judul": "Panduan konsultasi rambut mengembang dan kusut",
-      "isi": "Jika pelanggan merasa rambutnya mengembang, susah diatur, atau mudah kusut, tanyakan apakah rambutnya bergelombang atau keriting secara alami, terasa kering, atau pernah menjalani proses kimia seperti smoothing dan pewarnaan. Jangan otomatis menyarankan smoothing karena layanan tersebut merupakan proses kimia dan belum tentu sesuai untuk semua kondisi rambut. Salon Shafwah menyediakan Hair Mask, Hair Spa, Creambath, dan Smoothing. Jelaskan bahwa staf salon perlu melihat kondisi rambut dan memahami hasil yang diinginkan sebelum menentukan layanan. Jika pelanggan hanya ingin rambut ditata sementara, tersedia layanan blow atau curly/blow tarik sesuai katalog.",
+      "isi": "Jika pelanggan merasa rambutnya mengembang, susah diatur, atau mudah kusut, tanyakan apakah rambutnya bergelombang atau keriting secara alami, terasa kering, atau pernah menjalani proses kimia seperti smoothing dan pewarnaan. Jangan otomatis menyarankan smoothing karena layanan tersebut merupakan proses kimia dan belum tentu sesuai untuk semua kondisi rambut. Salon Shafwah menyediakan Hair Mask, Hair Spa, Creambath, dan Smoothing. Jelaskan bahwa staf salon perlu melihat kondisi rambut dan memahami hasil yang diinginkan sebelum menentukan layanan. Jika pelanggan hanya ingin rambut ditata sementara, tersedia layanan Cuci Blow Dry atau Catok + Vitamin sesuai katalog.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1323,14 +1372,14 @@
       ],
       "sumber": "Panduan respons chatbot dan katalog layanan; kecocokan layanan perlu asesmen staf",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
       "chunk_id": "KB10-004",
       "topik": "KB-10",
       "judul": "Panduan konsultasi kulit kepala berminyak",
-      "isi": "Jika pelanggan mengeluhkan kulit kepala cepat berminyak atau rambut lepek, tanyakan seberapa cepat rambut terasa lepek setelah keramas dan apakah disertai gatal, kemerahan, atau ketombe. Hindari menyebut kondisi tersebut sebagai penyakit atau menjanjikan layanan tertentu dapat mengatasinya. Katalog Salon Shafwah memuat layanan Creambath, Hair Spa, dan cuci rambut, tetapi belum menjelaskan layanan khusus untuk mengatasi kulit kepala berminyak. Sampaikan bahwa staf salon dapat membantu mengecek pilihan perawatan yang tersedia. Jika keluhan disertai iritasi berat, luka, atau berlangsung terus-menerus, sarankan pelanggan berkonsultasi dengan dokter kulit.",
+      "isi": "Jika pelanggan mengeluhkan kulit kepala cepat berminyak atau rambut lepek, tanyakan seberapa cepat rambut terasa lepek setelah keramas dan apakah disertai gatal, kemerahan, atau ketombe. Hindari menyebut kondisi tersebut sebagai penyakit atau menjanjikan layanan tertentu dapat mengatasinya. Katalog Salon Shafwah memuat layanan Creambath, Hair Spa, dan Cuci Blow Dry, tetapi belum menjelaskan layanan khusus untuk mengatasi kulit kepala berminyak. Sampaikan bahwa staf salon dapat membantu mengecek pilihan perawatan yang tersedia. Jika keluhan disertai iritasi berat, luka, atau berlangsung terus-menerus, sarankan pelanggan berkonsultasi dengan dokter kulit.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1342,7 +1391,7 @@
       ],
       "sumber": "Panduan respons chatbot; katalog belum mencantumkan layanan khusus kulit kepala berminyak",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
@@ -1388,7 +1437,7 @@
       "chunk_id": "KB10-007",
       "topik": "KB-10",
       "judul": "Panduan konsultasi rambut diwarnai atau bleaching",
-      "isi": "Jika pelanggan ingin mewarnai atau melakukan bleaching, tanyakan apakah rambut pernah diwarnai, di-bleaching, di-smoothing, atau sedang mengalami kerusakan. Informasikan bahwa Salon Shafwah menyediakan Cat Rambut dan Bleaching Rambut. Hair Mask Keratin/Matrix, Hair Mask Natural, dan Hair Spa juga tercantum di katalog sebagai layanan perawatan rambut, tetapi detail urutan, kandungan, dan kecocokannya belum tersedia. Jangan menjamin hasil warna, tingkat kecerahan, atau keamanan proses. Untuk perkiraan harga akhir dan pemeriksaan kondisi rambut, arahkan pelanggan berkonsultasi langsung dengan staf salon.",
+      "isi": "Jika pelanggan ingin mewarnai atau melakukan bleaching, tanyakan apakah rambut pernah diwarnai, di-bleaching, di-smoothing, atau sedang mengalami kerusakan. Informasikan bahwa Salon Shafwah menyediakan Coloring / Cat Rambut Warna, Cat Rambut Tutup Uban, dan Bleaching Rambut. Hair Mask Keratin/Matrix, Hair Mask Natural, dan Hair Spa juga tercantum di katalog sebagai layanan perawatan rambut, tetapi detail urutan, kandungan, dan kecocokannya belum tersedia. Jangan menjamin hasil warna, tingkat kecerahan, atau keamanan proses. Untuk perkiraan harga akhir dan pemeriksaan kondisi rambut, arahkan pelanggan berkonsultasi langsung dengan staf salon.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1401,14 +1450,14 @@
       ],
       "sumber": "Katalog layanan dan panduan respons chatbot; detail teknis perlu konfirmasi salon",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
       "chunk_id": "KB11-001",
       "topik": "KB-11",
       "judul": "Panduan konsultasi wajah berjerawat",
-      "isi": "Jika pelanggan mengeluhkan jerawat, tanyakan secara singkat apakah jerawat berupa komedo, bruntusan, atau jerawat merah meradang, serta apakah kulit terasa sensitif atau sedang iritasi. Salon Shafwah memiliki kategori Facial Acne dengan pilihan Facial Acne Tea Tree Oil, Facial Oxy Acne, Facial Laser IPL Acne, dan Only Mask Acne. Jelaskan pilihan yang tersedia beserta harga katalog jika diminta, tetapi jangan menentukan satu tindakan sebagai yang paling cocok tanpa pemeriksaan staf. Jangan menjanjikan jerawat akan hilang atau menyebut layanan sebagai pengobatan. Jika jerawat terasa nyeri berat, meradang luas, bernanah, meninggalkan luka, atau pelanggan sedang menggunakan obat dokter, sarankan konsultasi dengan dokter kulit sebelum melakukan facial.",
+      "isi": "Jika pelanggan mengeluhkan jerawat, tanyakan secara singkat apakah jerawat berupa komedo, bruntusan, atau jerawat merah meradang, serta apakah kulit terasa sensitif atau sedang iritasi. Salon Shafwah memiliki kategori Facial Acne dengan pilihan Facial Oxy Acne dan Facial IPL Acne. Jelaskan pilihan yang tersedia beserta harga katalog jika diminta, tetapi jangan menentukan satu tindakan sebagai yang paling cocok tanpa pemeriksaan staf. Jangan menjanjikan jerawat akan hilang atau menyebut layanan sebagai pengobatan. Jika jerawat terasa nyeri berat, meradang luas, bernanah, meninggalkan luka, atau pelanggan sedang menggunakan obat dokter, sarankan konsultasi dengan dokter kulit sebelum melakukan facial.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1422,7 +1471,7 @@
       ],
       "sumber": "Katalog layanan facial dan panduan respons chatbot; bukan diagnosis medis",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
@@ -1450,7 +1499,7 @@
       "chunk_id": "KB11-003",
       "topik": "KB-11",
       "judul": "Panduan konsultasi wajah kering dan terasa tertarik",
-      "isi": "Jika pelanggan mengeluhkan wajah kering, terasa tertarik setelah mencuci muka, atau tampak bersisik, tanyakan apakah kulit juga terasa perih, gatal, kemerahan, atau sedang iritasi. Salon Shafwah memiliki beberapa layanan facial dalam kategori Brightening & Anti Aging, seperti Facial Detox Glow, Facial Oxy Glow, Facial Whitening, dan paket masker. Namun katalog belum menjelaskan manfaat hidrasi, kandungan, atau kecocokan masing-masing layanan untuk kulit kering. Karena itu, sebut layanan hanya sebagai pilihan untuk ditanyakan kepada staf salon dan jangan menjanjikan kulit akan menjadi lembap. Jika kulit sedang pecah-pecah, luka, atau meradang, sarankan konsultasi dokter kulit sebelum facial.",
+      "isi": "Jika pelanggan mengeluhkan wajah kering, terasa tertarik setelah mencuci muka, atau tampak bersisik, tanyakan apakah kulit juga terasa perih, gatal, kemerahan, atau sedang iritasi. Salon Shafwah memiliki beberapa layanan facial dalam kategori Brightening & Anti Aging, seperti Facial Detox Glow, Facial Oxy Glow, dan Totok Wajah + Masker Wajah. Namun katalog belum menjelaskan kandungan atau kecocokan masing-masing layanan untuk kulit kering. Karena itu, sebut layanan hanya sebagai pilihan untuk ditanyakan kepada staf salon dan jangan menjanjikan kulit akan menjadi lembap. Jika kulit sedang pecah-pecah, luka, atau meradang, sarankan konsultasi dokter kulit sebelum facial.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1463,7 +1512,7 @@
       ],
       "sumber": "Katalog layanan facial dan panduan respons chatbot; manfaat spesifik perlu konfirmasi salon",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
@@ -1489,7 +1538,7 @@
       "chunk_id": "KB11-005",
       "topik": "KB-11",
       "judul": "Panduan konsultasi wajah kusam dan warna kulit tidak merata",
-      "isi": "Jika pelanggan merasa wajah kusam atau warna kulit terlihat tidak merata, tanyakan apakah keluhan utamanya tampilan kusam, noda bekas jerawat, atau flek. Salon Shafwah memiliki kategori Facial Brightening & Anti Aging, termasuk Facial Detox Glow, Facial Whitening, Facial Oxy Glow, Facial Microdermabrasi, Facial IPL Rejuve, Facial CC Glow, dan paket masker. Jelaskan bahwa layanan tersebut tersedia di katalog, tetapi hasil dan kecocokan untuk setiap jenis noda belum dijelaskan. Jangan menjanjikan kulit menjadi putih, flek hilang, atau hasil permanen. Arahkan pelanggan berkonsultasi dengan staf salon untuk memahami prosedur dan perkiraan hasil yang realistis.",
+      "isi": "Jika pelanggan merasa wajah kusam atau warna kulit terlihat tidak merata, tanyakan apakah keluhan utamanya tampilan kusam, noda bekas jerawat, atau flek. Salon Shafwah memiliki kategori Facial Brightening & Anti Aging, termasuk Facial Detox Glow, Facial Oxy Glow, Facial Microdermabrasi, Facial IPL Rejuve, dan Facial CC Glow. Jelaskan bahwa layanan tersebut tersedia di katalog, tetapi hasil dan kecocokan untuk setiap jenis noda belum dijelaskan. Jangan menjanjikan kulit menjadi putih, flek hilang, atau hasil permanen. Arahkan pelanggan berkonsultasi dengan staf salon untuk memahami prosedur dan perkiraan hasil yang realistis.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1503,14 +1552,14 @@
       ],
       "sumber": "Katalog layanan facial dan panduan respons chatbot; hasil tidak dijamin",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
       "chunk_id": "KB11-006",
       "topik": "KB-11",
       "judul": "Panduan konsultasi garis halus dan tanda penuaan",
-      "isi": "Jika pelanggan menanyakan garis halus, kulit terasa kurang kencang, atau tanda penuaan, jelaskan bahwa Salon Shafwah memiliki kategori Facial Brightening & Anti Aging, antara lain Facial RF/Lifting, Facial IPL Rejuve, Facial Dermapen + Soft Peel, dan Totok Aura Wajah. Jangan menjanjikan penghilangan kerutan, pengencangan permanen, atau hasil tertentu karena detail prosedur dan hasil belum tercantum dalam katalog. Tanyakan apakah pelanggan memiliki kondisi kulit khusus, sedang hamil, memiliki alergi, atau sedang menjalani perawatan dokter. Minta staf salon menjelaskan manfaat, risiko, dan kecocokan layanan sebelum pelanggan memutuskan.",
+      "isi": "Jika pelanggan menanyakan garis halus, kulit terasa kurang kencang, atau tanda penuaan, jelaskan bahwa Salon Shafwah memiliki kategori Facial Brightening & Anti Aging, antara lain Facial RF/Lifting, Facial IPL Rejuve, Facial Dermapen + Soft Peel, dan Totok Wajah + Masker Wajah. Jangan menjanjikan penghilangan kerutan, pengencangan permanen, atau hasil tertentu karena detail prosedur dan hasil belum tercantum dalam katalog. Tanyakan apakah pelanggan memiliki kondisi kulit khusus, sedang hamil, memiliki alergi, atau sedang menjalani perawatan dokter. Minta staf salon menjelaskan manfaat, risiko, dan kecocokan layanan sebelum pelanggan memutuskan.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1523,7 +1572,7 @@
       ],
       "sumber": "Katalog layanan facial dan panduan respons chatbot; detail prosedur perlu konfirmasi salon",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true
     },
     {
@@ -1642,36 +1691,10 @@
       "aktif": true
     },
     {
-      "chunk_id": "KB06-002",
-      "topik": "KB-06",
-      "judul": "FAQ penggunaan promo ulang tahun",
-      "isi": "Diskon ulang tahun 20% khusus untuk member yang keanggotaannya masih aktif, berlaku satu kali selama 30 hari mulai hari ulang tahun, dan smoothing dikecualikan. Jika pelanggan bertanya apakah promo berlaku hanya pada tanggal lahir, jawab bahwa promo berlaku 30 hari mulai hari ulang tahun, bukan hanya pada tanggal lahir. Jika pelanggan bertanya apakah promo bisa dipakai sebelum hari ulang tahun, jawab belum bisa. Jika pelanggan bertanya apakah promo bisa digunakan berkali-kali, jawab bahwa promo hanya berlaku satu kali. Jika pelanggan bertanya apakah yang bukan member bisa mendapat diskon ulang tahun, jawab bahwa diskon ini khusus member. Jika pelanggan bertanya apakah smoothing mendapat diskon, jawab bahwa smoothing tidak termasuk promo. Jika pelanggan bertanya apakah diskon dapat digabung dengan promo lain, sampaikan bahwa ketentuan tersebut belum tersedia dan perlu dikonfirmasi kepada staf salon. Syarat dan biaya menjadi member belum tersedia; jangan menebak dan arahkan ke admin salon. Jangan menambahkan syarat seperti wajib menunjukkan KTP, minimal transaksi, atau ketentuan lainnya karena belum ada informasi yang mengonfirmasi syarat tersebut.",
-      "harga_min": null,
-      "harga_max": null,
-      "kata_kunci": [
-        "promo berlaku kapan",
-        "promo 30 hari",
-        "tanggal lahir",
-        "sekali pakai",
-        "berapa kali promo ulang tahun",
-        "promo bisa digabung",
-        "gabung diskon",
-        "smoothing diskon",
-        "syarat promo ulang tahun",
-        "bukan member",
-        "harus jadi member"
-      ],
-      "sumber": "Konfirmasi Owner melalui ketua tim pada 2026-12-14; disamakan dengan voucher ulang tahun di aplikasi kasir",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-14",
-      "aktif": true,
-      "catatan_status": "Ketentuan inti promo sudah dikonfirmasi Owner. Penggabungan promo serta syarat dan biaya member belum diketahui."
-    },
-    {
       "chunk_id": "KB13-001",
       "topik": "KB-13",
       "judul": "Membantu pelanggan memilih layanan rambut",
-      "isi": "Jika pelanggan belum tahu layanan rambut yang dibutuhkan, tanyakan tujuan utamanya terlebih dahulu: ingin potong rambut, mencuci dan menata rambut, mewarnai, bleaching, smoothing, atau perawatan rambut. Salon Shafwah memiliki layanan Gunting Rambut, Cuci, Blow, Curly/Blow Tarik, Cat Rambut, Bleaching Rambut, Smoothing, Creambath, Hair Spa, Hair Mask, dan Therapy Oxygen Rambut. Jelaskan layanan yang tersedia sesuai katalog dan harga yang tercantum. Jangan menyimpulkan layanan mana yang paling cocok hanya dari satu keluhan. Untuk kondisi rambut, hasil yang diinginkan, dan perkiraan biaya akhir, arahkan pelanggan berkonsultasi dengan staf salon.",
+      "isi": "Jika pelanggan belum tahu layanan rambut yang dibutuhkan, tanyakan tujuan utamanya terlebih dahulu: ingin potong rambut, mencuci dan menata rambut, mewarnai, bleaching, smoothing, atau perawatan rambut. Salon Shafwah memiliki layanan Gunting Rambut, Cuci Blow Dry, Catok + Vitamin, Cat Rambut, Bleaching Rambut, Smoothing, Creambath, Hair Spa, dan Hair Mask. Jelaskan layanan yang tersedia sesuai katalog dan harga yang tercantum. Jangan menyimpulkan layanan mana yang paling cocok hanya dari satu keluhan. Untuk kondisi rambut, hasil yang diinginkan, dan perkiraan biaya akhir, arahkan pelanggan berkonsultasi dengan staf salon.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1683,7 +1706,7 @@
       ],
       "sumber": "Pengembangan dari katalog layanan Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Alur konsultasi disusun dari layanan yang tercantum; rekomendasi final tetap memerlukan konfirmasi staf."
     },
@@ -1710,7 +1733,7 @@
       "chunk_id": "KB13-003",
       "topik": "KB-13",
       "judul": "Pertanyaan layanan Cat Rambut dan Bleaching",
-      "isi": "Salon Shafwah menyediakan layanan Cat Rambut dan Bleaching Rambut. Jika pelanggan bertanya tentang pilihan warna, hasil warna, tingkat terang, apakah perlu bleaching, ketahanan warna, atau apakah proses bisa dilakukan pada rambut yang pernah diproses kimia, jangan menjanjikan hasil tertentu. Katalog belum mencantumkan merek dan jenis produk, pilihan warna, tahapan proses, durasi, maupun ketahanan hasil. Tanyakan riwayat pewarnaan, bleaching, atau smoothing sebelumnya secara singkat, lalu arahkan pelanggan mengirim foto atau berkonsultasi langsung dengan staf untuk penilaian kondisi rambut dan estimasi harga.",
+      "isi": "Salon Shafwah menyediakan layanan Coloring / Cat Rambut Warna, Cat Rambut Tutup Uban, dan Bleaching Rambut. Jika pelanggan bertanya tentang pilihan warna, hasil warna, tingkat terang, apakah perlu bleaching, ketahanan warna, atau apakah proses bisa dilakukan pada rambut yang pernah diproses kimia, jangan menjanjikan hasil tertentu. Katalog belum mencantumkan merek dan jenis produk, pilihan warna, tahapan proses, durasi, maupun ketahanan hasil. Tanyakan riwayat pewarnaan, bleaching, atau smoothing sebelumnya secara singkat, lalu arahkan pelanggan mengirim foto atau berkonsultasi langsung dengan staf untuk penilaian kondisi rambut dan estimasi harga.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1723,7 +1746,7 @@
       ],
       "sumber": "Katalog layanan Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Detail produk dan hasil warna belum tersedia; perlu konfirmasi staf."
     },
@@ -1731,7 +1754,7 @@
       "chunk_id": "KB13-004",
       "topik": "KB-13",
       "judul": "Pertanyaan layanan Smoothing",
-      "isi": "Salon Shafwah menyediakan layanan Smoothing. Harga pada katalog tercantum dalam rentang Rp295.000–Rp395.000 dan nama layanan mencantumkan keterangan Offer Tebal, Panjang +100. Jika pelanggan bertanya harga pastinya, jelaskan bahwa harga akhir perlu dikonfirmasi berdasarkan kondisi atau panjang dan ketebalan rambut serta rincian penawaran yang berlaku. Jangan menjanjikan rambut pasti lurus, hasil tahan dalam jangka waktu tertentu, atau keamanan proses untuk semua jenis rambut. Diskon ulang tahun member 20% tidak berlaku untuk Smoothing.",
+      "isi": "Salon Shafwah menyediakan layanan Smoothing. Harga pada katalog tercantum dalam rentang Rp300.000–Rp600.000 untuk ukuran rambut S sampai L. Jika pelanggan bertanya harga pastinya, jelaskan bahwa harga akhir perlu dikonfirmasi berdasarkan kondisi atau panjang dan ketebalan rambut serta rincian penawaran yang berlaku. Jangan menjanjikan rambut pasti lurus, hasil tahan dalam jangka waktu tertentu, atau keamanan proses untuk semua jenis rambut. Diskon ulang tahun member 20% tidak berlaku untuk Smoothing.",
       "harga_min": 295000,
       "harga_max": 395000,
       "kata_kunci": [
@@ -1743,7 +1766,7 @@
       ],
       "sumber": "Katalog layanan dan ketentuan promo Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-14",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Rentang harga dan pengecualian promo berasal dari katalog; rincian tambahan biaya perlu dikonfirmasi."
     },
@@ -1751,7 +1774,7 @@
       "chunk_id": "KB13-005",
       "topik": "KB-13",
       "judul": "Membantu pelanggan memilih layanan facial",
-      "isi": "Jika pelanggan belum tahu facial yang ingin dipilih, tanyakan kebutuhan utamanya secara singkat, misalnya sedang mencari informasi tentang layanan kategori Facial Acne atau Facial Brightening & Anti Aging. Kategori Facial Acne di Salon Shafwah mencakup Facial Acne Tea Tree Oil, Facial Oxy Acne, Facial Laser IPL Acne, dan Only Mask Acne. Kategori Brightening & Anti Aging mencakup Facial Detox Glow, Facial Whitening, Facial Oxy Glow, Facial Microdermabrasi, Facial IPL Rejuve, Facial CC Glow, Facial RF/Lifting, Paket Masker + Totok Aura Wajah, Facial Dermapen + Soft Peel, dan Totok Aura Wajah. Katalog belum menjelaskan rincian prosedur, kandungan, manfaat spesifik, dan kecocokan berdasarkan jenis kulit. Jangan menetapkan facial tertentu sebagai yang paling cocok tanpa konfirmasi staf.",
+      "isi": "Jika pelanggan belum tahu facial yang ingin dipilih, tanyakan kebutuhan utamanya secara singkat, misalnya sedang mencari informasi tentang layanan kategori Facial Acne atau Facial Brightening & Anti Aging. Kategori Facial Acne di Salon Shafwah mencakup Facial Oxy Acne dan Facial IPL Acne. Kategori Brightening & Anti Aging mencakup Facial Standart/HF, Facial Detox Glow, Facial Oxy Glow, Facial Microdermabrasi, Facial IPL Rejuve, Facial CC Glow, Facial RF/Lifting, Totok Wajah + Masker Wajah, dan Facial Dermapen + Soft Peel. Untuk yang baru pertama kali, Facial Standart/HF adalah pilihan dasarnya. Katalog belum menjelaskan kandungan dan kecocokan berdasarkan jenis kulit. Jangan menetapkan facial tertentu sebagai yang paling cocok tanpa konfirmasi staf.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1763,7 +1786,7 @@
       ],
       "sumber": "Katalog layanan Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Nama dan kategori layanan mengikuti katalog; klaim manfaat/kecocokan belum tersedia."
     },
@@ -1771,19 +1794,18 @@
       "chunk_id": "KB13-006",
       "topik": "KB-13",
       "judul": "Pertanyaan perbedaan jenis Facial Acne",
-      "isi": "Jika pelanggan bertanya perbedaan Facial Acne Tea Tree Oil, Facial Oxy Acne, Facial Laser IPL Acne, dan Only Mask Acne, jelaskan bahwa keempatnya tercantum sebagai pilihan layanan kategori Facial Acne di Salon Shafwah. Namun katalog belum menjelaskan bahan, alat, tahapan, durasi, manfaat, atau perbedaan prosedur setiap layanan. Jangan menyimpulkan bahwa satu jenis facial lebih ampuh atau lebih aman daripada yang lain. Tawarkan untuk mengonfirmasi detailnya kepada staf salon, terutama jika pelanggan memiliki kulit sensitif, alergi, iritasi aktif, atau sedang menjalani perawatan dokter.",
+      "isi": "Jika pelanggan bertanya perbedaan Facial Oxy Acne dan Facial IPL Acne, jelaskan bahwa keduanya tercantum sebagai pilihan layanan kategori Facial Acne di Salon Shafwah. Namun katalog belum menjelaskan bahan, alat, durasi, atau perbedaan prosedur setiap layanan. Jangan menyimpulkan bahwa satu jenis facial lebih ampuh atau lebih aman daripada yang lain. Tawarkan untuk mengonfirmasi detailnya kepada staf salon, terutama jika pelanggan memiliki kulit sensitif, alergi, iritasi aktif, atau sedang menjalani perawatan dokter.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
         "beda facial acne",
-        "facial acne tea tree atau oxy",
+        "facial oxy acne atau ipl acne",
         "facial laser acne atau biasa",
-        "only mask acne bedanya",
         "facial untuk jerawat mana"
       ],
       "sumber": "Katalog layanan Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Perbedaan prosedur perlu dilengkapi berdasarkan informasi resmi salon."
     },
@@ -1791,7 +1813,7 @@
       "chunk_id": "KB13-007",
       "topik": "KB-13",
       "judul": "Pertanyaan layanan Microdermabrasi, Dermapen, Soft Peel, dan IPL",
-      "isi": "Salon Shafwah mencantumkan Facial Microdermabrasi, Facial Dermapen + Soft Peel, Facial IPL Rejuve, dan Facial Laser IPL Acne. Jika pelanggan bertanya cara kerja, tingkat rasa sakit, efek samping, jarak antar-sesi, pantangan, atau kecocokan layanan tersebut, jangan memberikan detail yang belum tersedia di katalog. Minta pelanggan mengonfirmasi prosedur, persyaratan, risiko, dan perawatan setelah tindakan kepada staf salon sebelum membuat janji. Untuk kulit yang sedang luka, iritasi, meradang, memiliki riwayat alergi, atau sedang menggunakan obat dokter, sarankan konsultasi dengan tenaga medis terlebih dahulu.",
+      "isi": "Salon Shafwah mencantumkan Facial Microdermabrasi, Facial Dermapen + Soft Peel, Facial IPL Rejuve, dan Facial IPL Acne. Jika pelanggan bertanya cara kerja, tingkat rasa sakit, efek samping, jarak antar-sesi, pantangan, atau kecocokan layanan tersebut, jangan memberikan detail yang belum tersedia di katalog. Minta pelanggan mengonfirmasi prosedur, persyaratan, risiko, dan perawatan setelah tindakan kepada staf salon sebelum membuat janji. Untuk kulit yang sedang luka, iritasi, meradang, memiliki riwayat alergi, atau sedang menggunakan obat dokter, sarankan konsultasi dengan tenaga medis terlebih dahulu.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1804,7 +1826,7 @@
       ],
       "sumber": "Katalog layanan Salon Shafwah dan panduan kehati-hatian",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Tidak memuat klaim medis; prosedur dan risiko spesifik perlu penjelasan salon/tenaga medis."
     },
@@ -1812,7 +1834,7 @@
       "chunk_id": "KB13-008",
       "topik": "KB-13",
       "judul": "Ringkasan layanan perawatan badan",
-      "isi": "Untuk pertanyaan tentang perawatan badan, Salon Shafwah mencantumkan Lulur (Body Scrub), Full Body Massage, Masker Badan, Kerik Badan, Bleaching Badan, Pijat Tangan, Body Steam/Sauna, Ratus V, serta layanan manicure dan pedicure. Pelanggan juga dapat menanyakan Paket Manicure + Pedicure + Vit, Manicure + Massage Jari + Vitamin Kuku, dan Pedicure + Spa Kaki + Vitamin Kuku. Jelaskan nama layanan dan harga sesuai katalog. Jangan mengarang bahan, teknik, durasi, manfaat spesifik, atau kecocokan untuk kondisi kesehatan tertentu. Untuk pertanyaan tentang kehamilan, alergi, iritasi, luka, atau kondisi medis, arahkan pelanggan berkonsultasi dengan staf dan tenaga medis sebelum tindakan.",
+      "isi": "Untuk pertanyaan tentang perawatan badan, Salon Shafwah mencantumkan Lulur (Body Scrub), Full Body Massage, Massage Kaki, Massage Punggung, Pijat Tangan, Kerik Badan, Bleaching Tangan & Kaki, Bleaching Full Body, Lashlift Tint, Body Steam/Sauna, Ratus V, serta layanan manicure dan pedicure. Pelanggan juga dapat menanyakan Paket Manicure + Pedicure + Vit, Manicure + Massage Jari + Vitamin Kuku, dan Pedicure + Spa Kaki + Vitamin Kuku. Jelaskan nama layanan dan harga sesuai katalog. Jangan mengarang bahan, teknik, durasi, manfaat spesifik, atau kecocokan untuk kondisi kesehatan tertentu. Untuk pertanyaan tentang kehamilan, alergi, iritasi, luka, atau kondisi medis, arahkan pelanggan berkonsultasi dengan staf dan tenaga medis sebelum tindakan.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1827,7 +1849,7 @@
       ],
       "sumber": "Katalog layanan Salon Shafwah",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Daftar layanan berdasarkan katalog; rincian teknis belum tersedia."
     },
@@ -1856,21 +1878,24 @@
       "chunk_id": "KB13-010",
       "topik": "KB-13",
       "judul": "FAQ paket Shafwah",
-      "isi": "Salon Shafwah memiliki enam Paket Hemat Shafwah: Paket 1 Rp150.000 (Full Body Massage + Lulur); Paket 2 Rp185.000 (Creambath B + Totok Aura Wajah + Facial Whitening/Acne); Paket 3 Rp190.000 (Full Body Massage + Lulur + Creambath B); Paket 4 Rp195.000 (Ratus V + Hair Spa B + Facial Whitening/Acne); Paket 5 Rp195.000 (Totok Aura Wajah + Facial Detox Glow + Oxy Glow); dan Paket 6 Rp250.000 (Facial Whitening/Acne + Creambath B + Lulur + Ratus V). Daftar harga mencantumkan '(Free Ice Tea/Hot Tea)' pada bagian Paket Hemat Shafwah. Jangan menebak ketentuan perubahan isi paket atau pilihan yang belum dijelaskan; konfirmasi kepada staf salon.",
+      "isi": "Paket di Salon Shafwah: Paket Hair 1 Rp100.000 (Cuci + Gunting + Hair Tonic + Hair Serum + Blow Dry + Catok (M/L)); Paket Hair 2 Rp80.000 (Cuci + Hair Tonic + Hair Serum + Blow Dry + Catok (M/L)); Paket Rileks 1 Rp155.000 (Full Body Massage + Lulur); Paket Rileks 2 Rp200.000 (Full Body Massage + Lulur + Creambath B (S/M)); Paket Rileks 3 Rp195.000 (Sauna Rempah + Hair Mask Natural (S/M) + Gunting Rambut + Totok Wajah + Masker Wajah); Paket Rileks 4 Rp295.000 (Hair Spa B (S/M) + Full Body Massage + Ratus V + Totok Wajah + Masker Wajah + Catok + Vitamin (M/L)); Paket Facial Shafwah Rp235.000 (Facial Oxy Glow + Facial Detox Glow + Totok Wajah + Masker Wajah); Paket Melati 1 Rp255.000 (Full Body Massage + Lulur + Totok Wajah + Masker Wajah + Creambath B (S/M)); Paket Melati 2 Rp375.000 (Full Body Massage + Lulur + Sauna Rempah + Totok Wajah + Masker Wajah + Hair Mask Natural (S/M) + Manicure); Paket Melati 3 Rp375.000 (Full Body Massage + Lulur + Ratus V + Hair Spa B (S/M) + Facial + Manicure). Paket Melati adalah Paket Pra Nikah. Ukuran rambut di luar paket dikenakan biaya tambahan sesuai ukuran rambut. Paket Shafwah 1–6 dari daftar harga lama sudah tidak berlaku. Jangan menebak ketentuan perubahan isi paket; konfirmasi kepada staf salon.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
         "paket salon",
         "paket shafwah",
-        "isi paket shafwah",
-        "paket 1 sampai 6",
+        "isi paket",
+        "paket rileks",
+        "paket hair",
+        "paket melati",
+        "paket pra nikah",
         "beda paket salon"
       ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
+      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
-      "catatan_status": "Rincian isi paket belum tersedia dalam sumber."
+      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
       "chunk_id": "KB13-011",
@@ -1940,7 +1965,7 @@
       "chunk_id": "KB13-014",
       "topik": "KB-13",
       "judul": "Informasi yang wajib dikonfirmasi sebelum chatbot memberi jawaban pasti",
-      "isi": "Informasi berikut belum dijelaskan secara memadai dalam knowledge base dan tidak boleh ditebak oleh chatbot: merek serta kandungan produk; detail tahapan dan durasi setiap treatment; manfaat spesifik dan hasil yang dapat diharapkan; perbedaan teknis antarvarian Creambath dan Hair Spa; pilihan warna dan ketahanan Cat Rambut; rincian prosedur Facial Acne, IPL, Microdermabrasi, Dermapen, dan Soft Peel; kriteria harga bertingkat/rentang; arti teknis HF dan PDT Light; cakupan dan ketentuan minuman gratis; ketentuan perubahan isi paket; syarat penggabungan promo; syarat bukti ulang tahun; kebijakan pembatalan atau perubahan jadwal; ketersediaan slot dan terapis; detail rekening transfer; serta instruksi sebelum dan sesudah treatment. Isi dan harga enam Paket Hemat Shafwah kini sudah tercantum berdasarkan foto New Price List yang dibagikan pengguna. Jika pelanggan menanyakan detail yang belum tersedia, jawab bagian yang sudah diketahui lalu tawarkan konfirmasi kepada staf salon.",
+      "isi": "Informasi berikut belum dijelaskan secara memadai dalam knowledge base dan tidak boleh ditebak oleh chatbot: merek serta kandungan produk; detail tahapan dan durasi setiap treatment; manfaat spesifik dan hasil yang dapat diharapkan; perbedaan teknis antarvarian Creambath dan Hair Spa; pilihan warna dan ketahanan Cat Rambut; rincian prosedur Facial Acne, IPL, Microdermabrasi, Dermapen, dan Soft Peel; harga pasti untuk menu dengan rentang; biaya tambahan ukuran rambut di luar paket; harga Soft Couter; ketentuan perubahan isi paket; syarat penggabungan promo; syarat bukti ulang tahun; kebijakan pembatalan atau perubahan jadwal; ketersediaan slot dan terapis; detail rekening transfer; serta instruksi sebelum dan sesudah treatment. Isi dan harga Paket Hair, Paket Rileks, Paket Facial Shafwah, dan Paket Melati sudah tercantum di pricelist. Jika pelanggan menanyakan detail yang belum tersedia, jawab bagian yang sudah diketahui lalu tawarkan konfirmasi kepada staf salon.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
@@ -1954,52 +1979,9 @@
       ],
       "sumber": "Audit kelengkapan knowledge base",
       "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
+      "diperbarui": "2026-12-21",
       "aktif": true,
       "catatan_status": "Daftar gap berdasarkan isi KB saat ini; perlu dilengkapi dari pihak salon."
-    },
-    {
-      "chunk_id": "KB14-001",
-      "topik": "KB-14",
-      "judul": "Catatan tambahan pada daftar harga facial",
-      "isi": "Pada bagian Perawatan Facial Acne dan Perawatan Facial Brightening & Anti Aging, foto New Price List mencantumkan catatan: 'Semua Facial Free HF + Free PDT Light'. Foto tidak menjelaskan kepanjangan, cara kerja, atau cakupan HF dan PDT Light. Chatbot boleh menyampaikan bahwa catatan tersebut tercantum pada daftar harga, tetapi tidak boleh mengarang arti atau detail teknisnya; arahkan pelanggan untuk mengonfirmasi kepada staf salon.",
-      "harga_min": null,
-      "harga_max": null,
-      "kata_kunci": [
-        "facial",
-        "HF",
-        "PDT Light",
-        "free HF",
-        "free PDT Light",
-        "tambahan facial",
-        "fasilitas facial"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Teks catatan disalin dari foto; arti teknis HF dan PDT Light belum dikonfirmasi."
-    },
-    {
-      "chunk_id": "KB14-002",
-      "topik": "KB-14",
-      "judul": "Minuman gratis untuk Paket Hemat Shafwah",
-      "isi": "Pada bagian Paket Hemat Shafwah di foto New Price List tercantum keterangan '(Free Ice Tea/Hot Tea)'. Chatbot dapat menyampaikan bahwa daftar harga mencantumkan minuman Ice Tea atau Hot Tea gratis untuk Paket Hemat Shafwah. Foto tidak menjelaskan apakah pelanggan bebas memilih, apakah berlaku untuk semua paket tanpa pengecualian, atau ketentuan lainnya; detail tersebut perlu dikonfirmasi kepada staf salon.",
-      "harga_min": null,
-      "harga_max": null,
-      "kata_kunci": [
-        "paket shafwah",
-        "minuman gratis",
-        "free ice tea",
-        "free hot tea",
-        "es teh",
-        "teh hangat"
-      ],
-      "sumber": "Foto New Price List Salon Muslimah Shafwah yang dibagikan pengguna pada 2026-12-08",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-08",
-      "aktif": true,
-      "catatan_status": "Keterangan minuman gratis ditranskripsikan dari foto; cakupan ketentuan belum dijelaskan."
     }
   ],
   "koleksi": "kb_publik",

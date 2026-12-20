@@ -43,15 +43,13 @@ SUMMARY_IDS = {
 }
 
 FACIAL_ACNE_IDS = [
-    "KB04-034",
     "KB04-035",
     "KB04-036",
-    "KB04-037",
 ]
 
 FACIAL_BRIGHTENING_IDS = [
+    "KB04-048",
     "KB04-038",
-    "KB04-039",
     "KB04-040",
     "KB04-041",
     "KB04-042",
@@ -59,7 +57,6 @@ FACIAL_BRIGHTENING_IDS = [
     "KB04-044",
     "KB04-045",
     "KB04-046",
-    "KB04-047",
 ]
 
 CONTACT_ID = "KB01-002"
@@ -69,6 +66,24 @@ RESERVATION_FAQ_ID = "KB13-011"
 OWNER_ID = "KB09-001"
 
 SERVICE_CATEGORIES = {"rambut", "badan", "facial"}
+# Nama keluarga paket di pricelist 2027 dan ejaan yang biasa dipakai pelanggan.
+PACKAGE_FAMILIES = {
+    "hair": r"hair|rambut",
+    "rileks": r"rileks|relaks|relax|rilex|rilek",
+    "facial": r"facial(?: shafwah)?",
+    "melati": r"melati|pra ?nikah|pre ?wedding|pengantin",
+}
+PACKAGE_NUMBER_WORDS = {
+    word: str(number)
+    for number, word in enumerate(("satu", "dua", "tiga", "empat", "lima", "enam"), 1)
+}
+_NUMBER = rf"\d{{1,3}}|{'|'.join(PACKAGE_NUMBER_WORDS)}"
+_FAMILY = "|".join(PACKAGE_FAMILIES.values())
+PACKAGE_MENTION = re.compile(
+    rf"\b(?=paket|(?:rileks|relaks|relax|melati)\b)(?:paket ?)?(?:hemat )?(?:(?P<family>shafwah|{_FAMILY})\b)?"
+    rf"(?: ?(?:nomor |no |ke )?(?P<first>{_NUMBER})(?!\d| ?(?:ribu|rb|k|orang)\b)\b"
+    rf"(?: (?:dan|sama|vs|atau) (?:paket )?(?P<second>{_NUMBER})(?!\d| ?(?:ribu|rb|k|orang)\b)\b)?)?"
+)
 CATALOG_SERVICE_ID = re.compile(r"KB0[234]-\d{3}")
 BUDGET_AMOUNT = re.compile(
     r"\b(?:rp\s*(\d{1,3}(?:\.\d{3})+|\d{4,})|"
@@ -272,19 +287,33 @@ def get_searchable_text(record):
 # DETEKSI PERTANYAAN
 # =========================================================
 
-def detect_specific_package(query):
-    q = normalize(query)
-    match = re.search(r"paket\s+shafwah\s*(\d+)", q)
+def find_packages(query, packages):
+    """
+    Paket yang disebut pelanggan: "rileks 2", "paket melati", atau "paket 1".
 
-    if not match:
-        return None
-
-    number = int(match.group(1))
-
-    if 1 <= number <= 6:
-        return f"KB05-{number:03d}"
-
-    return None
+    Nomor tanpa nama paket cocok dengan semua paket bernomor itu. "Paket Shafwah 1" adalah paket
+    lama yang sudah diganti, jadi nomornya masuk ke daftar yang tidak ditemukan.
+    Hasil: (paket yang cocok, sebutan yang tidak ditemukan, apakah ada paket yang disebut).
+    """
+    found, missing = [], []
+    mentions = list(PACKAGE_MENTION.finditer(normalize(query)))
+    for match in mentions:
+        family = next((name for name, pattern in PACKAGE_FAMILIES.items()
+                       if match["family"] and re.fullmatch(pattern, match["family"])), None)
+        numbers = [PACKAGE_NUMBER_WORDS.get(n, n) for n in (match["first"], match["second"]) if n]
+        for number in numbers or [None]:
+            matches = [
+                item for item in packages
+                if (title := normalize(item["metadata"]["judul"]).split())
+                and (family is None or family in title)
+                and (number is None or title[-1] == number)
+                and not (match["family"] == "shafwah" and number)
+            ]
+            if matches:
+                found += [item for item in matches if item not in found]
+            else:
+                missing.append(" ".join(part for part in ("Paket", (match["family"] or "").title(), number) if part))
+    return found, missing, bool(mentions)
 
 
 def is_package_comparison(query, mode):
@@ -724,7 +753,7 @@ def retrieve_hair_complaint(query):
 
     if "KB10-004" in combined and "KB10-005" not in combined:
         # The oily-scalp guide mentions these catalogue options for consultation.
-        for item in records_by_ids(["KB02-003", "KB02-004", "KB02-019"]):
+        for item in records_by_ids(["KB02-003", "KB02-004", "KB02-001"]):
             combined[item["id"]] = item
 
     return list(combined.values())
@@ -733,10 +762,6 @@ def retrieve_hair_complaint(query):
 # =========================================================
 # PENCARIAN PAKET
 # =========================================================
-
-def retrieve_package_by_id(package_id):
-    return records_by_ids([package_id])
-
 
 def retrieve_all_packages():
     return [
@@ -1163,7 +1188,7 @@ def combined_catalog_services(query: str) -> list[tuple[str, list[dict]]] | None
             if any(set(normalize(alias).split()) - CATALOG_QUESTION_WORDS == terms for alias in record_aliases(record))
         ]
         if mention == "facial acne":
-            matches = [record for record in catalogue if record["id"] in FACIAL_ACNE_IDS and record["id"] != "KB04-037"]
+            matches = [record for record in catalogue if record["id"] in FACIAL_ACNE_IDS]
         elif not matches or mention in {"facial", "creambath", "cream bath", "hair spa", "hair mask"}:
             title_prefix = "creambath" if mention == "cream bath" else mention
             matches = [
@@ -1253,31 +1278,33 @@ SERVICE_KNOWLEDGE_ROUTES = [
     (r"\b(?:promo|diskon)\b(?: (?:ulang tahun|apa|yang|tersedia|hari ini|sekarang|ada)|$)",
      ["KB06-001", "KB06-002"]),
     (r"\b(?:semua biaya|biaya tambahan|harga sudah termasuk)\b", ["KB13-009", "KB13-014"]),
-    (r"\bpaket\b.*\b(?:hemat|menghemat|satu per satu)\b", ["KB13-010", "KB05-001", "KB03-022", "KB03-021"]),
-    (r"\b(?:menikah|pernikahan|pengantin|wisuda|acara penting)\b", ["KB12-001", "KB12-002"]),
+    (r"\bpaket\b.*\b(?:hemat|menghemat|satu per satu)\b", ["KB13-010", "KB05-003", "KB03-022", "KB03-021"]),
+    (r"\b(?:menikah|nikah|pernikahan|pengantin)\b",
+     ["KB12-001", "KB12-002", "KB05-008", "KB05-009", "KB05-010"]),
+    (r"\b(?:wisuda|acara penting)\b", ["KB12-001", "KB12-002"]),
     (r"\bfacial\b.*\bcreambath\b.*\b(?:sekaligus|berapa)\b",
-     ["KB04-034", "KB04-039", "KB02-002", "KB02-003", "KB13-009"]),
+     ["KB04-048", "KB04-035", "KB02-002", "KB02-003", "KB13-009"]),
     (r"\b(?:harga|biaya)\b.*\bpanjang rambut\b",
      ["KB02-003", "KB02-009", "KB13-009"]),
     (r"\b(?:perbedaan|beda)\b.*\bfacial biasa\b.*\bfacial acne\b",
-     ["KB13-005", "KB13-006", "KB13-014"]),
+     ["KB13-005", "KB13-006", "KB04-048", "KB13-014"]),
     (r"\b(?:wajah|wajahku|muka)\b.*\bberminyak\b.*\bkering\b",
      ["KB11-003", "KB11-004", "KB12-001"]),
     (r"\b(?:kulit|wajah)\b.*\bsensitif\b", ["KB11-002", "KB12-002"]),
     (r"\b(?:facial|wajah)\b.*\b(?:berjerawat|jerawat|komedo)\b",
      ["KB11-001", "KB11-004", *FACIAL_ACNE_IDS]),
     (r"\b(?:muka|wajah)\b.*\b(?:kusam|glowing)\b",
-     ["KB11-005", "KB04-039", "KB04-038", "KB04-040"]),
+     ["KB11-005", "KB04-048", "KB04-038", "KB04-040"]),
     (r"\bkulit kusam\b", ["KB12-001", "KB11-005"]),
     (r"\b(?:belum pernah facial|facial\b.*\b(?:pertama kali|belum pernah|mulai dari mana))\b",
-     ["KB12-001", "KB13-005"]),
+     ["KB12-001", "KB13-005", "KB04-048"]),
     (r"\brambut\b.*\b(?:dan|sama) wajah\b.*\b(?:sekaligus|bareng)\b",
      ["KB02-C1", "KB04-C3", "KB04-C4"]),
     (r"\b(?:pertama kali (?:ke|datang ke) salon|belum tahu masalah kulit|konsultasi (?:dulu|terlebih dahulu)|"
      r"berdasarkan keluhan(?:ku)?|worth it)\b",
      ["KB12-001", "KB12-002"]),
     (r"\b(?:tanpa|non) pijat\b", ["KB02-011", "KB02-012"]),
-    (r"\b(?:relaksasi|relaxasi)\b", ["KB03-022", "KB03-031", "KB02-010"]),
+    (r"\b(?:relaksasi|relaxasi)\b", ["KB03-022", "KB05-003", "KB03-035", "KB02-010"]),
     (r"\b(?:perawatan|layanan|treatment) (?:badan|tubuh)\b", ["KB03-C2", "KB13-008"]),
     (r"\brambut berhijab\b", ["KB13-001", "KB13-013"]),
     (r"\bmerawat rambut\b.*\blebih sehat\b", ["KB13-001", "KB12-001"]),
@@ -1312,10 +1339,12 @@ def retrieve(
             return records_by_ids([*RESERVATION_IDS, "KB02-006"])
 
     # 1. Paket spesifik.
-    package_id = detect_specific_package(q)
+    if re.search(r"\bpaket\b", normalized):
+        all_packages = retrieve_all_packages()
+        packages, missing, _ = find_packages(q, all_packages)
 
-    if package_id:
-        return retrieve_package_by_id(package_id)
+        if packages and (missing or len(packages) < len(all_packages)):
+            return packages
 
     # 2. Perbandingan paket.
     if is_package_comparison(q, "cheapest"):
