@@ -3,8 +3,8 @@
   "berlaku": "Desember 2026 - Desember 2027",
   "sumber": "Documents/PRICELIST.pdf (14 Desember 2026); harga per ukuran S/M/L/XL dari pricelist tulisan tangan Owner",
   "perlu_konfirmasi": [
-    "Kolom harga Body Treatment di PDF bergeser dan kurang satu angka. Dipakai: Bleaching Tangan & Kaki 80rb, Bleaching Full Body 120rb, Manicure 65rb, Pedicure 80rb, Makeup 200rb, Sewa Baju 70rb.",
-    "Facial Dermapen + Soft Peel 100rb, sebelumnya 185rb.",
+    "Kolom harga Body Treatment di PDF bergeser dan kurang satu angka. Sementara memakai harga lama: Bleaching Full Body 100rb (usulan 120rb), Manicure 60rb (usulan 65rb), Sewa Baju 80rb (usulan 70rb). Bleaching Tangan & Kaki (usulan 80rb) belum dijual.",
+    "Facial Dermapen + Soft Peel sementara tetap 185rb; di PDF tertulis 100rb.",
     "Paket Rileks 3 tercetak dua kali; yang 295rb dianggap Paket Rileks 4.",
     "\"Creambat N\" dianggap Creambath B.",
     "Facial di Paket Melati 3 dianggap Facial Standart/HF.",
@@ -17,315 +17,477 @@
       "nama": "Gunting rambut",
       "kategori": "Perawatan Rambut",
       "jenis": "Fixed",
-      "harga": [25000],
+      "harga": [
+        25000
+      ],
       "komisi": 10
     },
     {
       "nama": "Gunting Blow Dry",
       "kategori": "Perawatan Rambut",
       "jenis": "Fixed",
-      "harga": [30000],
+      "harga": [
+        30000
+      ],
       "komisi": 10
     },
     {
       "nama": "Gunting Cuci Blow Dry",
       "kategori": "Perawatan Rambut",
       "jenis": "Fixed",
-      "harga": [45000],
+      "harga": [
+        45000
+      ],
       "komisi": 10
     },
     {
       "nama": "Cuci Blow Dry",
       "kategori": "Perawatan Rambut",
       "jenis": "Fixed",
-      "harga": [30000],
+      "harga": [
+        30000
+      ],
       "komisi": 10
     },
     {
       "nama": "Poni",
       "kategori": "Perawatan Rambut",
       "jenis": "Fixed",
-      "harga": [15000],
+      "harga": [
+        15000
+      ],
       "komisi": 10
     },
     {
       "nama": "Creambath Anak (2-7 tahun)",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [40000, 45000, 50000, 55000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        40000,
+        45000,
+        50000,
+        55000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Creambath B",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [50000, 55000, 60000, 70000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        50000,
+        55000,
+        60000,
+        70000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Creambath A Plus Pijat Bahu Dada",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [65000, 70000, 75000, 80000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        65000,
+        70000,
+        75000,
+        80000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Hair Spa B",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [60000, 65000, 70000, 75000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        60000,
+        65000,
+        70000,
+        75000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Hair Spa A, Plus Pijat Bahu Dada",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [75000, 80000, 85000, 90000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        75000,
+        80000,
+        85000,
+        90000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Hair Mask Natural Non Pijat",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [65000, 70000, 75000, 85000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        65000,
+        70000,
+        75000,
+        85000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Hair Mask Keratin/Matrix Non Pijat",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [100000, 110000, 120000, 130000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        100000,
+        110000,
+        120000,
+        130000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Smoothing",
       "kategori": "Perawatan Rambut",
       "jenis": "Range",
-      "harga": [300000, 600000],
+      "harga": [
+        300000,
+        600000
+      ],
       "komisi": 10,
-      "alias": ["Smoothing (Offer Tebal, Panjang + 100)"]
+      "alias": [
+        "Smoothing (Offer Tebal, Panjang + 100)"
+      ]
     },
     {
       "nama": "Bleaching Rambut",
       "kategori": "Perawatan Rambut",
       "jenis": "Range",
-      "harga": [180000, 350000],
+      "harga": [
+        180000,
+        350000
+      ],
       "komisi": 10
     },
     {
       "nama": "Coloring / Cat Rambut Warna",
       "kategori": "Perawatan Rambut",
       "jenis": "Range",
-      "harga": [180000, 300000],
+      "harga": [
+        180000,
+        300000
+      ],
       "komisi": 10
     },
     {
       "nama": "Cat Rambut Tutup Uban",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [100000, 125000, 150000, 200000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        100000,
+        125000,
+        150000,
+        200000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Catok + Vitamin",
       "kategori": "Perawatan Rambut",
       "jenis": "Option",
-      "harga": [40000, 55000, 65000, 80000],
-      "label": ["S", "M", "L", "XL"],
+      "harga": [
+        40000,
+        55000,
+        65000,
+        80000
+      ],
+      "label": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "komisi": 10
     },
     {
       "nama": "Kerik Badan",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [30000],
+      "harga": [
+        30000
+      ],
       "komisi": 10
     },
     {
       "nama": "Ratus V",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [40000],
+      "harga": [
+        40000
+      ],
       "komisi": 10
     },
     {
       "nama": "Body Steam/Sauna (+ Rempah 10k)",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [35000],
+      "harga": [
+        35000
+      ],
       "komisi": 10
     },
     {
       "nama": "Massage Kaki",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [45000],
+      "harga": [
+        45000
+      ],
       "komisi": 10
     },
     {
       "nama": "Massage Punggung",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [40000],
+      "harga": [
+        40000
+      ],
       "komisi": 10
     },
     {
       "nama": "Pijat Tangan",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [15000],
+      "harga": [
+        15000
+      ],
       "komisi": 10
     },
     {
       "nama": "Full Body Massage",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [90000],
+      "harga": [
+        90000
+      ],
       "komisi": 15
     },
     {
       "nama": "Lashlift Tint",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [105000],
+      "harga": [
+        105000
+      ],
       "komisi": 10,
-      "alias": ["Lashlif Tint"]
+      "alias": [
+        "Lashlif Tint"
+      ]
     },
     {
       "nama": "Lulur (Body Scrub)",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [80000],
-      "komisi": 15
-    },
-    {
-      "nama": "Bleaching Tangan & Kaki",
-      "kategori": "Perawatan Badan",
-      "jenis": "Fixed",
-      "harga": [80000],
+      "harga": [
+        80000
+      ],
       "komisi": 15
     },
     {
       "nama": "Bleaching Full Body",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [120000],
+      "harga": [
+        100000
+      ],
       "komisi": 15,
-      "alias": ["Bleaching Badan"]
+      "alias": [
+        "Bleaching Badan"
+      ]
     },
     {
       "nama": "Manicure + Massage Jari + Vitamin Kuku",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [65000],
+      "harga": [
+        60000
+      ],
       "komisi": 10
     },
     {
       "nama": "Pedicure + Spa Kaki + Vitamin Kuku",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [80000],
+      "harga": [
+        80000
+      ],
       "komisi": 10
     },
     {
       "nama": "Makeup Simple/Wisuda, Mulai dari",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [200000],
+      "harga": [
+        200000
+      ],
       "komisi": 0
     },
     {
       "nama": "Menyewakan Baju Kartinian, Mulai Dari",
       "kategori": "Perawatan Badan",
       "jenis": "Fixed",
-      "harga": [70000],
+      "harga": [
+        80000
+      ],
       "komisi": 0
     },
     {
       "nama": "Facial Standart/HF",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [100000],
+      "harga": [
+        100000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial Oxy Glow",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [130000],
+      "harga": [
+        130000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial Oxy Acne",
       "kategori": "Perawatan Facial Acne",
       "jenis": "Fixed",
-      "harga": [130000],
+      "harga": [
+        130000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial Detox Glow",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [130000],
+      "harga": [
+        130000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial Microdermabrasi",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [130000],
+      "harga": [
+        130000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial IPL Rejuve",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [150000],
+      "harga": [
+        150000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial IPL Acne",
       "kategori": "Perawatan Facial Acne",
       "jenis": "Fixed",
-      "harga": [150000],
+      "harga": [
+        150000
+      ],
       "komisi": 5,
-      "alias": ["Facial Laser IPL Acne"]
+      "alias": [
+        "Facial Laser IPL Acne"
+      ]
     },
     {
       "nama": "Facial RF/Lifting",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [150000],
+      "harga": [
+        150000
+      ],
       "komisi": 5
     },
     {
       "nama": "Totok Wajah + Masker Wajah",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [70000],
+      "harga": [
+        70000
+      ],
       "komisi": 10,
-      "alias": ["Paket Masker + Totok Aura Wajah"]
+      "alias": [
+        "Paket Masker + Totok Aura Wajah"
+      ]
     },
     {
       "nama": "Facial Dermapen + Soft Peel",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [100000],
+      "harga": [
+        185000
+      ],
       "komisi": 5
     },
     {
       "nama": "Facial CC Glow",
       "kategori": "Perawatan Facial Brightening & Anti Aging",
       "jenis": "Fixed",
-      "harga": [240000],
+      "harga": [
+        240000
+      ],
       "komisi": 5
     }
   ],
@@ -333,22 +495,35 @@
     {
       "nama": "Paket Hair 1",
       "harga": 100000,
-      "isi": ["Gunting Cuci Blow Dry", "Catok + Vitamin"]
+      "isi": [
+        "Gunting Cuci Blow Dry",
+        "Catok + Vitamin"
+      ]
     },
     {
       "nama": "Paket Hair 2",
       "harga": 80000,
-      "isi": ["Cuci Blow Dry", "Catok + Vitamin"]
+      "isi": [
+        "Cuci Blow Dry",
+        "Catok + Vitamin"
+      ]
     },
     {
       "nama": "Paket Rileks 1",
       "harga": 155000,
-      "isi": ["Full Body Massage", "Lulur (Body Scrub)"]
+      "isi": [
+        "Full Body Massage",
+        "Lulur (Body Scrub)"
+      ]
     },
     {
       "nama": "Paket Rileks 2",
       "harga": 200000,
-      "isi": ["Full Body Massage", "Lulur (Body Scrub)", "Creambath B"]
+      "isi": [
+        "Full Body Massage",
+        "Lulur (Body Scrub)",
+        "Creambath B"
+      ]
     },
     {
       "nama": "Paket Rileks 3",
@@ -374,7 +549,11 @@
     {
       "nama": "Paket Facial Shafwah",
       "harga": 235000,
-      "isi": ["Facial Oxy Glow", "Facial Detox Glow", "Totok Wajah + Masker Wajah"]
+      "isi": [
+        "Facial Oxy Glow",
+        "Facial Detox Glow",
+        "Totok Wajah + Masker Wajah"
+      ]
     },
     {
       "nama": "Paket Melati 1",

@@ -2,7 +2,7 @@
   "versi": "2.0",
   "dibuat": "2026-12-21",
   "catatan": "Versi 2.0: seluruh harga, menu, dan paket mengikuti pricelist Desember 2026 - Desember 2027. Bagian layanan ditulis oleh scripts/perbarui_kb_pricelist.py, jadi ubah harga di data/pricelist-2027.json.",
-  "jumlah_chunk": 100,
+  "jumlah_chunk": 99,
   "chunks": [
     {
       "chunk_id": "KB01-001",
@@ -407,7 +407,7 @@
       "chunk_id": "KB03-C2",
       "topik": "KB-03",
       "judul": "Ringkasan Perawatan Badan",
-      "isi": "Perawatan Badan di Salon Shafwah meliputi Kerik Badan (Rp30.000), Ratus V (Rp40.000), Body Steam/Sauna (+ Rempah 10k) (Rp35.000), Massage Kaki (Rp45.000), Massage Punggung (Rp40.000), Pijat Tangan (Rp15.000), Full Body Massage (Rp90.000), Lashlift Tint (Rp105.000), Lulur (Body Scrub) (Rp80.000), Bleaching Tangan & Kaki (Rp80.000), Bleaching Full Body (Rp120.000), Manicure + Massage Jari + Vitamin Kuku (Rp65.000), Pedicure + Spa Kaki + Vitamin Kuku (Rp80.000), Makeup Simple/Wisuda (mulai dari Rp200.000), dan Menyewakan Baju Kartinian (mulai dari Rp70.000).",
+      "isi": "Perawatan Badan di Salon Shafwah meliputi Kerik Badan (Rp30.000), Ratus V (Rp40.000), Body Steam/Sauna (+ Rempah 10k) (Rp35.000), Massage Kaki (Rp45.000), Massage Punggung (Rp40.000), Pijat Tangan (Rp15.000), Full Body Massage (Rp90.000), Lashlift Tint (Rp105.000), Lulur (Body Scrub) (Rp80.000), Bleaching Full Body (Rp100.000), Manicure + Massage Jari + Vitamin Kuku (Rp60.000), Pedicure + Spa Kaki + Vitamin Kuku (Rp80.000), Makeup Simple/Wisuda (mulai dari Rp200.000), dan Menyewakan Baju Kartinian (mulai dari Rp80.000).",
       "harga_min": 15000,
       "harga_max": 200000,
       "kata_kunci": [
@@ -463,9 +463,9 @@
       "chunk_id": "KB03-025",
       "topik": "KB-03",
       "judul": "Manicure + Massage Jari + Vitamin Kuku",
-      "isi": "Manicure + Massage Jari + Vitamin Kuku adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp65.000.",
-      "harga_min": 65000,
-      "harga_max": 65000,
+      "isi": "Manicure + Massage Jari + Vitamin Kuku adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp60.000.",
+      "harga_min": 60000,
+      "harga_max": 60000,
       "kata_kunci": [
         "manicure + massage jari + vitamin kuku",
         "perawatan badan",
@@ -563,9 +563,9 @@
       "chunk_id": "KB03-030",
       "topik": "KB-03",
       "judul": "Bleaching Full Body",
-      "isi": "Bleaching Full Body adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp120.000.",
-      "harga_min": 120000,
-      "harga_max": 120000,
+      "isi": "Bleaching Full Body adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp100.000.",
+      "harga_min": 100000,
+      "harga_max": 100000,
       "kata_kunci": [
         "bleaching full body",
         "bleaching badan",
@@ -620,8 +620,8 @@
       "chunk_id": "KB03-033",
       "topik": "KB-03",
       "judul": "Menyewakan Baju Kartinian",
-      "isi": "Menyewakan Baju Kartinian adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: mulai dari Rp70.000.",
-      "harga_min": 70000,
+      "isi": "Menyewakan Baju Kartinian adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: mulai dari Rp80.000.",
+      "harga_min": 80000,
       "harga_max": null,
       "kata_kunci": [
         "menyewakan baju kartinian",
@@ -693,26 +693,6 @@
       "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
     },
     {
-      "chunk_id": "KB03-037",
-      "topik": "KB-03",
-      "judul": "Bleaching Tangan & Kaki",
-      "isi": "Bleaching Tangan & Kaki adalah layanan kategori Perawatan Badan di Salon Shafwah. Harga: Rp80.000.",
-      "harga_min": 80000,
-      "harga_max": 80000,
-      "kata_kunci": [
-        "bleaching tangan & kaki",
-        "bleaching tangan",
-        "bleaching kaki",
-        "bleaching tangan dan kaki",
-        "perawatan badan"
-      ],
-      "sumber": "Pricelist Salon Muslimah Shafwah, Desember 2026 - Desember 2027 (PRICELIST.pdf dari Owner)",
-      "status": "VERIFIED",
-      "diperbarui": "2026-12-21",
-      "aktif": true,
-      "catatan_status": "Nama dan harga mengikuti pricelist Owner, sama dengan aplikasi Kasir."
-    },
-    {
       "chunk_id": "KB04-C3",
       "topik": "KB-04",
       "judul": "Ringkasan Perawatan Facial Acne",
@@ -732,7 +712,7 @@
       "chunk_id": "KB04-C4",
       "topik": "KB-04",
       "judul": "Ringkasan Perawatan Facial Brightening & Anti Aging",
-      "isi": "Perawatan Facial Brightening & Anti Aging di Salon Shafwah meliputi Facial Standart/HF (Rp100.000), Facial Oxy Glow (Rp130.000), Facial Detox Glow (Rp130.000), Facial Microdermabrasi (Rp130.000), Facial IPL Rejuve (Rp150.000), Facial RF/Lifting (Rp150.000), Totok Wajah + Masker Wajah (Rp70.000), Facial Dermapen + Soft Peel (Rp100.000), dan Facial CC Glow (Rp240.000).",
+      "isi": "Perawatan Facial Brightening & Anti Aging di Salon Shafwah meliputi Facial Standart/HF (Rp100.000), Facial Oxy Glow (Rp130.000), Facial Detox Glow (Rp130.000), Facial Microdermabrasi (Rp130.000), Facial IPL Rejuve (Rp150.000), Facial RF/Lifting (Rp150.000), Totok Wajah + Masker Wajah (Rp70.000), Facial Dermapen + Soft Peel (Rp185.000), dan Facial CC Glow (Rp240.000).",
       "harga_min": 70000,
       "harga_max": 240000,
       "kata_kunci": [
@@ -918,9 +898,9 @@
       "chunk_id": "KB04-046",
       "topik": "KB-04",
       "judul": "Facial Dermapen + Soft Peel",
-      "isi": "Facial Dermapen + Soft Peel adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp100.000. Memakai DNA Salmon / Steam Rejuve All. Menurut daftar harga, membantu penyerapan serum, mencerahkan wajah, dan meningkatkan kelembapan.",
-      "harga_min": 100000,
-      "harga_max": 100000,
+      "isi": "Facial Dermapen + Soft Peel adalah layanan kategori Perawatan Facial Brightening & Anti Aging di Salon Shafwah. Harga: Rp185.000. Memakai DNA Salmon / Steam Rejuve All. Menurut daftar harga, membantu penyerapan serum, mencerahkan wajah, dan meningkatkan kelembapan.",
+      "harga_min": 185000,
+      "harga_max": 185000,
       "kata_kunci": [
         "facial dermapen + soft peel",
         "perawatan facial brightening & anti aging",
@@ -1834,7 +1814,7 @@
       "chunk_id": "KB13-008",
       "topik": "KB-13",
       "judul": "Ringkasan layanan perawatan badan",
-      "isi": "Untuk pertanyaan tentang perawatan badan, Salon Shafwah mencantumkan Lulur (Body Scrub), Full Body Massage, Massage Kaki, Massage Punggung, Pijat Tangan, Kerik Badan, Bleaching Tangan & Kaki, Bleaching Full Body, Lashlift Tint, Body Steam/Sauna, Ratus V, serta layanan manicure dan pedicure. Pelanggan juga dapat menanyakan Manicure + Massage Jari + Vitamin Kuku, dan Pedicure + Spa Kaki + Vitamin Kuku. Jelaskan nama layanan dan harga sesuai katalog. Jangan mengarang bahan, teknik, durasi, manfaat spesifik, atau kecocokan untuk kondisi kesehatan tertentu. Untuk pertanyaan tentang kehamilan, alergi, iritasi, luka, atau kondisi medis, arahkan pelanggan berkonsultasi dengan staf dan tenaga medis sebelum tindakan.",
+      "isi": "Untuk pertanyaan tentang perawatan badan, Salon Shafwah mencantumkan Lulur (Body Scrub), Full Body Massage, Massage Kaki, Massage Punggung, Pijat Tangan, Kerik Badan, Bleaching Full Body, Lashlift Tint, Body Steam/Sauna, Ratus V, serta layanan manicure dan pedicure. Pelanggan juga dapat menanyakan Manicure + Massage Jari + Vitamin Kuku, dan Pedicure + Spa Kaki + Vitamin Kuku. Jelaskan nama layanan dan harga sesuai katalog. Jangan mengarang bahan, teknik, durasi, manfaat spesifik, atau kecocokan untuk kondisi kesehatan tertentu. Untuk pertanyaan tentang kehamilan, alergi, iritasi, luka, atau kondisi medis, arahkan pelanggan berkonsultasi dengan staf dan tenaga medis sebelum tindakan.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
