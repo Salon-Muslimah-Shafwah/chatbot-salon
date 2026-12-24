@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import app as api_module
 from chat_service import REFUSAL_MESSAGE
+from retriever import get_valid_records
 
 
 QUESTIONS = [
@@ -122,6 +123,9 @@ DIRECT_ANSWERS = {
     32: "walk-in",
     34: "Rp30.000",
 }
+# Yang berbeda selama daftar harga 2026 dipakai (KB_INPUT=data/kb_publik_2026.json).
+SOURCES_2026 = {11: "KB04-034", 12: "KB05-001"}
+DIRECT_ANSWERS_2026 = {10: "Rp50.000", 11: "Rp95.000", 12: "hemat Rp20.000"}
 BUDGET_LIMITS = {10: 50_000, 13: 100_000, 34: 30_000}
 MODEL_ANSWER = "Tes jalur penyusunan jawaban salon."
 HAIR_TYPE_QUESTIONS = (
@@ -131,7 +135,7 @@ HAIR_TYPE_QUESTIONS = (
     ("Rambut aku bergelombang dan tebal, bisa konsultasi dulu?", "KB10-003", "gelombangnya"),
 )
 # (pertanyaan, paket yang harus ada, paket yang tidak boleh ada, potongan jawaban)
-PACKAGE_QUESTIONS = (
+PACKAGE_QUESTIONS_2027 = (
     ("Paket rileks 2 isinya apa?", "KB05-004", "KB05-002", "Rp200.000"),
     ("Berapa harga paket melati 1 dan 3?", "KB05-010", "KB05-009", "Rp255.000"),
     ("Ada paket pra nikah ga kak?", "KB05-008", "KB05-003", "Paket Melati 2"),
@@ -140,6 +144,37 @@ PACKAGE_QUESTIONS = (
     ("Ada paket apa saja?", "KB05-010", None, "Paket Facial Shafwah"),
     ("Paket di bawah 100 ribu ada?", "KB05-002", "KB05-001", "Rp80.000"),
     ("Paket yang ada creambath apa?", "KB05-004", "KB05-003", "Creambath B"),
+    ("Paket yang ada facialnya apa aja?", "KB05-007", "KB05-001", "Paket Facial Shafwah"),
+    ("Beda paket hair 1 sama hair 2 apa?", "KB05-002", "KB05-003", "Paket Hair 1"),
+    ("Bedanya paket hair 1 dan rileks 2 apa?", "KB05-004", "KB05-002", "Paket Hair 1"),
+)
+PACKAGE_QUESTIONS_2026 = (
+    ("Isi Paket Shafwah 1 apa?", "KB05-001", "KB05-002", "Rp150.000"),
+    ("Paket shafwah 6 berapa?", "KB05-006", "KB05-001", "Rp250.000"),
+    ("Beda paket shafwah 1 sama paket shafwah 3 apa?", "KB05-003", "KB05-002", "Rp190.000"),
+    ("Paket 2 dan 4 isinya apa?", "KB05-004", "KB05-003", "Rp185.000"),
+    ("Ada paket apa saja?", "KB05-006", None, "Paket Shafwah 5"),
+    ("Paket yang ada facialnya apa aja?", "KB05-006", "KB05-001", "Paket Shafwah 2"),
+    ("Paket melati 1 isinya apa?", "KB05-001", None, "tidak ada di daftar harga"),
+)
+# (pertanyaan, sumber yang harus ada, potongan jawaban yang harus ada, yang tidak boleh ada, aksi)
+SALON_QUESTIONS = (
+    ("Hari Jumat buka jam berapa?", "KB01-002", ["Jumat", "09.30–18.00"], ["09.00"], None),
+    ("Minggu buka gak?", "KB01-002", ["Minggu", "09.00–18.00"], ["09.30"], None),
+    ("Weekend buka ga kak?", "KB01-002", ["Sabtu dan Minggu", "09.00–18.00"], ["09.30"], None),
+    ("Jumat sama Sabtu tutup jam berapa?", "KB01-002", ["Jumat: 09.30–18.00", "Sabtu: 09.00–18.00"], [], None),
+    ("Tahun baru buka ga?", "KB01-002", ["hari libur", "admin", "wa.me/"], [], None),
+    ("Kalau mau batalin booking gimana?", "KB07-003", ["hubungi admin", "wa.me/"], ["otomatis"], None),
+    ("Kalau batal booking uang DP balik ga?", "KB07-003", ["belum ada di infoku", "wa.me/"], [], None),
+    ("Kalau aku gak konfirmasi booking apa yang terjadi?", "KB07-003", ["link konfirmasi", "bisa batal otomatis"], [], None),
+    ("Bisa booking lewat chat ini buat besok jam 10?", "KB07-001", ["formulir reservasi"], [], "reservation_form"),
+    ("Salonnya khusus wanita?", "KB01-001", ["khusus wanita"], ["pria"], None),
+    ("Facial buat cowok ada?", "KB01-001", ["khusus wanita", "belum bisa"], [], None),
+    ("Mau cancel jadwal besok", "KB07-003", ["hubungi admin", "wa.me/"], ["cek slot"], None),
+    ("Salon buka tiap hari?", "KB01-002", ["setiap hari", "09.30–18.00"], [], None),
+    ("Cowok boleh ke sini ga?", "KB01-001", ["khusus wanita", "belum bisa"], [], None),
+    ("Hair spa berapa?", "KB02-004", ["Hair Spa A", "Hair Spa B", "Rp75.000"], [], None),
+    ("Budget 200rb enaknya apa?", None, ["Rp200.000"], [], None),
 )
 MEMBER_QUESTIONS = (
     "Syarat jadi member apa kak?",
@@ -160,6 +195,13 @@ VISIT_QUESTIONS = (
 
 def main() -> None:
     failures = []
+    old_prices = "KB02-019" in {record["id"] for record in get_valid_records()}
+    if old_prices:
+        DIRECT_ANSWERS.update(DIRECT_ANSWERS_2026)
+        for index, source_id in SOURCES_2026.items():
+            EXPECTED_SOURCES[index - 1] = source_id
+    packages = PACKAGE_QUESTIONS_2026 if old_prices else PACKAGE_QUESTIONS_2027
+    print(f"Daftar harga {2026 if old_prices else 2027}")
     with (
         patch.dict(os.environ, {"RAG_WARMUP": "false"}),
         patch.object(api_module, "API_ACCESS_TOKEN", "scenario-test"),
@@ -194,7 +236,27 @@ def main() -> None:
             assert result.get("action", {}).get("type") == action, result
             model.assert_not_awaited()
             print(f"OK (kedatangan dan booking) {question}")
-        for question, source_id, other_id, answer_text in PACKAGE_QUESTIONS:
+        for question, source_id, present, absent, action in SALON_QUESTIONS:
+            model.reset_mock(side_effect=True)
+            response = client.post(
+                "/api/chat",
+                headers={"Authorization": "Bearer scenario-test"},
+                json={"message": question, "session_id": uuid4().hex},
+            )
+            assert response.status_code == 200, response.text
+            result = response.json()
+            try:
+                assert source_id is None or source_id in {source["id"] for source in result["sources"]}, result
+                assert all(text in result["answer"] for text in present), result
+                assert not any(text in result["answer"] for text in absent), result
+                assert result.get("action", {}).get("type") == action, result
+                model.assert_not_awaited()
+            except AssertionError as error:
+                failures.append(question)
+                print(f"FAIL {question}: {error}")
+            else:
+                print(f"OK (info salon) {question}")
+        for question, source_id, other_id, answer_text in packages:
             model.reset_mock(side_effect=True)
             response = client.post(
                 "/api/chat",
@@ -204,10 +266,15 @@ def main() -> None:
             assert response.status_code == 200, response.text
             result = response.json()
             sources = {source["id"] for source in result["sources"]}
-            assert source_id in sources and other_id not in sources, result
-            assert answer_text in result["answer"], result
-            model.assert_not_awaited()
-            print(f"OK (paket) {question}")
+            try:
+                assert source_id in sources and other_id not in sources, result
+                assert answer_text in result["answer"], result
+                model.assert_not_awaited()
+            except AssertionError as error:
+                failures.append(question)
+                print(f"FAIL {question}: {error}")
+            else:
+                print(f"OK (paket) {question}")
         for question in MEMBER_QUESTIONS:
             model.reset_mock(side_effect=True)
             response = client.post(
@@ -223,7 +290,8 @@ def main() -> None:
             print(f"OK (member) {question}")
     if failures:
         raise SystemExit(f"Skenario gagal: {failures}")
-    total = len(QUESTIONS) + len(HAIR_TYPE_QUESTIONS) + len(VISIT_QUESTIONS) + len(PACKAGE_QUESTIONS) + len(MEMBER_QUESTIONS)
+    total = len(QUESTIONS) + len(HAIR_TYPE_QUESTIONS) + len(VISIT_QUESTIONS)
+    total += len(SALON_QUESTIONS) + len(packages) + len(MEMBER_QUESTIONS)
     print(f"{total} skenario lolos. Jalur RAG diuji dengan respons model simulasi.")
 
 

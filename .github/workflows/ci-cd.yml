@@ -33,9 +33,13 @@ jobs:
           OMP_NUM_THREADS: "2"
           TOKENIZERS_PARALLELISM: "false"
         run: |
-          python src/preprocess.py
-          python src/vector_store.py
-          python scripts/check_chat_scenarios.py
+          # Urutannya sama dengan di server: harga 2026 dulu, lalu pindah ke 2027.
+          for kb in data/kb_publik_2026.json data/kb_publik.json; do
+            export KB_INPUT="$kb"
+            python src/preprocess.py
+            python src/vector_store.py
+            python scripts/check_chat_scenarios.py
+          done
 
   deploy:
     name: Deploy to VPS
