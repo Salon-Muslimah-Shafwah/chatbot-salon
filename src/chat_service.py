@@ -6,6 +6,7 @@ import logging
 import os
 import re
 
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import monotonic
 from dotenv import load_dotenv
@@ -18,11 +19,13 @@ from llm_client import (
 )
 
 from retriever import (
+    BOOKING_RULES_ID,
     CONTACT_ID,
     CATALOG_SERVICE_ID,
     FACTUAL_KB_IDS,
     HIGHEST_SERVICE_PRICE,
     LOWEST_SERVICE_PRICE,
+    PROFILE_ID,
     RESERVATION_FAQ_ID,
     RESERVATION_IDS,
     catalog_budget,
@@ -938,6 +941,174 @@ def faq_record_ids(question: str) -> list[str]:
     return []
 
 
+# =========================================================
+# JAM BUKA PER HARI, PEMBATALAN, DAN KHUSUS WANITA
+# =========================================================
+
+DAYS = ("senin", "selasa", "rabu", "kamis", "jumat", "sabtu", "minggu")
+WIB = timezone(timedelta(hours=7))
+OPENING_TOPIC = re.compile(r"\b(?:buka|tutup|libur|operasional)\b")
+OPENING_OTHER_TOPIC = re.compile(
+    r"\b(?:harga|tarif|biaya|promo|diskon|pori|cabang|lowongan|hijab|puasa|kuota|slot|toko|bank|mall|kantor)\b"
+)
+HOLIDAY = re.compile(r"\b(?:tanggal merah|hari raya|lebaran|idul \w+|natal|tahun baru|hari libur|libur nasional)\b")
+OPENING_HOURS = re.compile(r"([A-Z][a-z]+)(?: (sampai|dan) ([A-Z][a-z]+))? pukul (\d{2}\.\d{2}[–-]\d{2}\.\d{2})")
+BOOKING_WORD = r"(?:booking\w*|reservasi\w*|janji(?: temu)?|jadwal\w*|appointment)"
+CANCEL_TOPIC = re.compile(
+    rf"\b(?:(?:di|mem|ke)?batal\w*|cancel\w*)\b.*\b{BOOKING_WORD}\b|\b{BOOKING_WORD}\b.*\b(?:(?:di|mem)?batal\w*|cancel\w*)\b"
+)
+CANCEL_COST = re.compile(r"\b(?:biaya|bayar|denda|dp|refund|uang|hangus|potong\w*)\b")
+UNCONFIRMED_TOPIC = re.compile(
+    rf"\b(?:nggak|tidak|belum|lupa|telat) (?:di)?konfirmasi\b|\b(?:batas|link) konfirmasi\w*\b|"
+    rf"\b(?:nggak|tidak|belum|lupa|telat)(?: \w+){{0,2}} (?:di)?konfirmasi\b.*\b{BOOKING_WORD}\b"
+)
+BOOKING_CHANNEL = re.compile(
+    r"\b(?:booking|reservasi|(?:buat|bikin) janji|pesan jadwal)\b.*"
+    r"\b(?:(?:lewat|via|melalui|di|dari|pakai) (?:chat\w*|sini|kamu|bot|website|web)|online)\b"
+)
+WOMEN_ONLY = re.compile(
+    r"\b(?:khusus|cuma|hanya)(?: \w+){0,2} (?:wanita|perempuan|cewek|cewe|akhwat|muslimah|ibu ibu)\b(?! (?:hamil|menyusui|haid|berhijab))"
+)
+MEN = r"(?:cowok|cowo|pria|laki laki|laki|lelaki|suami\w*|ikhwan)"
+MEN_TOPIC = re.compile(
+    rf"\b(?:khusus|untuk|buat|terima|menerima|melayani|boleh|bisa|ada)\b.*\b{MEN}\b|"
+    rf"\b{MEN}\b.*\b(?:boleh|bisa|diterima|dilayani|ada)\b"
+)
+# Bukan soal siapa yang dilayani: staf salon, menunggu, atau membayari.
+MEN_OTHER_TOPIC = re.compile(
+    r"\b(?:stylist\w*|terapis\w*|pegawai\w*|karyawan\w*|staf\w*|kapster\w*|\w*nunggu\w*|tunggu|antar|nganter\w*|"
+    r"jemput|nemenin|temani|temenin|ikut|istri\w*|bayar\w*|kado|hadiah)\b"
+)
+
+
+def opening_hours(text: str) -> dict[str, str]:
+    """Jam buka tiap hari dari kalimat KB, mis. "Senin sampai Kamis pukul 09.00–18.00 WIB"."""
+    hours = {}
+    for first, link, last, time in OPENING_HOURS.findall(text):
+        first, last = first.lower(), last.lower()
+        if first not in DAYS or (last and last not in DAYS):
+            continue
+        if link == "sampai":
+            days = DAYS[DAYS.index(first):DAYS.index(last) + 1]
+        else:
+            days = [day for day in (first, last) if day]
+        hours.update(dict.fromkeys(days, time))
+    return hours
+
+
+def asked_days(normalized: str, today: int) -> list[str]:
+    """Hari yang ditanyakan. "Minggu depan" berarti pekan depan, bukan hari Minggu."""
+    text = re.sub(r"\bjum at\b", "jumat", normalized)
+    text, weeks = re.subn(r"(?<!hari )\bminggu (?:depan|ini|lalu)\b", "", text)
+    if re.search(r"\b(?:weekend|akhir pekan)\b", text):
+        return ["sabtu", "minggu"]
+    days = [day for day in DAYS if re.search(rf"\b{day}\b", text)]
+    if days:
+        return days
+    for word, offset in (("hari ini", 0), ("sekarang", 0), ("besok", 1), ("lusa", 2)):
+        if re.search(rf"\b{word}\b", text):
+            return [DAYS[(today + offset) % 7]]
+    whole_week = weeks or re.search(r"\b(?:tiap|setiap|semua) hari\b|\bhari apa\b", text)
+    return list(DAYS) if whole_week else []
+
+
+async def answer_opening_hours(question: str, *, now: datetime | None = None) -> dict | None:
+    normalized = normalize(question)
+    if not OPENING_TOPIC.search(normalized) or OPENING_OTHER_TOPIC.search(normalized):
+        return None
+    holiday = HOLIDAY.search(normalized)
+    days = asked_days(normalized, (now or datetime.now(WIB)).weekday())
+    if not holiday and not days:
+        return None
+    records = await asyncio.to_thread(records_by_ids, [CONTACT_ID])
+    hours = opening_hours(records[0]["text"]) if records else {}
+    if len(hours) != len(DAYS):
+        return None
+
+    if holiday:
+        answer = (
+            "Jadwal hari libur belum ada di infoku, Kak. Biar pasti, tanya dulu ke admin lewat WhatsApp ya. "
+            f"Di hari biasa salon buka setiap hari, Jumat pukul {hours['jumat']} WIB dan hari lain pukul {hours['senin']} WIB."
+        )
+        answer = append_whatsapp_link(answer)
+    else:
+        times = list(dict.fromkeys(hours[day] for day in days))
+        names = " dan ".join(day.capitalize() for day in days) if len(days) < 3 else None
+        if len(days) == len(DAYS):
+            answer = f"Salon buka setiap hari, Kak. Jumat pukul {hours['jumat']} WIB, hari lain pukul {hours['senin']} WIB."
+        elif len(times) == 1 and names:
+            answer = f"Hari {names} salon buka pukul {times[0]} WIB, Kak."
+        else:
+            answer = "Ini jam buka salon, Kak.\n\n" + "\n".join(f"- {day.capitalize()}: {hours[day]} WIB" for day in days)
+    return {"answer": answer, "sources": build_sources(records), "has_context": True}
+
+
+def reservation_form(answer: str, records: list[dict]) -> dict | None:
+    if not re.fullmatch(r"[0-9]{8,15}", WHATSAPP_NUMBER):
+        return None
+    return {
+        "answer": answer,
+        "sources": build_sources(records),
+        "has_context": True,
+        "action": {
+            "type": "reservation_form",
+            "title": "Reservasi Salon Shafwah",
+            "fields": [
+                {"name": name, "label": label, "input_type": input_type, "required": True}
+                for name, label, input_type in RESERVATION_FORM_FIELDS
+            ],
+            "submit_label": "Lanjut ke WhatsApp",
+            "whatsapp_url": WHATSAPP_LINK,
+        },
+    }
+
+
+async def answer_salon_rules(question: str) -> dict | None:
+    """Pembatalan, konfirmasi, booking lewat chat, dan siapa yang dilayani."""
+    normalized = normalize(question)
+    cancelled = CANCEL_TOPIC.search(normalized)
+    if UNCONFIRMED_TOPIC.search(normalized) or (cancelled and re.search(r"\b(?:otomatis|kenapa|sendiri)\b", normalized)):
+        ids = [BOOKING_RULES_ID]
+        answer = (
+            "Booking baru pasti setelah dikonfirmasi, Kak. Kalau Kakak dapat link konfirmasi lewat WhatsApp, "
+            "buka link itu sebelum batas waktunya, karena booking yang tidak dikonfirmasi bisa batal otomatis. "
+            "Kalau belum ada kabar, chat admin dulu sebelum datang ya."
+        )
+    elif cancelled:
+        ids = [BOOKING_RULES_ID, CONTACT_ID]
+        answer = (
+            "Kalau mau membatalkan booking, Kakak bisa hubungi admin lewat WhatsApp. "
+            "Sebutkan nama, tanggal, dan jam booking-nya supaya gampang dicek, ya."
+        )
+        if CANCEL_COST.search(normalized):
+            answer += " Soal biaya atau pengembalian uang belum ada di infoku, jadi sekalian tanyakan ke admin."
+    elif BOOKING_CHANNEL.search(normalized):
+        records = await asyncio.to_thread(records_by_ids, RESERVATION_IDS)
+        return reservation_form(
+            "Booking-nya lewat formulir reservasi, Kak, bukan di chat ini. Isi layanan, tanggal, dan jam yang "
+            "Kakak mau, nanti admin cek jadwalnya dan mengabari Kakak.",
+            records,
+        ) if records else None
+    elif WOMEN_ONLY.search(normalized) and not MEN_OTHER_TOPIC.search(normalized):
+        ids = [PROFILE_ID]
+        answer = "Salon Muslimah Shafwah khusus wanita, Kak."
+    elif MEN_TOPIC.search(normalized) and not MEN_OTHER_TOPIC.search(normalized):
+        ids = [PROFILE_ID]
+        if re.search(r"\banak\w*\b", normalized):
+            answer = "Salon ini khusus wanita, Kak. Untuk anak laki-laki, tanya dulu ke admin ya."
+        else:
+            answer = "Mohon maaf, Kak. Salon Muslimah Shafwah khusus wanita, jadi belum bisa melayani pelanggan pria."
+    else:
+        return None
+
+    records = await asyncio.to_thread(records_by_ids, ids)
+    if len(records) != len(ids):
+        return None
+    if ids != [PROFILE_ID] or "admin" in answer:
+        answer = append_whatsapp_link(answer)
+    return {"answer": answer, "sources": build_sources(records), "has_context": True}
+
+
 async def answer_faq(question: str) -> dict | None:
     """Jawab FAQ dari data publik terverifikasi."""
     ids = faq_record_ids(question)
@@ -949,22 +1120,12 @@ async def answer_faq(question: str) -> dict | None:
         return None
 
     normalized = normalize_faq_question(question)
-    if RESERVATION_REQUEST.fullmatch(normalized) and re.fullmatch(r"[0-9]{8,15}", WHATSAPP_NUMBER):
-        return {
-            "answer": "Bisa, Kak. Isi form ini dulu, lalu lanjut ke WhatsApp supaya admin bisa cek jadwalnya.",
-            "sources": build_sources(records),
-            "has_context": True,
-            "action": {
-                "type": "reservation_form",
-                "title": "Reservasi Salon Shafwah",
-                "fields": [
-                    {"name": name, "label": label, "input_type": input_type, "required": True}
-                    for name, label, input_type in RESERVATION_FORM_FIELDS
-                ],
-                "submit_label": "Lanjut ke WhatsApp",
-                "whatsapp_url": WHATSAPP_LINK,
-            },
-        }
+    if RESERVATION_REQUEST.fullmatch(normalized):
+        form = reservation_form(
+            "Bisa, Kak. Isi form ini dulu, lalu lanjut ke WhatsApp supaya admin bisa cek jadwalnya.", records
+        )
+        if form is not None:
+            return form
 
     for pattern, _, answer in DIRECT_GUIDANCE:
         if pattern.fullmatch(normalized):
@@ -1172,9 +1333,9 @@ async def answer_package_question(question: str) -> dict | None:
         requested = []
         excluded = []
         for name, terms in treatments.items():
-            if re.search(rf"\btanpa {name}\b", normalized):
+            if re.search(rf"\btanpa {name}(?:nya)?\b", normalized):
                 excluded.append(terms)
-            elif re.search(rf"\b{name}\b", normalized):
+            elif re.search(rf"\b{name}(?:nya)?\b", normalized):
                 requested.append(terms)
         if requested or excluded:
             packages = [
@@ -1203,13 +1364,16 @@ async def answer_package_question(question: str) -> dict | None:
     if re.search(r"\b(?:ganti|ubah|tukar|substitusi|syarat|gabung|refund|dp|berlaku|slot|durasi|berapa lama)\b", normalized):
         extra.append("Untuk ketentuan tambahan dan ketersediaan paket, admin bisa bantu konfirmasi ya, Kak.")
 
-    example = next((record for record in packages if record["id"] == "KB05-003"), None)
-    if example and re.search(r"\b(?:satu per satu|terpisah|satuan)\b", normalized):
+    if re.search(r"\b(?:satu per satu|terpisah|satuan)\b", normalized):
         separate = await asyncio.to_thread(records_by_ids, ["KB03-022", "KB03-021"])
         names = {normalize(record["metadata"]["judul"].split(" (")[0]) for record in separate}
-        contents = {normalize(part) for part in package_contents(example).split("+")}
-        prices = [record["metadata"].get("harga_min") for record in [example, *separate]]
-        if len(separate) == 2 and names == contents and all(
+        # Contohnya paket yang isinya persis dua layanan itu, apa pun nama paketnya.
+        example = next((
+            record for record in packages
+            if {normalize(part) for part in package_contents(record).split("+")} == names
+        ), None)
+        prices = [record["metadata"].get("harga_min") for record in [example, *separate] if record]
+        if example and len(separate) == 2 and all(
             isinstance(price, (int, float)) and price == record["metadata"].get("harga_max")
             for price, record in zip(prices, [example, *separate])
         ):
@@ -1688,6 +1852,13 @@ async def chat(
             "sources": [],
             "has_context": False,
         }
+
+    # Pertanyaan ini jelas dengan sendirinya, jadi memakai teks asli tanpa tambahan konteks percakapan.
+    own_question = normalize_customer_query(question)
+    for handler in (answer_opening_hours, answer_salon_rules):
+        result = await handler(own_question)
+        if result is not None:
+            return result
 
     faq = await answer_faq(search_question)
     if faq is not None:
