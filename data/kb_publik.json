@@ -2,24 +2,27 @@
   "versi": "2.0",
   "dibuat": "2026-12-21",
   "catatan": "Versi 2.0: seluruh harga, menu, dan paket mengikuti pricelist Desember 2026 - Desember 2027. Bagian layanan ditulis oleh scripts/perbarui_kb_pricelist.py, jadi ubah harga di data/pricelist-2027.json.",
-  "jumlah_chunk": 99,
+  "jumlah_chunk": 100,
   "chunks": [
     {
       "chunk_id": "KB01-001",
       "topik": "KB-01",
       "judul": "Profil Salon Muslimah Shafwah",
-      "isi": "Salon Muslimah Shafwah berlokasi di Bojonggede, Bogor. Untuk alamat lengkap, jam buka, dan kontak, silakan hubungi WhatsApp salon.",
+      "isi": "Salon Muslimah Shafwah adalah salon khusus wanita di Bojonggede, Bogor. Untuk alamat lengkap, jam buka, dan kontak, silakan hubungi WhatsApp salon.",
       "harga_min": null,
       "harga_max": null,
       "kata_kunci": [
         "alamat",
         "lokasi",
         "jam buka",
-        "kontak"
+        "kontak",
+        "khusus wanita",
+        "khusus perempuan",
+        "salon wanita"
       ],
       "sumber": "Project Plan",
       "status": "VERIFIED",
-      "diperbarui": "2026-11-28",
+      "diperbarui": "2026-12-24",
       "aktif": true,
       "catatan_status": "Status diubah menjadi VERIFIED atas permintaan pengguna; konfirmasi faktual dari pihak salon tetap perlu dilakukan sebelum digunakan sebagai informasi resmi."
     },
@@ -1236,6 +1239,26 @@
       "sumber": "kolom notes transaksi (sintetis), perlu konfirmasi",
       "status": "VERIFIED",
       "diperbarui": "2026-11-28",
+      "aktif": true,
+      "catatan_status": "Status diubah menjadi VERIFIED atas permintaan pengguna; konfirmasi faktual dari pihak salon tetap perlu dilakukan sebelum digunakan sebagai informasi resmi."
+    },
+    {
+      "chunk_id": "KB07-003",
+      "topik": "KB-07",
+      "judul": "Pembatalan dan konfirmasi reservasi",
+      "isi": "Reservasi baru pasti setelah dikonfirmasi. Pelanggan yang menerima link konfirmasi lewat WhatsApp perlu membukanya sebelum batas waktu, karena reservasi yang tidak dikonfirmasi bisa batal otomatis. Untuk membatalkan atau mengubah jadwal, hubungi admin lewat WhatsApp dan sebutkan nama, tanggal, dan jam reservasi. Biaya pembatalan dan pengembalian uang belum tercantum, jadi perlu ditanyakan ke admin.",
+      "harga_min": null,
+      "harga_max": null,
+      "kata_kunci": [
+        "batal booking",
+        "batalkan reservasi",
+        "konfirmasi booking",
+        "link konfirmasi",
+        "cancel"
+      ],
+      "sumber": "Aturan reservasi aplikasi Shafwah (konfirmasi pelanggan dan batal otomatis)",
+      "status": "VERIFIED",
+      "diperbarui": "2026-12-24",
       "aktif": true,
       "catatan_status": "Status diubah menjadi VERIFIED atas permintaan pengguna; konfirmasi faktual dari pihak salon tetap perlu dilakukan sebelum digunakan sebagai informasi resmi."
     },

@@ -39,7 +39,7 @@ Tujuan sistem:
 
 Sumber informasi chatbot adalah Knowledge Base salon pada folder `data/`. File input utama preprocessing adalah `data/kb_publik.json`. Setiap entri KB memiliki informasi seperti ID, topik, judul, isi, kata kunci, sumber, status, tanggal pembaruan, dan status aktif.
 
-Pada versi KB yang digunakan saat dokumentasi ini disusun, file `data/kb_publik.json` berisi **101 chunk** dengan status `VERIFIED` dan `aktif: true`. Preprocessing tetap memeriksa status dan nilai aktif sehingga data `DRAFT`, `TBD`, nonaktif, atau status lain tidak dimasukkan ke indeks produksi.
+Pada versi KB yang digunakan saat dokumentasi ini disusun, file `data/kb_publik.json` berisi **100 chunk** dengan status `VERIFIED` dan `aktif: true`. Preprocessing tetap memeriksa status dan nilai aktif sehingga data `DRAFT`, `TBD`, nonaktif, atau status lain tidak dimasukkan ke indeks produksi.
 
 Kolom `sumber` pada setiap entri KB digunakan untuk menelusuri asal informasi. Informasi yang belum tersedia atau belum dapat dipastikan tidak boleh dilengkapi dengan asumsi chatbot; pelanggan diarahkan untuk menghubungi admin salon.
 
@@ -133,7 +133,8 @@ chatbot-salon/
 ├── data/
 │   ├── chroma_db/                 # Persistent vector database
 │   ├── processed/                 # Hasil preprocessing KB
-│   ├── kb_publik.json             # KB input utama
+│   ├── kb_publik.json             # KB input utama (harga 2027)
+│   ├── kb_publik_2026.json        # KB dengan harga yang berlaku sampai 31 Desember 2026
 │   └── kb_publik1.json            # File KB tambahan/pendukung
 ├── src/
 │   ├── chat_service.py            # Alur chat, prompt, guardrail, handler, follow-up
@@ -239,7 +240,7 @@ Keterangan variabel:
 
 | Variabel | Fungsi |
 |---|---|
-| `KB_INPUT` | File JSON sumber Knowledge Base |
+| `KB_INPUT` | File JSON sumber Knowledge Base. `data/kb_publik_2026.json` untuk harga sampai 31 Desember 2026, `data/kb_publik.json` untuk harga 2027 |
 | `KB_OUTPUT` | File hasil preprocessing |
 | `CHROMA_PATH` | Folder persistent ChromaDB |
 | `CHROMA_COLLECTION` | Nama collection ChromaDB |

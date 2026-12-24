@@ -42,14 +42,18 @@ SUMMARY_IDS = {
     ],
 }
 
+# Gabungan menu pricelist 2026 dan 2027. Yang tidak ada di KB terpasang dilewati.
 FACIAL_ACNE_IDS = [
+    "KB04-034",
     "KB04-035",
     "KB04-036",
+    "KB04-037",
 ]
 
 FACIAL_BRIGHTENING_IDS = [
     "KB04-048",
     "KB04-038",
+    "KB04-039",
     "KB04-040",
     "KB04-041",
     "KB04-042",
@@ -57,17 +61,20 @@ FACIAL_BRIGHTENING_IDS = [
     "KB04-044",
     "KB04-045",
     "KB04-046",
+    "KB04-047",
 ]
 
 CONTACT_ID = "KB01-002"
 PROFILE_ID = "KB01-001"
 RESERVATION_IDS = ["KB07-001", "KB07-002"]
 RESERVATION_FAQ_ID = "KB13-011"
+BOOKING_RULES_ID = "KB07-003"
 OWNER_ID = "KB09-001"
 
 SERVICE_CATEGORIES = {"rambut", "badan", "facial"}
-# Nama keluarga paket di pricelist 2027 dan ejaan yang biasa dipakai pelanggan.
+# Nama keluarga paket di pricelist 2026 (shafwah) dan 2027, dengan ejaan yang biasa dipakai pelanggan.
 PACKAGE_FAMILIES = {
+    "shafwah": r"shafwah",
     "hair": r"hair|rambut",
     "rileks": r"rileks|relaks|relax|rilex|rilek",
     "facial": r"facial(?: shafwah)?",
@@ -80,9 +87,9 @@ PACKAGE_NUMBER_WORDS = {
 _NUMBER = rf"\d{{1,3}}|{'|'.join(PACKAGE_NUMBER_WORDS)}"
 _FAMILY = "|".join(PACKAGE_FAMILIES.values())
 PACKAGE_MENTION = re.compile(
-    rf"\b(?=paket|(?:rileks|relaks|relax|melati)\b)(?:paket ?)?(?:hemat )?(?:(?P<family>shafwah|{_FAMILY})\b)?"
+    rf"\b(?=paket|(?:rileks|relaks|relax|melati)\b)(?:paket ?)?(?:hemat )?(?:(?P<family>{_FAMILY})\b)?"
     rf"(?: ?(?:nomor |no |ke )?(?P<first>{_NUMBER})(?!\d| ?(?:ribu|rb|k|orang)\b)\b"
-    rf"(?: (?:dan|sama|vs|atau) (?:paket )?(?P<second>{_NUMBER})(?!\d| ?(?:ribu|rb|k|orang)\b)\b)?)?"
+    rf"(?: (?:dan|sama|vs|atau|dengan) (?:paket )?(?:(?P<family2>{_FAMILY}) ?)?(?P<second>{_NUMBER})(?!\d| ?(?:ribu|rb|k|orang)\b)\b)?)?"
 )
 CATALOG_SERVICE_ID = re.compile(r"KB0[234]-\d{3}")
 BUDGET_AMOUNT = re.compile(
@@ -291,28 +298,34 @@ def find_packages(query, packages):
     """
     Paket yang disebut pelanggan: "rileks 2", "paket melati", atau "paket 1".
 
-    Nomor tanpa nama paket cocok dengan semua paket bernomor itu. "Paket Shafwah 1" adalah paket
-    lama yang sudah diganti, jadi nomornya masuk ke daftar yang tidak ditemukan.
+    Nomor tanpa nama paket cocok dengan semua paket bernomor itu. Paket yang tidak ada di daftar harga
+    yang berlaku (mis. "Paket Shafwah 1" di pricelist 2027) masuk ke daftar yang tidak ditemukan.
     Hasil: (paket yang cocok, sebutan yang tidak ditemukan, apakah ada paket yang disebut).
     """
     found, missing = [], []
     mentions = list(PACKAGE_MENTION.finditer(normalize(query)))
     for match in mentions:
-        family = next((name for name, pattern in PACKAGE_FAMILIES.items()
-                       if match["family"] and re.fullmatch(pattern, match["family"])), None)
-        numbers = [PACKAGE_NUMBER_WORDS.get(n, n) for n in (match["first"], match["second"]) if n]
-        for number in numbers or [None]:
+        # "Paket Hair 1 sama Rileks 2" menyebut dua keluarga, "Paket Hair 1 dan 2" hanya satu.
+        asked = [(match["family"], match["first"])]
+        if match["second"]:
+            asked.append((match["family2"] or match["family"], match["second"]))
+        for word, digit in asked:
+            number = PACKAGE_NUMBER_WORDS.get(digit, digit)
+            family = next((name for name, pattern in PACKAGE_FAMILIES.items()
+                           if word and re.fullmatch(pattern, word)), None)
+            # "Paket Shafwah" tanpa nomor berarti paket apa saja di salon ini.
+            if family == "shafwah" and number is None:
+                family = None
             matches = [
                 item for item in packages
                 if (title := normalize(item["metadata"]["judul"]).split())
                 and (family is None or family in title)
                 and (number is None or title[-1] == number)
-                and not (match["family"] == "shafwah" and number)
             ]
             if matches:
                 found += [item for item in matches if item not in found]
             else:
-                missing.append(" ".join(part for part in ("Paket", (match["family"] or "").title(), number) if part))
+                missing.append(" ".join(part for part in ("Paket", (word or "").title(), number) if part))
     return found, missing, bool(mentions)
 
 
@@ -847,6 +860,15 @@ def record_aliases(record):
     return [record["metadata"].get("judul", ""), *aliases.split(",")]
 
 
+# Nama umum yang punya beberapa varian di katalog: semua variannya ditampilkan.
+SERVICE_FAMILIES = {
+    frozenset({"hair", "spa"}): "hair spa",
+    frozenset({"creambath"}): "creambath",
+    frozenset({"cream", "bath"}): "creambath",
+    frozenset({"hair", "mask"}): "hair mask",
+}
+
+
 def lookup_kb_question(query: str) -> tuple[list[dict], list[dict]]:
     """Find exact factual matches and stronger KB signals for free-form questions."""
     normalized = normalize(query)
@@ -855,10 +877,22 @@ def lookup_kb_question(query: str) -> tuple[list[dict], list[dict]]:
     if not query_terms or query_terms <= {"rambut", "badan", "wajah", "facial", "kulit"}:
         return [], []
 
+    records = get_valid_records()
+    family = SERVICE_FAMILIES.get(frozenset(query_terms))
+    if family:
+        variants = [
+            record for record in records
+            if CATALOG_SERVICE_ID.fullmatch(record["id"])
+            and normalize(record["metadata"]["judul"]).startswith(f"{family} ")
+            and "anak" not in normalize(record["metadata"]["judul"]).split()
+        ]
+        if variants:
+            return sorted(variants, key=lambda record: record["id"]), variants
+
     facts = []
     related = []
     query_phrase = f" {normalized.strip()} "
-    for record in get_valid_records():
+    for record in records:
         aliases = {normalize(alias) for alias in record_aliases(record)}
         exact = False
         relevance = 0
@@ -1188,7 +1222,8 @@ def combined_catalog_services(query: str) -> list[tuple[str, list[dict]]] | None
             if any(set(normalize(alias).split()) - CATALOG_QUESTION_WORDS == terms for alias in record_aliases(record))
         ]
         if mention == "facial acne":
-            matches = [record for record in catalogue if record["id"] in FACIAL_ACNE_IDS]
+            # Only Mask Acne (KB04-037) hanya masker, bukan facial.
+            matches = [record for record in catalogue if record["id"] in FACIAL_ACNE_IDS and record["id"] != "KB04-037"]
         elif not matches or mention in {"facial", "creambath", "cream bath", "hair spa", "hair mask"}:
             title_prefix = "creambath" if mention == "cream bath" else mention
             matches = [
@@ -1208,6 +1243,23 @@ def catalog_budget(query: str) -> int | None:
         return None
     rupiah, thousands = amounts[0].groups()
     return int(rupiah.replace(".", "")) if rupiah else int(float(thousands.replace(",", ".")) * 1000)
+
+
+BUDGET_FILLER = CATALOG_QUESTION_WORDS | frozenset(
+    "budget bujet budgetku anggaran duit dana uang uangku cuma punya ada segitu sekitar maksimal maks bawah dibawah "
+    "enaknya enak dapat dapet ambil pilih pilihan rekomendasi rekomendasikan saran sarankan cocok cocoknya buat "
+    "cukup ngapain bagusnya bagus sebaiknya mending rp ribu rb k jt juta segini nggak banget doang".split()
+)
+
+
+def is_budget_question(query: str) -> bool:
+    """Budget tanpa topik lain, mis. "Budget 200rb enaknya apa?", dianggap mencari layanan salon."""
+    if catalog_budget(query) is None:
+        return False
+    words = normalize(BUDGET_AMOUNT.sub(" ", query)).split()
+    return re.search(r"\bapa(?:kah|an)?\b|\b(?:rekomendasi|saran|pilihan)\w*\b", normalize(query)) is not None and all(
+        word in BUDGET_FILLER for word in words
+    )
 
 
 def priced_catalog_services(query: str) -> list[dict]:
@@ -1240,7 +1292,7 @@ def catalog_price_options(query: str) -> list[tuple[dict, ...]] | None:
     budget = catalog_budget(query)
     if not (lowest or highest) and (
         budget is None
-        or not re.search(r"\b(?:treatment|layanan|perawatan)\b", normalized)
+        or not (re.search(r"\b(?:treatment|layanan|perawatan)\b", normalized) or is_budget_question(query))
         or re.search(r"\b(?:hair spa|hair mask|creambath|facial acne|smoothing|pijat|lulur)\b", normalized)
     ):
         return None
